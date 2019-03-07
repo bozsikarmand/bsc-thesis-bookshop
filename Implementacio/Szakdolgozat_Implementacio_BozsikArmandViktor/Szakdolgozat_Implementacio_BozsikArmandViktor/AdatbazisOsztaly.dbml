@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="KONYVESBOLT" Class="AdatbazisOsztalyDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=KONYVESBOLT;Integrated Security=True" SettingsObjectName="Szakdolgozat_Implementacio_BozsikArmandViktor.Properties.Settings" SettingsPropertyName="KONYVESBOLTConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Konyv" Member="Konyvs">
+    <Type Name="Konyv">
+      <Column Name="ISBN" Type="System.String" DbType="NVarChar(16) NOT NULL" CanBeNull="false" />
+      <Column Name="KiadasiEv" Type="System.Int16" DbType="SmallInt NOT NULL" CanBeNull="false" />
+      <Column Name="Kiado" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="Oldalszam" Type="System.Int16" DbType="SmallInt NOT NULL" CanBeNull="false" />
+      <Column Name="Fajlmeret" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Ar" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Mufaj" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="Almufaj" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="Nyelv" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="Cim" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Association Name="Konyv_KonyvSzerzo" Member="KonyvSzerzos" ThisKey="ID" OtherKey="KonyvID" Type="KonyvSzerzo" />
+      <Association Name="Konyv_FelhasznaloKonyv" Member="FelhasznaloKonyvs" ThisKey="ID" OtherKey="KonyvID" Type="FelhasznaloKonyv" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Felhasznalo" Member="Felhasznalos">
+    <Type Name="Felhasznalo">
+      <Column Name="Vezeteknev" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="Keresztnev" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="Utonev" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="FelhNev" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="SzulDatum" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(320) NOT NULL" CanBeNull="false" />
+      <Column Name="Tel" Type="System.String" DbType="NVarChar(16) NOT NULL" CanBeNull="false" />
+      <Column Name="Hirlevel" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Jelszo" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="Nevnap" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="Varos" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="Utca" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="Hazszam" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ErdeklodesiKorID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="JogID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Association Name="Felhasznalo_FelhasznaloKonyv" Member="FelhasznaloKonyvs" ThisKey="ID" OtherKey="FelhasznaloID" Type="FelhasznaloKonyv" />
+      <Association Name="Felhasznalo_Latogatas" Member="Latogatas" ThisKey="ID" OtherKey="FelhasznaloID" Type="Latogatas" />
+      <Association Name="Jog_Felhasznalo" Member="Jog" ThisKey="JogID" OtherKey="ID" Type="Jog" IsForeignKey="true" />
+      <Association Name="ErdeklodesiKor_Felhasznalo" Member="ErdeklodesiKor" ThisKey="ErdeklodesiKorID" OtherKey="ID" Type="ErdeklodesiKor" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.KonyvSzerzo" Member="KonyvSzerzos">
+    <Type Name="KonyvSzerzo">
+      <Column Name="KonyvID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SzerzoID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="Konyv_KonyvSzerzo" Member="Konyv" ThisKey="KonyvID" OtherKey="ID" Type="Konyv" IsForeignKey="true" />
+      <Association Name="Szerzo_KonyvSzerzo" Member="Szerzo" ThisKey="SzerzoID" OtherKey="ID" Type="Szerzo" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Szerzo" Member="Szerzos">
+    <Type Name="Szerzo">
+      <Column Name="KonyvISBN" Type="System.String" DbType="NVarChar(16) NOT NULL" CanBeNull="false" />
+      <Column Name="Szerzonev" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Association Name="Szerzo_KonyvSzerzo" Member="KonyvSzerzos" ThisKey="ID" OtherKey="SzerzoID" Type="KonyvSzerzo" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Jog" Member="Jogs">
+    <Type Name="Jog">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nev" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Association Name="Jog_Felhasznalo" Member="Felhasznalos" ThisKey="ID" OtherKey="JogID" Type="Felhasznalo" />
+    </Type>
+  </Table>
+  <Table Name="dbo.FelhasznaloKonyv" Member="FelhasznaloKonyvs">
+    <Type Name="FelhasznaloKonyv">
+      <Column Name="FelhasznaloID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="KonyvID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="FelhasznaloKonyv_Szamla" Member="Szamlas" ThisKey="FelhasznaloID,KonyvID" OtherKey="FelhasznaloID,KonyvID" Type="Szamla" />
+      <Association Name="Felhasznalo_FelhasznaloKonyv" Member="Felhasznalo" ThisKey="FelhasznaloID" OtherKey="ID" Type="Felhasznalo" IsForeignKey="true" />
+      <Association Name="Konyv_FelhasznaloKonyv" Member="Konyv" ThisKey="KonyvID" OtherKey="ID" Type="Konyv" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Latogatas" Member="Latogatas">
+    <Type Name="Latogatas">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Datum" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="FelhasznaloID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Vasarolt" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="Felhasznalo_Latogatas" Member="Felhasznalo" ThisKey="FelhasznaloID" OtherKey="ID" Type="Felhasznalo" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ErdeklodesiKor" Member="ErdeklodesiKors">
+    <Type Name="ErdeklodesiKor">
+      <Column Name="Nev" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Association Name="ErdeklodesiKor_Felhasznalo" Member="Felhasznalos" ThisKey="ID" OtherKey="ErdeklodesiKorID" Type="Felhasznalo" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Szamla" Member="Szamlas">
+    <Type Name="Szamla">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FelhasznaloID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="KonyvID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Tartalom" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Association Name="FelhasznaloKonyv_Szamla" Member="FelhasznaloKonyv" ThisKey="FelhasznaloID,KonyvID" OtherKey="FelhasznaloID,KonyvID" Type="FelhasznaloKonyv" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>

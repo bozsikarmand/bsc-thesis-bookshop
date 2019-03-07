@@ -1,0 +1,32 @@
+﻿<Window x:Class="Szakdolgozat_Implementacio_BozsikArmandViktor.KonyvesboltAdminKonyv"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        mc:Ignorable="d"
+        Title="Konyvek adminisztracioja" Height="450" Width="870">
+    <Grid Background="Black">
+        <DataGrid x:Name="dataGridKonyv" HorizontalAlignment="Left" Height="326" Margin="10,27,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42">
+            <DataGrid.Columns>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="862">
+            <MenuItem x:Name="menuItemFelhasznalo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznalo" Height="22" Click="menuItemFelhasznalo_Click"/>
+            <MenuItem x:Name="menuItemSzerzo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Szerzo" Height="22" Click="menuItemSzerzo_Click"/>
+        </Menu>
+        <Button x:Name="buttonModositas" Background="#FFD9442A" Foreground="White" Content="Modositas" HorizontalAlignment="Left" Margin="10,358,0,0" VerticalAlignment="Top" Width="223" Height="51" Click="buttonModositas_Click"/>
+        <Button x:Name="buttonTorles" Background="#FFD9442A" Foreground="White" Content="Torles" HorizontalAlignment="Left" Margin="262,358,0,0" VerticalAlignment="Top" Width="223" Height="51" Click="buttonTorles_Click"/>
+        <TextBox x:Name="textBoxISBN" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="513,38,0,0" TextWrapping="Wrap" Text="ISBN" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxKiadasiEv" HorizontalAlignment="Left" Height="56" Margin="513,99,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" Text="KiadasiEv" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxKiado" HorizontalAlignment="Left" Height="56" Margin="513,162,0,0" TextWrapping="Wrap" Text="Kiado" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxOldalszam" HorizontalAlignment="Left" Height="56" Margin="513,223,0,0" TextWrapping="Wrap" Text="Oldalszam" VerticalAlignment="Top" Background="#FF383F42" Foreground="White" Width="157"/>
+        <TextBox x:Name="textBoxFajlmeret" HorizontalAlignment="Left" Height="56" Margin="513,284,0,0" TextWrapping="Wrap" Text="Fajlmeret" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxAr" HorizontalAlignment="Left" Height="56" Margin="694,38,0,0" TextWrapping="Wrap" Text="Ar" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxMufaj" HorizontalAlignment="Left" Height="56" Margin="694,99,0,0" TextWrapping="Wrap" Text="Mufaj" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxAlmufaj" HorizontalAlignment="Left" Height="56" Margin="694,162,0,0" TextWrapping="Wrap" Text="Almufaj" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxNyelv" HorizontalAlignment="Left" Height="56" Margin="694,223,0,0" TextWrapping="Wrap" Text="Nyelv" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxCim" HorizontalAlignment="Left" Height="56" Margin="694,284,0,0" TextWrapping="Wrap" Text="Cim" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
+        <Button x:Name="buttonHozzaadas" Background="#FFD9442A" Foreground="White" Content="Hozzaadas" HorizontalAlignment="Left" Margin="513,358,0,0" VerticalAlignment="Top" Width="338" Height="51" Click="buttonHozzaadas_Click"/>
+    </Grid>
+</Window>

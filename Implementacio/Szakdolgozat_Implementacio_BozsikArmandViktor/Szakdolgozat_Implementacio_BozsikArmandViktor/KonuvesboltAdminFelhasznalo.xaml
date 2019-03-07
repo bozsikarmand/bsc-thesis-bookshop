@@ -1,0 +1,38 @@
+﻿<Window x:Class="Szakdolgozat_Implementacio_BozsikArmandViktor.KonuvesboltAdminFelhasznalo"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        mc:Ignorable="d"
+        Title="Felhasznalok adminisztracioja" Height="450" Width="1060">
+    <Grid Background="Black">
+        <DataGrid x:Name="dataGridFelhasznalo" HorizontalAlignment="Left" Height="310" Margin="10,38,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42">
+            <DataGrid.Columns>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="1049">
+            <MenuItem x:Name="menuItemKonyv" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Konyv" Height="22" Checked="menuItemKonyv_Checked" Click="menuItemKonyv_Click"/>
+            <MenuItem x:Name="menuItemSzerzo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Szerzo" Height="22" Click="menuItemSzerzo_Click"/>
+        </Menu>
+        <Button x:Name="buttonModositas" Content="Modositas" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,358,0,0" VerticalAlignment="Top" Width="223" Height="51" Click="buttonModositas_Click"/>
+        <Button x:Name="buttonTorles" Content="Torles" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="262,358,0,0" VerticalAlignment="Top" Width="223" Height="51" Click="buttonTorles_Click"/>
+        <TextBox x:Name="textBoxVezeteknev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="513,38,0,0" TextWrapping="Wrap" Text="Vezeteknev" VerticalAlignment="Top" Width="157" GotFocus="textBoxVezeteknev_GotFocus" LostFocus="textBoxVezeteknev_LostFocus"/>
+        <TextBox x:Name="textBoxKeresztnev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="513,99,0,0" TextWrapping="Wrap" Text="Keresztnev" VerticalAlignment="Top" Width="157" GotFocus="textBoxKeresztnev_GotFocus"/>
+        <TextBox x:Name="textBoxUtonev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="513,162,0,0" TextWrapping="Wrap" Text="Utonev" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxFelhNev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="513,223,0,0" TextWrapping="Wrap" Text="Felhasznalonev" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxSzulDatum" HorizontalAlignment="Left" Height="56" Background="#FF383F42" Foreground="White" Margin="513,284,0,0" TextWrapping="Wrap" Text="SzulDatum" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxEmail" HorizontalAlignment="Left" Height="56" Margin="694,38,-59,0" TextWrapping="Wrap"  Background="#FF383F42" Foreground="White" Text="Email" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxTel" HorizontalAlignment="Left" Height="56" Margin="694,99,-59,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" Text="Tel" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxHirlevel" HorizontalAlignment="Left" Height="56" Margin="694,162,-59,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" Text="Hirlevel" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxJelszo" HorizontalAlignment="Left" Height="56" Margin="694,223,-59,0" TextWrapping="Wrap" Text="Jelszo" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxNevnap" HorizontalAlignment="Left" Height="56" Margin="694,284,-59,0" TextWrapping="Wrap" Text="Nevnap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="157"/>
+        <Button x:Name="buttonHozzaadas" Content="Hozzaadas" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="513,358,0,0" VerticalAlignment="Top" Width="522" Height="51" Click="buttonHozzaadas_Click"/>
+        <TextBox x:Name="textBoxVaros" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="878,38,0,0" TextWrapping="Wrap" Text="Varos" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxUtca" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="878,99,0,0" TextWrapping="Wrap" Text="Utca" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxHazszam" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="878,162,0,0" TextWrapping="Wrap" Text="Hazszam" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxErdeklodesiKorID" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="878,223,0,0" TextWrapping="Wrap" Text="ErdeklodesiKorID" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxJogID" HorizontalAlignment="Left" Height="56" Margin="878,284,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" Text="JogID" VerticalAlignment="Top" Width="157"/>
+
+    </Grid>
+</Window>

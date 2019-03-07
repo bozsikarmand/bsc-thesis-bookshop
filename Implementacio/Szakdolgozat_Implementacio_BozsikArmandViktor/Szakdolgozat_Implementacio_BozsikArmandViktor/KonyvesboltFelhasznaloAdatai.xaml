@@ -1,0 +1,28 @@
+﻿<Window x:Class="Szakdolgozat_Implementacio_BozsikArmandViktor.KonyvesboltFelhasznaloAdatai"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        mc:Ignorable="d"
+        Title="Felhasznalo adatai" Height="570.563" Width="533.803" Loaded="Window_Loaded">
+    <Grid Background="Black" Margin="0,0,0,0">
+        <TextBox x:Name="textBoxVezeteknev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="8,10,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241"/>
+        <TextBox x:Name="textBoxKeresztnev" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="8,71,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241"/>
+        <TextBox x:Name="textBoxUtonev" HorizontalAlignment="Left" Height="56" Margin="8,134,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="241"/>
+        <TextBox x:Name="textBoxFelhNev" HorizontalAlignment="Left" Height="56" Margin="8,195,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="241"/>
+        <TextBox x:Name="textBoxSzulDatum" HorizontalAlignment="Left" Height="56" Margin="8,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxEmail" HorizontalAlignment="Left" Height="56" Margin="8,318,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxTel" HorizontalAlignment="Left" Height="56" Margin="8,379,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxHirlevel" HorizontalAlignment="Left" Height="56" Margin="271,10,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxNevnap" HorizontalAlignment="Left" Height="56" Margin="271,379,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxVaros" HorizontalAlignment="Left" Height="56" Margin="271,133,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxUtca" HorizontalAlignment="Left" Height="56" Margin="271,194,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
+        <TextBox x:Name="textBoxHazszam" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="271,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
+        <TextBox x:Name="textBoxErdeklodesiKorID" HorizontalAlignment="Left" Height="56" Margin="271,318,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="238"/>
+        <PasswordBox x:Name="passwordBoxJelszo" HorizontalAlignment="Left" Height="56" Margin="271,71,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
+        <Button x:Name="buttonFelhasznaloAdatokModositasa" Background="#FFD9442A" Foreground="White" Content="Adatok modositasa" HorizontalAlignment="Left" Margin="170,446,0,0" VerticalAlignment="Top" Width="339" Height="65" Click="buttonFelhasznaloAdatokModositasa_Click"/>
+        <Button x:Name="buttonVisszaFelhasznaloFooldalra" Background="#FFD9442A" Foreground="White" Content="&lt;&lt; Vissza" HorizontalAlignment="Left" Margin="10,446,0,0" VerticalAlignment="Top" Width="155" Height="65" Click="buttonVisszaFelhasznaloFooldalra_Click"/>
+
+    </Grid>
+</Window>

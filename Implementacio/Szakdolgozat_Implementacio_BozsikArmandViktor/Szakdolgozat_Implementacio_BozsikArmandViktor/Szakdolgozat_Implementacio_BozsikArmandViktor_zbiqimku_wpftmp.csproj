@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{76455906-ACFA-4301-B8FB-1E276CAA41DC}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Szakdolgozat_Implementacio_BozsikArmandViktor</RootNamespace>
+    <AssemblyName>Szakdolgozat_Implementacio_BozsikArmandViktor</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdatbazisOsztaly.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AdatbazisOsztaly.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="KonuvesboltAdminFelhasznalo.xaml.cs">
+      <DependentUpon>KonuvesboltAdminFelhasznalo.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KonuvesboltAdminSzerzo.xaml.cs">
+      <DependentUpon>KonuvesboltAdminSzerzo.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KonyvesboltAdminFoablak.xaml.cs">
+      <DependentUpon>KonyvesboltAdminFoablak.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KonyvesboltAdminKonyv.xaml.cs">
+      <DependentUpon>KonyvesboltAdminKonyv.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KonyvesboltFelhasznaloAdatai.xaml.cs">
+      <DependentUpon>KonyvesboltFelhasznaloAdatai.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KonyvesboltFelhasznaloAjanlottKonyvek.xaml.cs">
+      <DependentUpon>KonyvesboltFelhasznaloAjanlottKonyvek.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KonyvesboltFelhasznaloFoablak.xaml.cs">
+      <DependentUpon>KonyvesboltFelhasznaloFoablak.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KonyvesboltFelhasznaloKapcsolatfelvetel.xaml.cs">
+      <DependentUpon>KonyvesboltFelhasznaloKapcsolatfelvetel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KonyvesboltFelhasznaloLegujabbKonyvek.xaml.cs">
+      <DependentUpon>KonyvesboltFelhasznaloLegujabbKonyvek.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="KonyvesboltRegisztracio.xaml.cs">
+      <DependentUpon>KonyvesboltRegisztracio.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="AdatbazisOsztaly.dbml.layout">
+      <DependentUpon>AdatbazisOsztaly.dbml</DependentUpon>
+    </None>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="AdatbazisOsztaly.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>AdatbazisOsztaly.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <ItemGroup>
+    <ReferencePath Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\packages\FontAwesome.WPF.4.7.0.9\lib\net40\FontAwesome.WPF.dll" />
+    <ReferencePath Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\packages\iTextSharp.5.5.13\lib\itextsharp.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\Microsoft.CSharp.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\mscorlib.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\PresentationCore.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\PresentationFramework.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Core.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Data.DataSetExtensions.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Data.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Data.Linq.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Net.Http.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Xaml.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Xml.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Xml.Linq.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\WindowsBase.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\KonuvesboltAdminFelhasznalo.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\KonuvesboltAdminSzerzo.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\KonyvesboltAdminFoablak.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\KonyvesboltAdminKonyv.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\KonyvesboltFelhasznaloAdatai.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\KonyvesboltFelhasznaloAjanlottKonyvek.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\KonyvesboltFelhasznaloFoablak.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\KonyvesboltFelhasznaloKapcsolatfelvetel.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\KonyvesboltFelhasznaloLegujabbKonyvek.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\KonyvesboltRegisztracio.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\MainWindow.g.cs" />
+    <Compile Include="C:\Users\bozsi\OneDrive\Desktop\Szakdolgozat_Implementacio_BozsikArmandViktor\Szakdolgozat_Implementacio_BozsikArmandViktor\obj\Debug\App.g.cs" />
+  </ItemGroup>
+</Project>

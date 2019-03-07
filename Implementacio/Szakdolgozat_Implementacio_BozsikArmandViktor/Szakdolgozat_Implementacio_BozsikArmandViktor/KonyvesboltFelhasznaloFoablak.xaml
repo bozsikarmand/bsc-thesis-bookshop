@@ -1,0 +1,64 @@
+﻿<Window x:Class="Szakdolgozat_Implementacio_BozsikArmandViktor.KonyvesboltFelhasznaloFoablak"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
+        mc:Ignorable="d"
+        Title="Foablak" Height="590.013" Width="1069" Loaded="Window_Loaded">
+    <Grid Background="Black">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25*"/>
+            <RowDefinition Height="18*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="0*"/>
+        </Grid.ColumnDefinitions>
+        <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="1069" Grid.ColumnSpan="2" Margin="0,0,-8,0">
+            <MenuItem x:Name="menuItemFelhasznaloiAdatok" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznaloi adatok" Height="22" Click="menuItemFelhasznaloiAdatok_Click"/>
+            <MenuItem x:Name="menuItemKapcsolatfelvetel" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Segitsegre van szuksege?" Height="22" Click="menuItemKapcsolatfelvetel_Click"/>
+            <MenuItem x:Name="menuItemLegujabbKonyvek" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Legujabb konyvek" Height="22" Click="menuItemLegujabbKonyvek_Click"/>
+            <MenuItem x:Name="menuItemAjanlottKonyvek" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Ajanlott konyvek" Height="22" Click="menuItemAjanlottKonyvek_Click"/>
+        </Menu>
+        <DataGrid x:Name="dataGridKonyv" HorizontalAlignment="Left" Height="296" Margin="10,122,0,0" VerticalAlignment="Top" Width="467" Background="#FF383F42" Grid.RowSpan="2" SelectionChanged="dataGridKonyv_SelectionChanged">
+            <DataGrid.Columns>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Label x:Name="labelFelhasznaloUdvozles" Content="" Foreground="White" HorizontalAlignment="Left" Margin="10,27,0,0" VerticalAlignment="Top" Height="26" Width="69"/>
+        <Button x:Name="buttonTovabbAzESzamlaAtvetelehez" Background="#FFD9442A" Foreground="Black" IsEnabled="False" Content="Tovabb az e-szamla atvetelehez" HorizontalAlignment="Left" Margin="10,121.609,0,0" VerticalAlignment="Top" Width="1031" Height="51" Click="buttonTovabbAzESzamlaAtvetelehez_Click" Grid.Row="1"/>
+        <DataGrid x:Name="dataGridKosar" HorizontalAlignment="Left" Height="296" Margin="574,122,0,0" VerticalAlignment="Top" Width="467" Background="#FF383F42" Grid.RowSpan="2" SelectionChanged="dataGridKosar_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding ISBN}" Header="ISBN" />
+                <DataGridTextColumn Binding="{Binding KiadasiEv}" Header="KiadasiEv" />
+                <DataGridTextColumn Binding="{Binding Kiado}" Header="Kiado" />
+                <DataGridTextColumn Binding="{Binding Oldalszam}" Header="Oldalszam" />
+                <DataGridTextColumn Binding="{Binding Fajlmeret}" Header="Fajlmeret" />
+                <DataGridTextColumn Binding="{Binding Ar}" Header="Ar" />
+                <DataGridTextColumn Binding="{Binding Mufaj}" Header="Mufaj" />
+                <DataGridTextColumn Binding="{Binding Almufaj}" Header="Almufaj" />
+                <DataGridTextColumn Binding="{Binding Nyelv}" Header="Nyelv" />
+                <DataGridTextColumn Binding="{Binding Cim}" Header="Cim" />
+                <DataGridTextColumn Binding="{Binding ID}" Header="ID" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <Button x:Name="buttonKosarba" Background="#FFD9442A" Foreground="White" Content="Kosarba &gt;&gt;" HorizontalAlignment="Left" Margin="482,201,0,0" VerticalAlignment="Top" Width="87" Height="51" Click="buttonKosarba_Click"/>
+        <Button x:Name="buttonKosarbol" Background="#FFD9442A" Foreground="White" Content="&lt;&lt; Kosarbol" HorizontalAlignment="Left" Margin="482,310,0,0" VerticalAlignment="Top" Width="87" Height="51" Click="buttonKosarbol_Click" Grid.RowSpan="2"/>
+        <Label x:Name="labelFelhasznaloTorzsvasarlo" Content="" Foreground="White" HorizontalAlignment="Left" Margin="833,29,0,0" VerticalAlignment="Top" Height="26" Width="208"/>
+        <GridSplitter HorizontalAlignment="Left" Height="1027" Margin="522,-80,0,-388" VerticalAlignment="Top" Width="5" Background="White" RenderTransformOrigin="0.5,0.5" Grid.RowSpan="2">
+            <GridSplitter.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="90"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </GridSplitter.RenderTransform>
+        </GridSplitter>
+        <Label Content="Kereses" Foreground="White" FontSize="16" HorizontalAlignment="Left" Margin="10,78,0,0" VerticalAlignment="Top"/>
+        <TextBox x:Name="textBoxKereses" HorizontalAlignment="Left" Height="39" Margin="78,78,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="963" TextChanged="textBoxKereses_TextChanged"/>
+        <StatusBar HorizontalAlignment="Left" Height="42" Margin="0,191.609,0,0" VerticalAlignment="Top" Width="1061" Background="DarkBlue" Grid.Row="1">
+        </StatusBar>
+    </Grid>
+</Window>

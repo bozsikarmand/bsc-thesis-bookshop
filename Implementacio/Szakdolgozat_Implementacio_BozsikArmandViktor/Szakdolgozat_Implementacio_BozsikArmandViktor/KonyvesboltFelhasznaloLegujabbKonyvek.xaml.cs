@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace Szakdolgozat_Implementacio_BozsikArmandViktor
+{
+    /// <summary>
+    /// Interaction logic for KonyvesboltFelhasznaloLegujabbKonyvek.xaml
+    /// </summary>
+    public partial class KonyvesboltFelhasznaloLegujabbKonyvek : Window
+    {
+        private int ID;
+        public KonyvesboltFelhasznaloLegujabbKonyvek(int ID)
+        {
+            this.ID = ID;
+            InitializeComponent();
+        }
+
+        private void buttonVisszaFelhasznaloFooldalra_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvesboltFelhasznaloFoablak konyvesboltFelhasznaloFoablak = new KonyvesboltFelhasznaloFoablak(ID);
+            konyvesboltFelhasznaloFoablak.Show();
+            this.Close();
+        }
+
+        private void menuItemFelhasznaloiAdatok_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvesboltFelhasznaloAdatai konyvesboltFelhasznaloAdatai = new KonyvesboltFelhasznaloAdatai(ID);
+            konyvesboltFelhasznaloAdatai.Show();
+            this.Close();
+        }
+
+        private void menuItemKapcsolatfelvetel_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvesboltFelhasznaloKapcsolatfelvetel konyvesboltFelhasznaloKapcsolatfelvetel = new KonyvesboltFelhasznaloKapcsolatfelvetel(ID);
+            konyvesboltFelhasznaloKapcsolatfelvetel.Show();
+            this.Close();
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
+            var legujabbKonyvek = (from l in adatbazis.Konyvs orderby l.ID descending select new { l.ISBN, l.Cim, l.Ar } ).Take(10);
+
+            dataGridLegujabbKonyvek.ItemsSource = legujabbKonyvek;
+        }
+    }
+}

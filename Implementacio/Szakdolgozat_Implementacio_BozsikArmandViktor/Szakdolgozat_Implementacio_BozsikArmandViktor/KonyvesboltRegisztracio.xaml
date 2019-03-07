@@ -1,0 +1,28 @@
+﻿<Window x:Class="Szakdolgozat_Implementacio_BozsikArmandViktor.KonyvesboltRegisztracio"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        mc:Ignorable="d"
+        Title="Regisztracio" Height="554.559" Width="363.382">
+    <Grid Background="Black">
+        <TextBox x:Name="textBoxVezeteknev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="8,10,0,0" TextWrapping="Wrap" Text="Vezeteknev" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxKeresztnev" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="8,71,0,0" TextWrapping="Wrap" Text="Keresztnev" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxUtonev" HorizontalAlignment="Left" Height="56" Margin="8,134,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" Text="Utonev" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxFelhNev" HorizontalAlignment="Left" Height="56" Margin="8,195,0,0" TextWrapping="Wrap" Text="Felhasznalonev" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxSzulDatum" HorizontalAlignment="Left" Height="56" Margin="10,262,0,0" TextWrapping="Wrap" Text="SzulDatum" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxEmail" HorizontalAlignment="Left" Height="56" Margin="10,318,0,0" TextWrapping="Wrap" Text="Email" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxTel" HorizontalAlignment="Left" Height="56" Margin="10,379,0,0" TextWrapping="Wrap" Text="Tel" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxHirlevel" HorizontalAlignment="Left" Height="56" Margin="189,10,0,0" TextWrapping="Wrap" Text="Hirlevel" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxNevnap" HorizontalAlignment="Left" Height="56" Margin="189,379,0,0" TextWrapping="Wrap" Text="Nevnap" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxVaros" HorizontalAlignment="Left" Height="56" Margin="189,133,0,0" TextWrapping="Wrap" Text="Varos" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxUtca" HorizontalAlignment="Left" Height="56" Margin="189,194,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" Text="Utca" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxHazszam" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="189,257,0,0" TextWrapping="Wrap" Text="Hazszam" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxErdeklodesiKorID" HorizontalAlignment="Left" Height="56" Margin="189,318,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" Text="ErdeklodesiKorID" VerticalAlignment="Top" Width="157"/>
+        <Button x:Name="buttonVisszaAFooldalra" Background="#FFD9442A" Foreground="White" Content="&lt;&lt; Vissza" HorizontalAlignment="Left" Margin="10,446,0,0" VerticalAlignment="Top" Width="155" Height="65" Click="buttonVisszaAFooldalra_Click"/>
+        <Button x:Name="buttonFelhasznaloLetrehozasa" Background="#FFD9442A" Foreground="White" Content="Felhasznalo letrehozasa" HorizontalAlignment="Left" Margin="189,446,0,0" VerticalAlignment="Top" Width="157" Height="65" Click="buttonFelhasznaloLetrehozasa_Click"/>
+        <PasswordBox x:Name="passwordBoxJelszo" HorizontalAlignment="Left" Height="56" Margin="189,71,0,0" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White" Password="Pass"/>
+
+    </Grid>
+</Window>

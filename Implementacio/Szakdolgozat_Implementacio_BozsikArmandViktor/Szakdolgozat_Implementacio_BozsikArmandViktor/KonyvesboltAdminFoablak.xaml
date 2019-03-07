@@ -1,0 +1,28 @@
+﻿<Window x:Class="Szakdolgozat_Implementacio_BozsikArmandViktor.KonyvtarFoablak"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
+        mc:Ignorable="d"
+        Title="Foablak (Adminisztrator)" Height="450" Width="800" Loaded="Window_Loaded">
+    <Grid Background="Black">
+        <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="792">
+            <MenuItem Name="menuItemFelhasznalo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznalo" Height="22" Click="menuItemFelhasznalo_Click"/>
+            <MenuItem Name="menuItemKonyv" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Konyv" Height="22" Click="menuItemKonyv_Click"/>
+            <MenuItem Name="menuItemSzerzo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Szerzo" Height="22" Click="menuItemSzerzo_Click"/>
+        </Menu>
+        <Label x:Name="labelAdminUdvozles" Content="" HorizontalAlignment="Left" Margin="10,27,0,0" VerticalAlignment="Top" Foreground="White" />
+        <Button x:Name="buttonKilepes" HorizontalAlignment="Left" Margin="623,43,0,0" VerticalAlignment="Top" Width="149" FontFamily="Arial" Height="56" Background="#FFD9442A" Click="buttonKilepes_Click">
+            <StackPanel Orientation="Horizontal">
+                <fa:FontAwesome Icon="SignOut" FontSize="42" Foreground="Black" />
+                <TextBlock TextWrapping="Wrap" Text="Kilepes" Width="104" TextAlignment="Right" Foreground="Black">
+                </TextBlock>
+            </StackPanel>
+        </Button>
+        <GroupBox Header="Statisztika" Foreground="White" HorizontalAlignment="Left" Height="286" Margin="10,71,0,0" VerticalAlignment="Top" Width="583"/>
+        <Label x:Name="labelMagyarKonyvek" Foreground="White" Content="" HorizontalAlignment="Left" Margin="37,107,0,0" VerticalAlignment="Top" />
+        <Label x:Name="labelNemMagyarKonyvek" Content="" HorizontalAlignment="Left" Margin="169,107,0,0" VerticalAlignment="Top" />
+    </Grid>
+</Window>
