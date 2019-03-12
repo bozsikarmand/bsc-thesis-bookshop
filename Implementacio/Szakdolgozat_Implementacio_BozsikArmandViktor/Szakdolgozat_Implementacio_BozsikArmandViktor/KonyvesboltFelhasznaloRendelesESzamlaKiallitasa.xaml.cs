@@ -138,8 +138,8 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                     Chunk mennyisegSzoveg = new Chunk("Menny.", FontFactory.GetFont("Times New Roman", 12, Font.BOLD, BaseColor.BLACK));
                     Chunk mennyisegAdat = new Chunk("1", FontFactory.GetFont("Times New Roman", 12, Font.NORMAL, BaseColor.BLACK));
 
-                    Chunk vtszSzoveg = new Chunk("VTSZ / SZJ", FontFactory.GetFont("Times New Roman", 12, Font.BOLD, BaseColor.BLACK));
-                    Chunk vtszAdat = new Chunk("", FontFactory.GetFont("Times New Roman", 12, Font.NORMAL, BaseColor.BLACK));
+                    Chunk isbnSzoveg = new Chunk("ISBN", FontFactory.GetFont("Times New Roman", 12, Font.BOLD, BaseColor.BLACK));
+                    Chunk isbnAdat = new Chunk(jelenlegVasaroltKonyv.ISBN.ToString(), FontFactory.GetFont("Times New Roman", 12, Font.NORMAL, BaseColor.BLACK));
 
                     Chunk idSzoveg = new Chunk("ID", FontFactory.GetFont("Times New Roman", 12, Font.BOLD, BaseColor.BLACK));
                     Chunk idAdat = new Chunk(jelenlegVasaroltKonyv.ID.ToString(), FontFactory.GetFont("Times New Roman", 12, Font.NORMAL, BaseColor.BLACK));
@@ -278,8 +278,8 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                     PdfPTable megvasaroltTetelekTablazatSzoveg = new PdfPTable(8);
                     PdfPCell mennyisegSz = new PdfPCell(new Phrase(mennyisegSzoveg));
                     megvasaroltTetelekTablazatSzoveg.AddCell(mennyisegSz);
-                    PdfPCell vtszSz = new PdfPCell(new Phrase(vtszSzoveg));
-                    megvasaroltTetelekTablazatSzoveg.AddCell(vtszSz);
+                    PdfPCell isbnSz = new PdfPCell(new Phrase(isbnSzoveg));
+                    megvasaroltTetelekTablazatSzoveg.AddCell(isbnSz);
                     PdfPCell idSz = new PdfPCell(new Phrase(idSzoveg));
                     megvasaroltTetelekTablazatSzoveg.AddCell(idSz);
                     PdfPCell egysegArSz = new PdfPCell(new Phrase(egysegArSzoveg));
@@ -299,8 +299,8 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                     PdfPTable megvasaroltTetelekTablazatAdat = new PdfPTable(8);
                     PdfPCell mennyisegA = new PdfPCell(new Phrase(mennyisegAdat));
                     megvasaroltTetelekTablazatAdat.AddCell(mennyisegA);
-                    PdfPCell vtszA = new PdfPCell(new Phrase(vtszAdat));
-                    megvasaroltTetelekTablazatAdat.AddCell(vtszA);
+                    PdfPCell isbnA = new PdfPCell(new Phrase(isbnAdat));
+                    megvasaroltTetelekTablazatAdat.AddCell(isbnA);
                     PdfPCell idA = new PdfPCell(new Phrase(idAdat));
                     megvasaroltTetelekTablazatAdat.AddCell(idA);
                     PdfPCell egysegArA = new PdfPCell(new Phrase(egysegArAdat));
