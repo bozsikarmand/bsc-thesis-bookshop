@@ -11,6 +11,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using LiveCharts;
+using LiveCharts.Wpf;
 
 namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 {
@@ -76,17 +78,50 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             latogatas.FelhasznaloID = ID;
             latogatas.Vasarolt = false;
 
+            var konyvek = from ok in adatbazis.Konyvs
+                              select ok;
+
+            var konyvekSzama = konyvek.Count();
+
             var magyarKonyvek = (from mk in adatbazis.Konyvs
                                 where mk.Nyelv == "Magyar"
                                 select mk);
 
-            labelMagyarKonyvek.Content = "Magyar nyelvu konyvek: " + magyarKonyvek.Count() + " db";
+            var magyarKonyvekSzama = magyarKonyvek.Count();
+
+            //labelMagyarKonyvek.Content = "Magyar nyelvu konyvek: " + magyarKonyvek.Count() + " db";
 
             var nemMagyarKonyvek = (from nmk in adatbazis.Konyvs
                                     where nmk.Nyelv != "Magyar"
                                     select nmk);
 
-            labelNemMagyarKonyvek.Content = "Nem magyar nyelvu nyelvu konyvek: " + nemMagyarKonyvek.Count() + " db";
+            var nemMagyarKonyvekSzama = nemMagyarKonyvek.Count();
+
+            //labelNemMagyarKonyvek.Content = "Nem magyar nyelvu nyelvu konyvek: " + nemMagyarKonyvek.Count() + " db";
+
+            konyvMegoszlasChart.Series.Add(
+                new PieSeries
+                {
+                    Title = "Magyar",
+                    Fill = Brushes.Red,
+                    StrokeThickness = 0,
+                    Values = new ChartValues<double>
+                    {
+                        magyarKonyvekSzama
+                    }
+                });
+
+            konyvMegoszlasChart.Series.Add(
+                new PieSeries
+                {
+                    Title = "Idegennyelvu",
+                    Fill = Brushes.Blue,
+                    StrokeThickness = 0,
+                    Values = new ChartValues<double>
+                    {
+                        nemMagyarKonyvekSzama
+                    }
+                });
 
             adatbazis.Latogatas.InsertOnSubmit(latogatas);
             adatbazis.SubmitChanges();
@@ -95,6 +130,11 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         private void buttonKilepes_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
+        }
+
+        private void PieChart_Loaded(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
