@@ -5,24 +5,33 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
         mc:Ignorable="d"
-        Title="Felhasznalo adatai" Height="570.563" Width="533.803" Loaded="Window_Loaded">
+        Title="Felhasznalo adatai" Height="694.789" Width="533.803" Loaded="Window_Loaded">
     <Grid Background="Black" Margin="0,0,0,0">
         <TextBox x:Name="textBoxVezeteknev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="8,10,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241"/>
-        <TextBox x:Name="textBoxKeresztnev" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="8,71,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241"/>
+        <TextBox x:Name="textBoxKeresztnev" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="58" Margin="8,71,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241"/>
         <TextBox x:Name="textBoxUtonev" HorizontalAlignment="Left" Height="56" Margin="8,134,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="241"/>
-        <TextBox x:Name="textBoxFelhNev" HorizontalAlignment="Left" Height="56" Margin="8,195,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="241"/>
+        <TextBox x:Name="textBoxFelhNev" IsEnabled="False" HorizontalAlignment="Left" Height="56" Margin="8,195,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="241"/>
         <TextBox x:Name="textBoxSzulDatum" HorizontalAlignment="Left" Height="56" Margin="8,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
-        <TextBox x:Name="textBoxEmail" HorizontalAlignment="Left" Height="56" Margin="8,318,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
-        <TextBox x:Name="textBoxTel" HorizontalAlignment="Left" Height="56" Margin="8,379,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
-        <TextBox x:Name="textBoxHirlevel" HorizontalAlignment="Left" Height="56" Margin="271,10,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White" />
-        <TextBox x:Name="textBoxNevnap" HorizontalAlignment="Left" Height="56" Margin="271,379,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White" />
-        <TextBox x:Name="textBoxVaros" HorizontalAlignment="Left" Height="56" Margin="271,133,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White" />
-        <TextBox x:Name="textBoxUtca" HorizontalAlignment="Left" Height="56" Margin="271,194,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
-        <TextBox x:Name="textBoxHazszam" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="271,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
-        <TextBox x:Name="textBoxErdeklodesiKorID" HorizontalAlignment="Left" Height="56" Margin="271,318,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="238"/>
-        <PasswordBox x:Name="passwordBoxJelszo" HorizontalAlignment="Left" Height="56" Margin="271,71,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
-        <Button x:Name="buttonFelhasznaloAdatokModositasa" Background="#FFD9442A" Foreground="White" Content="Adatok modositasa" HorizontalAlignment="Left" Margin="170,446,0,0" VerticalAlignment="Top" Width="339" Height="65" Click="buttonFelhasznaloAdatokModositasa_Click"/>
-        <Button x:Name="buttonVisszaFelhasznaloFooldalra" Background="#FFD9442A" Foreground="White" Content="&lt;&lt; Vissza" HorizontalAlignment="Left" Margin="10,446,0,0" VerticalAlignment="Top" Width="155" Height="65" Click="buttonVisszaFelhasznaloFooldalra_Click"/>
-
+        <TextBox x:Name="textBoxNevnap" HorizontalAlignment="Left" Height="56" Margin="8,318,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxEmail" HorizontalAlignment="Left" Height="56" Margin="8,379,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxTel" HorizontalAlignment="Left" Height="56" Margin="8,440,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
+        <PasswordBox x:Name="passwordBoxJelszo" IsEnabled="False" HorizontalAlignment="Left" Height="58" Margin="271,71,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
+        <PasswordBox x:Name="passwordBoxUjJelszo" HorizontalAlignment="Left" Height="56" Margin="271,134,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
+        <PasswordBox x:Name="passwordBoxUjJelszoMegint" HorizontalAlignment="Left" Height="56" Margin="271,195,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
+        <TextBox x:Name="textBoxVaros" HorizontalAlignment="Left" Height="56" Margin="271,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxUtca" HorizontalAlignment="Left" Height="56" Margin="271,318,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
+        <TextBox x:Name="textBoxHazszam" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="271,379,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
+        <CheckBox x:Name="checkBoxKategoriaIsmeretterjeszto" Content="Ismeretterjeszto" Foreground="White" HorizontalAlignment="Left" Margin="34,522,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaIsmeretterjeszto_Checked" Unchecked="checkBoxKategoriaIsmeretterjeszto_Unchecked" Width="149"/>
+        <CheckBox x:Name="checkBoxKategoriaSzamitastechnika" Content="Szamitastechnika" Foreground="White" HorizontalAlignment="Left" Margin="34,582,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaSzamitastechnika_Checked" Unchecked="checkBoxKategoriaSzamitastechnika_Unchecked" Width="157"/>
+        <CheckBox x:Name="checkBoxKategoriaIrodalom" Content="Irodalom" Foreground="White" HorizontalAlignment="Left" Margin="34,542,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaIrodalom_Checked" Unchecked="checkBoxKategoriaIrodalom_Unchecked" Width="96"/>
+        <CheckBox x:Name="checkBoxKategoriaTortenelemEsEmber" Content="Tortenelem es ember" Foreground="White" HorizontalAlignment="Left" Margin="34,602,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaTortenelemEsEmber_Checked" Unchecked="checkBoxKategoriaTortenelemEsEmber_Unchecked" Width="185"/>
+        <CheckBox x:Name="checkBoxKategoriaKlasszikusTudomanyok" Content="Klasszikus tudomanyok" Foreground="White" HorizontalAlignment="Left" Margin="34,562,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaKlasszikusTudomanyok_Checked" Unchecked="checkBoxKategoriaKlasszikusTudomanyok_Unchecked" Width="202"/>
+        <CheckBox x:Name="checkBoxKategoriaOktatas" Content="Oktatas" Foreground="White" HorizontalAlignment="Left" Margin="34,622,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaOktatas_Checked" Unchecked="checkBoxKategoriaOktatas_Unchecked" Width="85"/>
+        <GroupBox Header="Erdeklodesi korok" Foreground="White" HorizontalAlignment="Left" Height="145" Margin="8,502,0,0" VerticalAlignment="Top" Width="239"/>
+        <Button x:Name="buttonFelhasznaloAdatokModositasa" Background="#FFD9442A" Foreground="White" Content="Adatok modositasa" HorizontalAlignment="Left" Margin="271,499,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonFelhasznaloAdatokModositasa_Click"/>
+        <Button x:Name="buttonVisszaFelhasznaloFooldalra" Background="#FFD9442A" Foreground="White" Content="&lt;&lt; Vissza" HorizontalAlignment="Left" Margin="271,582,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonVisszaFelhasznaloFooldalra_Click"/>
+        <StackPanel HorizontalAlignment="Left" Height="56" Margin="271,10,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42">
+            <CheckBox x:Name="checkBoxHirlevel" Content="Hirlevel" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="White" Height="56" Width="157"/>
+        </StackPanel>
     </Grid>
 </Window>

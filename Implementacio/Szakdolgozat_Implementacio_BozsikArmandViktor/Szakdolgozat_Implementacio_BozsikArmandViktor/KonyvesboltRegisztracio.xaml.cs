@@ -42,10 +42,43 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         private void buttonFelhasznaloLetrehozasa_Click(object sender, RoutedEventArgs e)
         {
+            bool felhasznaloNevEgyezikAdatbazisErtekkel = false;
+            bool jelszoTulRovid = false;
+            bool jelszoNemTartalmazNagyBetut = false;
+            bool jelszoEgyezikAdatbazisErtekkel = false;
+            bool jelszavakNemEgyeznek = false;
+
             try
             {
                 AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
                 Felhasznalo felhasznalo = new Felhasznalo();
+                var felhasznalok = from f in adatbazis.Felhasznalos
+                                   select f;
+
+                /*foreach (var x in felhasznalok)
+                {
+                    if (x.FelhNev.Equals(textBoxFelhNev.Text))
+                    {
+                        felhasznaloNevEgyezikAdatbazisErtekkel = true;
+                    }
+                    if (x.Jelszo.Equals(passwordBoxJelszo.Password.ToString()))
+                    {
+                        jelszoEgyezikAdatbazisErtekkel = true;
+                    }
+                }
+                if (passwordBoxJelszo.Password.Length < 8)
+                {
+                    jelszoTulRovid = true;
+                }
+                if (!passwordBoxJelszo.Password.ToString().Any(char.IsUpper))
+                {
+                    jelszoNemTartalmazNagyBetut = true;
+                }*/
+
+                if (passwordBoxJelszo.Password.ToString() != passwordBoxJelszoMegint.Password.ToString())
+                {
+                    jelszavakNemEgyeznek = true;
+                }
 
                 felhasznalo.Vezeteknev = textBoxVezeteknev.Text;
                 felhasznalo.Keresztnev = textBoxKeresztnev.Text;
@@ -76,9 +109,29 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 mainWindow.Show();
                 this.Close();
             }
-            catch (Exception ex)
+            catch
             {
-                MessageBox.Show("HIBA!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
+                if (felhasznaloNevEgyezikAdatbazisErtekkel == true)
+                {
+                    MessageBox.Show("Az on altal valasztott felhasznaloi nev mar foglalt!", "A felhasznalo mar letezik rendszerunkben!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (jelszoTulRovid == true)
+                {
+                    MessageBox.Show("Az on altal valasztott jelszo tul rovid!", "A jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (jelszoNemTartalmazNagyBetut == true)
+                {
+                    MessageBox.Show("Az on altal valasztott jelszo nem tartalmaz nagybetut!", "A jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (jelszoEgyezikAdatbazisErtekkel == true)
+                {
+                    MessageBox.Show("Kerem valasszon masik jelszot!", "A jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (jelszavakNemEgyeznek == true)
+                {
+                    MessageBox.Show("A megadott jelszavak nem egyeznek!", "A jelszavak nem megfeleloek!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                MessageBox.Show("A regisztracios kerelmevel kapcsolatban hibakat eszleltunk! Kerem tekintse at es javitsa adatait, majd probalja ujra az urlap elkuldeset!", "Tajekoztatas", MessageBoxButton.OK, MessageBoxImage.Stop);
             }
         }
 

@@ -136,5 +136,10 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         {
 
         }
+
+        private void CartesianChart_Loaded(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

@@ -41,5 +41,13 @@
             </Label.ToolTip>
         </Label>
         <Label Content="Konyvek nyelvi megoszlasa:" FontSize="16" Foreground="White" HorizontalAlignment="Left" Margin="10,100,0,0" VerticalAlignment="Top"/>
+        <lvc:CartesianChart x:Name="indulasOtaRegisztraltFelhasznalokChart" LegendLocation="None" Margin="335,134,61,246" Loaded="CartesianChart_Loaded" >
+            <lvc:CartesianChart.AxisY>
+                <lvc:Axis Title="Regisztralt felhasznalo"></lvc:Axis>
+            </lvc:CartesianChart.AxisY>
+            <lvc:CartesianChart.AxisX>
+                <lvc:Axis Title="Mukodesi ido"></lvc:Axis>
+            </lvc:CartesianChart.AxisX>
+        </lvc:CartesianChart>
     </Grid>
 </Window>

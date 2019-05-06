@@ -78,5 +78,12 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         {
             Process.Start("https://twitter.com/bozsikarmand");
         }
+
+        private void buttonVisszaFelhasznaloFooldalra_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvesboltFelhasznaloFoablak konyvesboltFelhasznaloFoablak = new KonyvesboltFelhasznaloFoablak(ID);
+            konyvesboltFelhasznaloFoablak.Show();
+            this.Close();
+        }
     }
 }
