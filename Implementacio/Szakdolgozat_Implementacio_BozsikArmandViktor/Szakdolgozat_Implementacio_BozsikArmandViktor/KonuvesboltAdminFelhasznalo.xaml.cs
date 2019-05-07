@@ -169,11 +169,11 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 felhasznalo.Utca = textBoxUtca.Text;
                 felhasznalo.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
                 felhasznalo.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
-                felhasznalo.JogID = 2;
+                felhasznalo.JogID = 1;
 
                 adatbazis.Felhasznalos.InsertOnSubmit(felhasznalo);
                 adatbazis.SubmitChanges();
-                MessageBox.Show("A felhasznalo sikeresen hozzaadva!");
+                MessageBox.Show("Az uj adminisztrator sikeresen felvetelre kerult a rendszerbe!");
                 DataGridFeltoltese();
             }
             catch (Exception ex)
@@ -224,6 +224,44 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         private void textBoxKeresztnev_GotFocus(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void dataGridFelhasznalo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
+            Felhasznalo felhasznaloSora = dataGridFelhasznalo.SelectedItem as Felhasznalo;
+
+            var felhasznalo = (from f in adatbazis.Felhasznalos
+                               where f.ID == felhasznaloSora.ID
+                               select f).Single();
+
+            var felhasznaloVasarlasai = (from FelhasznaloKonyvs in adatbazis.FelhasznaloKonyvs
+                                         from Felhasznalos in adatbazis.Felhasznalos
+                                         where
+                                         FelhasznaloKonyvs.FelhasznaloID == felhasznalo.ID
+                                         select new
+                                         {
+                                             FelhasznaloKonyvs.Konyv.Cim,
+                                             FelhasznaloKonyvs.Konyv.Ar
+                                         }).Distinct();
+
+            dataGridFelhasznaloVasarlasai.ItemsSource = felhasznaloVasarlasai;
+
+            var felhasznaloSzamlai = from Szamlas in adatbazis.Szamlas
+                                     where
+                                     Szamlas.KonyvID == Szamlas.FelhasznaloKonyv.KonyvID &&
+                                     Szamlas.FelhasznaloKonyv.Felhasznalo.ID == 73
+                                     select new
+                                     {
+                                         Szamlas.ID,
+                                         Szamlas.Tartalom
+                                     };
+            dataGridFelhasznaloSzamlai.ItemsSource = felhasznaloSzamlai;
         }
     }
 }

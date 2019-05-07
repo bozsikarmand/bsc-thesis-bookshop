@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Linq.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -123,8 +124,16 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                     }
                 });
 
-            adatbazis.Latogatas.InsertOnSubmit(latogatas);
-            adatbazis.SubmitChanges();
+            var felhasznalokDarabszama = (from f in adatbazis.Felhasznalos
+                                          orderby f.ID ascending
+                                          select f.ID);
+
+            indulasOtaRegisztraltFelhasznalokChart.Series.Add(
+                new LineSeries
+                {
+                    Title = "\u03A3",
+                    Values = new ChartValues<int>(felhasznalokDarabszama)
+                });
         }
 
         private void buttonKilepes_Click(object sender, RoutedEventArgs e)
@@ -134,7 +143,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         private void PieChart_Loaded(object sender, RoutedEventArgs e)
         {
-
+            
         }
 
         private void CartesianChart_Loaded(object sender, RoutedEventArgs e)
