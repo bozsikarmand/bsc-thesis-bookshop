@@ -21,9 +21,16 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
     public partial class KonyvesboltFelhasznaloAdatai : Window
     {
         private int ID;
+        private string Jelszo;
         public KonyvesboltFelhasznaloAdatai(int ID)
         {
             this.ID = ID;
+            InitializeComponent();
+        }
+        public KonyvesboltFelhasznaloAdatai(int ID, string Jelszo)
+        {
+            this.ID = ID;
+            this.Jelszo = Jelszo;
             InitializeComponent();
         }
 
@@ -71,31 +78,24 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                      where f.ID == ID
                                      select f).Single();
 
-            if (passwordBoxUjJelszo.Password.ToString() != passwordBoxUjJelszoMegint.Password.ToString())
-            {
-                MessageBox.Show("A megadott jelszavak nem egyeznek!", "A jelszavak nem megfeleloek!", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else
-            {
-                felhasznaloAdatai.Jelszo = passwordBoxUjJelszo.Password.ToString();
-                felhasznaloAdatai.Vezeteknev = textBoxVezeteknev.Text;
-                felhasznaloAdatai.Keresztnev = textBoxKeresztnev.Text;
-                felhasznaloAdatai.Utonev = textBoxUtonev.Text;
-                felhasznaloAdatai.FelhNev = textBoxFelhNev.Text;
-                felhasznaloAdatai.SzulDatum = DateTime.ParseExact(textBoxSzulDatum.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture);
-                felhasznaloAdatai.Email = textBoxEmail.Text;
-                felhasznaloAdatai.Tel = textBoxTel.Text;
-                felhasznaloAdatai.Hirlevel = checkBoxHirlevel.IsChecked.Value;
-                felhasznaloAdatai.Nevnap = DateTime.ParseExact(textBoxNevnap.Text, "MM-dd", CultureInfo.InvariantCulture);
-                felhasznaloAdatai.Varos = textBoxVaros.Text;
-                felhasznaloAdatai.Utca = textBoxUtca.Text;
-                felhasznaloAdatai.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
-                //felhasznaloAdatai.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
-                felhasznaloAdatai.ErdeklodesiKorID = erdeklodesiKorID;
+            felhasznaloAdatai.Jelszo = Jelszo;
+            felhasznaloAdatai.Vezeteknev = textBoxVezeteknev.Text;
+            felhasznaloAdatai.Keresztnev = textBoxKeresztnev.Text;
+            felhasznaloAdatai.Utonev = textBoxUtonev.Text;
+            felhasznaloAdatai.FelhNev = textBoxFelhNev.Text;
+            felhasznaloAdatai.SzulDatum = DateTime.ParseExact(textBoxSzulDatum.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+            felhasznaloAdatai.Email = textBoxEmail.Text;
+            felhasznaloAdatai.Tel = textBoxTel.Text;
+            felhasznaloAdatai.Hirlevel = checkBoxHirlevel.IsChecked.Value;
+            felhasznaloAdatai.Nevnap = DateTime.ParseExact(textBoxNevnap.Text, "MM-dd", CultureInfo.InvariantCulture);
+            felhasznaloAdatai.Varos = textBoxVaros.Text;
+            felhasznaloAdatai.Utca = textBoxUtca.Text;
+            felhasznaloAdatai.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
+            //felhasznaloAdatai.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
+            felhasznaloAdatai.ErdeklodesiKorID = erdeklodesiKorID;
 
-                adatbazis.SubmitChanges();
-                MessageBox.Show("Adatait sikeresen frissitettuk!", "Adatait sikeresen frissitettuk!", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
+            adatbazis.SubmitChanges();
+            MessageBox.Show("Adatait sikeresen frissitettuk!", "Adatait sikeresen frissitettuk!", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void buttonVisszaFelhasznaloFooldalra_Click(object sender, RoutedEventArgs e)
@@ -270,6 +270,13 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             checkBoxKategoriaTortenelemEsEmber.IsEnabled = true;
             checkBoxKategoriaKlasszikusTudomanyok.IsEnabled = true;
             checkBoxKategoriaOktatas.IsEnabled = true;
+        }
+
+        private void buttonJelszoModositasa_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvesboltJelszoModositasa konyvesboltJelszoModositasa = new KonyvesboltJelszoModositasa(ID);
+            konyvesboltJelszoModositasa.Show();
+            this.Close();
         }
     }
 }

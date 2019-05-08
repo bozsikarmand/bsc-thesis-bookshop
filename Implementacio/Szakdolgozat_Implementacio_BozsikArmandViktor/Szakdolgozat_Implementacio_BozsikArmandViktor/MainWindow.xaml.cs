@@ -46,8 +46,15 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             {
                 AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
 
+                var felhasznaloJelszo = (from Felhasznalos in adatbazis.Felhasznalos
+                                        where
+                                        Felhasznalos.FelhNev == textBoxFelhNev.Text
+                                        select Felhasznalos.Jelszo).Single();
+
+                var jelszoHashEgyezik = BCrypt.Net.BCrypt.EnhancedVerify(passwordBoxJelszo.Password, felhasznaloJelszo);
                 var felhasznaloEllenorzese = adatbazis.Felhasznalos.FirstOrDefault(f => f.FelhNev.Equals(textBoxFelhNev.Text) &&
-                                                                                        f.Jelszo.Equals(passwordBoxJelszo.Password.ToString()));
+                                                                                        jelszoHashEgyezik == true);
+                //f.Jelszo.Equals(passwordBoxJelszo.Password.ToString()));
 
                 if (felhasznaloEllenorzese == null)
                 {

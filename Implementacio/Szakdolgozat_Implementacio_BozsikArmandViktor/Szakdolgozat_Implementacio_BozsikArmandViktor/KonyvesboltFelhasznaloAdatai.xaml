@@ -16,11 +16,8 @@
         <TextBox x:Name="textBoxEmail" HorizontalAlignment="Left" Height="56" Margin="8,379,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
         <TextBox x:Name="textBoxTel" HorizontalAlignment="Left" Height="56" Margin="8,440,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
         <PasswordBox x:Name="passwordBoxJelszo" IsEnabled="False" HorizontalAlignment="Left" Height="58" Margin="271,71,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
-        <PasswordBox x:Name="passwordBoxUjJelszo" HorizontalAlignment="Left" Height="56" Margin="271,134,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
-        <PasswordBox x:Name="passwordBoxUjJelszoMegint" HorizontalAlignment="Left" Height="56" Margin="271,195,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
-        <TextBox x:Name="textBoxVaros" HorizontalAlignment="Left" Height="56" Margin="271,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White" />
-        <TextBox x:Name="textBoxUtca" HorizontalAlignment="Left" Height="56" Margin="271,318,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
-        <TextBox x:Name="textBoxHazszam" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="271,379,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
+        <TextBox x:Name="textBoxVaros" HorizontalAlignment="Left" Height="56" Margin="271,134,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White" />
+        <TextBox x:Name="textBoxUtca" HorizontalAlignment="Left" Height="56" Margin="271,195,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
         <CheckBox x:Name="checkBoxKategoriaIsmeretterjeszto" Content="Ismeretterjeszto" Foreground="White" HorizontalAlignment="Left" Margin="34,522,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaIsmeretterjeszto_Checked" Unchecked="checkBoxKategoriaIsmeretterjeszto_Unchecked" Width="149"/>
         <CheckBox x:Name="checkBoxKategoriaSzamitastechnika" Content="Szamitastechnika" Foreground="White" HorizontalAlignment="Left" Margin="34,582,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaSzamitastechnika_Checked" Unchecked="checkBoxKategoriaSzamitastechnika_Unchecked" Width="157"/>
         <CheckBox x:Name="checkBoxKategoriaIrodalom" Content="Irodalom" Foreground="White" HorizontalAlignment="Left" Margin="34,542,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaIrodalom_Checked" Unchecked="checkBoxKategoriaIrodalom_Unchecked" Width="96"/>
@@ -33,5 +30,7 @@
         <StackPanel HorizontalAlignment="Left" Height="56" Margin="271,10,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42">
             <CheckBox x:Name="checkBoxHirlevel" Content="Hirlevel" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="White" Height="56" Width="157"/>
         </StackPanel>
+        <Button x:Name="buttonJelszoModositasa" Background="#FFD9442A" Foreground="White" Content="Jelszo modositasa" HorizontalAlignment="Left" Margin="271,337,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonJelszoModositasa_Click"/>
+        <TextBox x:Name="textBoxHazszam" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="271,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
     </Grid>
 </Window>
