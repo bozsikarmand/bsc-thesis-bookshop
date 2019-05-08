@@ -68,7 +68,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             erdeklodesiKorCB.Add(checkBoxKategoriaKlasszikusTudomanyok);
             erdeklodesiKorCB.Add(checkBoxKategoriaOktatas);
 
-            erdeklodesiKorCB[erdeklodesiKorIDAdatbazisbol].IsChecked = true;
+            erdeklodesiKorCB[erdeklodesiKorIDAdatbazisbol-1].IsChecked = true;
         }
 
         private void buttonFelhasznaloAdatokModositasa_Click(object sender, RoutedEventArgs e)
@@ -78,7 +78,14 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                      where f.ID == ID
                                      select f).Single();
 
-            felhasznaloAdatai.Jelszo = Jelszo;
+            if (Jelszo != null)
+            {
+                felhasznaloAdatai.Jelszo = Jelszo;
+            }
+            else
+            {
+                felhasznaloAdatai.Jelszo = passwordBoxJelszo.Password;
+            }
             felhasznaloAdatai.Vezeteknev = textBoxVezeteknev.Text;
             felhasznaloAdatai.Keresztnev = textBoxKeresztnev.Text;
             felhasznaloAdatai.Utonev = textBoxUtonev.Text;
