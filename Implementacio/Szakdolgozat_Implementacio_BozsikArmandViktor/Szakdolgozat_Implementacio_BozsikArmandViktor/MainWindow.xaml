@@ -6,7 +6,7 @@
         xmlns:fa="http://schemas.fontawesome.io/icons/"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
         mc:Ignorable="d"
-        Title="Udvozollek konyvesboltomban!" Height="500" Width="400">
+        Title="Udvozollek konyvesboltomban!" Height="449" Width="400">
     <Grid>
         <TabControl HorizontalAlignment="Left" Height="469" VerticalAlignment="Top" Width="397" BorderBrush="#FF060606" Background="#FF383F42" Foreground="White">
             <TabItem Width="198" Height="50" Header="Belepes">
@@ -15,12 +15,15 @@
                         <ColumnDefinition Width="28*"/>
                         <ColumnDefinition Width="37*"/>
                     </Grid.ColumnDefinitions>
-                    <Button x:Name="buttonBelepes" Content="Belepes" HorizontalAlignment="Left" Margin="10,285,0,0" VerticalAlignment="Top" Width="373" Height="78" Click="buttonBelepes_Click" Grid.ColumnSpan="2" Background="#FFD9442A" Foreground="White"/>
+                    <Button x:Name="buttonBelepes" Content="Belepes" HorizontalAlignment="Left" Margin="10,277,0,0" VerticalAlignment="Top" Width="287" Height="78" Click="buttonBelepes_Click" Grid.ColumnSpan="2" Background="#FFD9442A" Foreground="White"/>
                     <Label x:Name="labelFelhNev" Content="Felhasznalonev:" HorizontalAlignment="Left" Margin="10,111,0,0" VerticalAlignment="Top" Foreground="White"/>
                     <Label x:Name="labelJelszo" Content="Jelszo:" HorizontalAlignment="Left" Margin="10,195,0,0" VerticalAlignment="Top" Foreground="White"/>
                     <TextBox x:Name="textBoxFelhNev" HorizontalAlignment="Left" Height="40" Margin="10,142,0,0" TextWrapping="Wrap" Foreground="White" VerticalAlignment="Top" Width="373" Grid.ColumnSpan="2" Background="#FF383F42"/>
                     <PasswordBox x:Name="passwordBoxJelszo" HorizontalAlignment="Left" Margin="10,228,0,0" VerticalAlignment="Top" Width="370" Foreground="White" Height="40" Grid.ColumnSpan="2" Background="#FF383F42"/>
                     <fa:ImageAwesome Icon="User" VerticalAlignment="Center" HorizontalAlignment="Center" Height="105" Margin="136,10,163,296" Width="92" Grid.ColumnSpan="2" Foreground="White"/>
+                    <Button x:Name="buttonElfelejtettJelszo" HorizontalAlignment="Left" Margin="134,277,0,0" VerticalAlignment="Top" Width="78" Height="78" Click="buttonElfelejtettJelszo_Click" Background="#FF5E2AD8" Foreground="White" Grid.Column="1">
+                        <TextBlock Text="Elfelejtette a jelszavat?" TextAlignment="Center" TextWrapping="Wrap"></TextBlock>
+                    </Button>
                 </Grid>
             </TabItem>
             <TabItem Header="Regisztracio" Width="194">

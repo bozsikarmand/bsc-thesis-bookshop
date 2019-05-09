@@ -285,5 +285,12 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             konyvesboltJelszoModositasa.Show();
             this.Close();
         }
+
+        private void buttonVasarlasokMegtekintese_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvesboltFelhasznaloVasarlasai konyvesboltFelhasznaloVasarlasai = new KonyvesboltFelhasznaloVasarlasai(ID);
+            konyvesboltFelhasznaloVasarlasai.Show();
+            this.Close();
+        }
     }
 }

@@ -42,7 +42,14 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         private void buttonFelhasznaloLetrehozasa_Click(object sender, RoutedEventArgs e)
         {
+            AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
             bool helyesAJelszo = true;
+            var felhasznaloiNev = (from f
+                                   in adatbazis.Felhasznalos
+                                   where f.FelhNev == textBoxFelhNev.Text
+                                   select f.FelhNev).Single();
+
+            bool egyezikAFelhasznaloiNev = false;
 
             if (passwordBoxJelszo.Password != passwordBoxJelszoMegint.Password)
             {
@@ -68,9 +75,24 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             if (!passwordBoxJelszo.Password.Any(char.IsDigit))
             {
                 helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo  nem tartalmaz szamot! (pl. 1, 2, 3, 4, 5, 6, 7, 8)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("A megadott uj jelszo nem tartalmaz szamot! (pl. 1, 2, 3, 4, 5, 6, 7, 8)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+            if (textBoxFelhNev.Text.Equals(felhasznaloiNev))
+            {
+                egyezikAFelhasznaloiNev = true;
+                MessageBoxResult eredmeny = MessageBox.Show("A megadott felhasznaloi nevvel mar letezik felhasznalo! A OK gomb megnyomasa utan valaszthat masik nevet, mig a Megse/Cancel gomb megnyomasaval automatikusan visszater a bejelentkezesi feluletre!", "A megadott felhasznaloi nevvel mar letezik felhasznalo!", MessageBoxButton.OKCancel, MessageBoxImage.Error);
 
+                if (eredmeny == MessageBoxResult.OK)
+                { 
+                    
+                }
+                if (eredmeny == MessageBoxResult.Cancel)
+                {
+                    MainWindow mainWindow = new MainWindow();
+                    mainWindow.Show();
+                    this.Close();
+                }
+            }
             if (helyesAJelszo == false)
             {
                 passwordBoxJelszo.Password = "";
@@ -80,10 +102,8 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             {
                 try
                 {
-                    AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
                     Felhasznalo felhasznalo = new Felhasznalo();
-                    var felhasznalok = from f in adatbazis.Felhasznalos
-                                       select f;
+                    //var felhasznalok = from f in adatbazis.Felhasznalos select f;
 
                     felhasznalo.Vezeteknev = textBoxVezeteknev.Text;
                     felhasznalo.Keresztnev = textBoxKeresztnev.Text;

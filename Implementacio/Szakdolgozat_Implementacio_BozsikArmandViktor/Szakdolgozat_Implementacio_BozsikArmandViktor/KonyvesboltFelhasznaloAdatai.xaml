@@ -30,7 +30,8 @@
         <StackPanel HorizontalAlignment="Left" Height="56" Margin="271,10,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42">
             <CheckBox x:Name="checkBoxHirlevel" Content="Hirlevel" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="White" Height="56" Width="157"/>
         </StackPanel>
-        <Button x:Name="buttonJelszoModositasa" Background="#FFD9442A" Foreground="White" Content="Jelszo modositasa" HorizontalAlignment="Left" Margin="271,337,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonJelszoModositasa_Click"/>
+        <Button x:Name="buttonJelszoModositasa" Background="#FFD9442A" Foreground="White" Content="Jelszo modositasa" HorizontalAlignment="Left" Margin="271,415,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonJelszoModositasa_Click"/>
         <TextBox x:Name="textBoxHazszam" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="271,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
+        <Button x:Name="buttonVasarlasokMegtekintese" Background="#FFD9442A" Foreground="White" Content="Vasarlasok megtekintese" HorizontalAlignment="Left" Margin="271,329,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonVasarlasokMegtekintese_Click"/>
     </Grid>
 </Window>

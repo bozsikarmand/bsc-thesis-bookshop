@@ -93,5 +93,12 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             konyvesboltRegisztracio.Show();
             this.Close();
         }
+
+        private void buttonElfelejtettJelszo_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvesboltElfelejtettJelszo konyvesboltElfelejtettJelszo = new KonyvesboltElfelejtettJelszo();
+            konyvesboltElfelejtettJelszo.Show();
+            this.Close();
+        }
     }
 }
