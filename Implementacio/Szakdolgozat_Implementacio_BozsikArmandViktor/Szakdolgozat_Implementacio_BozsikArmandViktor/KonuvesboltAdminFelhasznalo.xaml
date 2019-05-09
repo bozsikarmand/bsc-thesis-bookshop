@@ -21,25 +21,25 @@
         <TextBox x:Name="textBoxKeresztnev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="513,107,0,0" TextWrapping="Wrap" Text="Keresztnev" VerticalAlignment="Top" Width="157" GotFocus="textBoxKeresztnev_GotFocus"/>
         <TextBox x:Name="textBoxUtonev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="513,170,0,0" TextWrapping="Wrap" Text="Utonev" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxFelhNev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="513,231,0,0" TextWrapping="Wrap" Text="Felhasznalonev" VerticalAlignment="Top" Width="157"/>
-        <TextBox x:Name="textBoxSzulDatum" HorizontalAlignment="Left" Height="56" Background="#FF383F42" Foreground="White" Margin="513,292,0,0" TextWrapping="Wrap" Text="SzulDatum" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxSzulDatum" HorizontalAlignment="Left" Height="56" Background="#FF383F42" Foreground="White" Margin="694,292,0,0" TextWrapping="Wrap" Text="SzulDatum" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxEmail" HorizontalAlignment="Left" Height="56" Margin="694,46,0,0" TextWrapping="Wrap"  Background="#FF383F42" Foreground="White" Text="Email" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxTel" HorizontalAlignment="Left" Height="56" Margin="694,107,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" Text="Tel" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxHirlevel" HorizontalAlignment="Left" Height="56" Margin="694,170,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" Text="Hirlevel" VerticalAlignment="Top" Width="157"/>
-        <TextBox x:Name="textBoxJelszo" HorizontalAlignment="Left" Height="56" Margin="694,231,0,0" TextWrapping="Wrap" Text="Jelszo" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="157"/>
-        <TextBox x:Name="textBoxNevnap" HorizontalAlignment="Left" Height="56" Margin="694,292,0,0" TextWrapping="Wrap" Text="Nevnap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="157"/>
+        <TextBox x:Name="textBoxNevnap" HorizontalAlignment="Left" Height="56" Margin="878,292,0,0" TextWrapping="Wrap" Text="Nevnap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="157"/>
         <Button x:Name="buttonHozzaadas" Content="Hozzaadas" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="513,366,0,0" VerticalAlignment="Top" Width="522" Height="51" Click="buttonHozzaadas_Click"/>
         <TextBox x:Name="textBoxVaros" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="878,46,0,0" TextWrapping="Wrap" Text="Varos" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxUtca" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="878,107,0,0" TextWrapping="Wrap" Text="Utca" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxHazszam" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="878,170,0,0" TextWrapping="Wrap" Text="Hazszam" VerticalAlignment="Top" Width="157"/>
-        <TextBox x:Name="textBoxErdeklodesiKorID" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="878,231,0,0" TextWrapping="Wrap" Text="ErdeklodesiKorID" VerticalAlignment="Top" Width="157"/>
-        <TextBox x:Name="textBoxJogID" HorizontalAlignment="Left" Height="56" Margin="878,292,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" Text="JogID" VerticalAlignment="Top" Width="157"/>
-        <GroupBox Header="Adminisztrator hozzaadasa" Foreground="White" BorderBrush="DarkRed" HorizontalAlignment="Left" Height="399" Margin="500,24,0,0" VerticalAlignment="Top" Width="549"/>
+        <TextBox x:Name="textBoxErdeklodesiKorID" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="513,292,0,0" TextWrapping="Wrap" Text="ErdeklodesiKorID" VerticalAlignment="Top" Width="157"/>
+        <GroupBox Header="Adminisztrator hozzaadasa" Foreground="White" BorderBrush="DarkRed" HorizontalAlignment="Left" Height="399" Margin="500,26,0,0" VerticalAlignment="Top" Width="549"/>
         <GroupBox Header="Felhasznalo adminisztracioja" Foreground="White" BorderBrush="DarkBlue" HorizontalAlignment="Left" Height="399" VerticalAlignment="Top" Width="495" Margin="0,26,0,0"/>
         <GroupBox Header="A felhasznalo vasarlasainak listaja" Foreground="White" BorderBrush="DarkBlue" HorizontalAlignment="Left" Height="166" Margin="0,426,0,0" VerticalAlignment="Top" Width="495">
             <DataGrid x:Name="dataGridFelhasznaloVasarlasai" HorizontalAlignment="Left" Height="130" Margin="4,10,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42"/>
         </GroupBox>
-        <GroupBox Header="A felhasznalo szamlainak listaja" Foreground="White" BorderBrush="DarkBlue" HorizontalAlignment="Left" Height="166" Margin="495,426,0,0" VerticalAlignment="Top" Width="495">
+        <GroupBox Header="A felhasznalo szamlainak listaja" Foreground="White" BorderBrush="DarkBlue" HorizontalAlignment="Left" Height="166" Margin="500,426,0,0" VerticalAlignment="Top" Width="490">
             <DataGrid x:Name="dataGridFelhasznaloSzamlai" HorizontalAlignment="Left" Height="130" Margin="4,10,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42"/>
         </GroupBox>
+        <PasswordBox x:Name="passwordBoxJelszo" HorizontalAlignment="Left" Height="56" Margin="694,231,0,0" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
+        <PasswordBox x:Name="passwordBoxJelszoMegint" HorizontalAlignment="Left" Height="56" Margin="878,231,0,0" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
     </Grid>
 </Window>

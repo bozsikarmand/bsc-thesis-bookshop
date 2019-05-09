@@ -155,26 +155,66 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
                 Felhasznalo felhasznalo = new Felhasznalo();
 
-                felhasznalo.Vezeteknev = textBoxVezeteknev.Text;
-                felhasznalo.Keresztnev = textBoxKeresztnev.Text;
-                felhasznalo.Utonev = textBoxUtonev.Text;
-                felhasznalo.FelhNev = textBoxFelhNev.Text;
-                felhasznalo.SzulDatum = DateTime.ParseExact(textBoxSzulDatum.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture); // !
-                felhasznalo.Email = textBoxEmail.Text;
-                felhasznalo.Tel = textBoxTel.Text;
-                felhasznalo.Hirlevel = Convert.ToBoolean(textBoxHirlevel.Text); // !
-                felhasznalo.Jelszo = textBoxJelszo.Text;
-                felhasznalo.Nevnap = DateTime.ParseExact(textBoxNevnap.Text, "MM-dd", CultureInfo.InvariantCulture); // !
-                felhasznalo.Varos = textBoxVaros.Text;
-                felhasznalo.Utca = textBoxUtca.Text;
-                felhasznalo.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
-                felhasznalo.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
-                felhasznalo.JogID = 1;
+                bool helyesAJelszo = false;
 
-                adatbazis.Felhasznalos.InsertOnSubmit(felhasznalo);
-                adatbazis.SubmitChanges();
-                MessageBox.Show("Az uj adminisztrator sikeresen felvetelre kerult a rendszerbe!");
-                DataGridFeltoltese();
+                if (passwordBoxJelszo.Password.ToString() != passwordBoxJelszoMegint.Password.ToString())
+                {
+                    helyesAJelszo = false;
+                    MessageBox.Show("A megadott jelszavak nem egyeznek!", "A jelszavak nem megfeleloek!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (passwordBoxJelszo.Password.Length < 16)
+                {
+                    helyesAJelszo = false;
+                    MessageBox.Show("A megadott uj jelszo kevesebb mint nyolc karakter!", "Az uj jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                }
+                if (passwordBoxJelszoMegint.Password.Length < 8)
+                {
+                    helyesAJelszo = false;
+                    MessageBox.Show("A megadott uj jelszo megerositese nem sikeres, mivel kevesebb mint 8 karakter!", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (!passwordBoxJelszo.Password.Any(char.IsUpper))
+                {
+                    helyesAJelszo = false;
+                    MessageBox.Show("A megadott uj jelszo nem tartalmaz nagybetut! (pl. A, B, C, D, E, F, G, H)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (!passwordBoxJelszo.Password.Any(char.IsDigit))
+                {
+                    helyesAJelszo = false;
+                    MessageBox.Show("A megadott uj jelszo  nem tartalmaz szamot! (pl. 1, 2, 3, 4, 5, 6, 7, 8)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+
+                if (helyesAJelszo == false)
+                {
+                    passwordBoxJelszo.Password = "";
+                    passwordBoxJelszoMegint.Password = "";
+                }
+                else
+                {
+                    var adminJelszo = passwordBoxJelszo.Password;
+                    var adminJelszoHash = BCrypt.Net.BCrypt.EnhancedHashPassword(adminJelszo);
+
+                    felhasznalo.Vezeteknev = textBoxVezeteknev.Text;
+                    felhasznalo.Keresztnev = textBoxKeresztnev.Text;
+                    felhasznalo.Utonev = textBoxUtonev.Text;
+                    felhasznalo.FelhNev = textBoxFelhNev.Text;
+                    felhasznalo.SzulDatum = DateTime.ParseExact(textBoxSzulDatum.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture); // !
+                    felhasznalo.Email = textBoxEmail.Text;
+                    felhasznalo.Tel = textBoxTel.Text;
+                    felhasznalo.Hirlevel = Convert.ToBoolean(textBoxHirlevel.Text); // !
+                    felhasznalo.Jelszo = passwordBoxJelszo.Password;
+                    felhasznalo.Nevnap = DateTime.ParseExact(textBoxNevnap.Text, "MM-dd", CultureInfo.InvariantCulture); // !
+                    felhasznalo.Varos = textBoxVaros.Text;
+                    felhasznalo.Utca = textBoxUtca.Text;
+                    felhasznalo.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
+                    felhasznalo.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
+                    felhasznalo.JogID = 1;
+
+                    adatbazis.Felhasznalos.InsertOnSubmit(felhasznalo);
+                    adatbazis.SubmitChanges();
+                    MessageBox.Show("Az uj adminisztrator sikeresen felvetelre kerult a rendszerbe!");
+                    DataGridFeltoltese();
+                }
             }
             catch (Exception ex)
             {
