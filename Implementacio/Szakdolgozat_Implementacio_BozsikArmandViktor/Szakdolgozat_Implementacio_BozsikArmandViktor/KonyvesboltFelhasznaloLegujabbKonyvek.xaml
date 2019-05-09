@@ -5,13 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
         mc:Ignorable="d"
-        Title="Legujabb konyvek" Height="380" Width="595.915" Background="Black" Loaded="Window_Loaded">
+        Title="Legujabb konyvek" Height="299.529" Width="588.091" Background="Black" Loaded="Window_Loaded">
     <Grid>
         <DataGrid x:Name="dataGridLegujabbKonyvek" HorizontalAlignment="Left" Height="216" Margin="10,41,0,0" VerticalAlignment="Top" Width="559" Background="#FF383F42"/>
         <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="588">
             <MenuItem x:Name="menuItemFelhasznaloiAdatok" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznaloi adatok" Height="22" Click="menuItemFelhasznaloiAdatok_Click"/>
             <MenuItem x:Name="menuItemKapcsolatfelvetel" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Segitsegre van szuksege?" Height="22" Click="menuItemKapcsolatfelvetel_Click"/>
         </Menu>
-        <Button x:Name="buttonVisszaFelhasznaloFooldalra" Background="#FFD9442A" Foreground="White" Content="&lt;&lt; Vissza" HorizontalAlignment="Left" Margin="10,274,0,0" VerticalAlignment="Top" Width="144" Height="65" Click="buttonVisszaFelhasznaloFooldalra_Click"/>
     </Grid>
 </Window>

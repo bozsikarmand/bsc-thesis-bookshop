@@ -26,13 +26,6 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             InitializeComponent();
         }
 
-        private void buttonVisszaFelhasznaloFooldalra_Click(object sender, RoutedEventArgs e)
-        {
-            KonyvesboltFelhasznaloFoablak konyvesboltFelhasznaloFoablak = new KonyvesboltFelhasznaloFoablak(ID);
-            konyvesboltFelhasznaloFoablak.Show();
-            this.Close();
-        }
-
         private void menuItemFelhasznaloiAdatok_Click(object sender, RoutedEventArgs e)
         {
             KonyvesboltFelhasznaloAdatai konyvesboltFelhasznaloAdatai = new KonyvesboltFelhasznaloAdatai(ID);

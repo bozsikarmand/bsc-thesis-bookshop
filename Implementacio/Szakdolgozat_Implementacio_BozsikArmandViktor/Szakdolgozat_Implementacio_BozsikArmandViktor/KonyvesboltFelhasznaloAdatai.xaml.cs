@@ -105,13 +105,6 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             MessageBox.Show("Adatait sikeresen frissitettuk!", "Adatait sikeresen frissitettuk!", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        private void buttonVisszaFelhasznaloFooldalra_Click(object sender, RoutedEventArgs e)
-        {
-            KonyvesboltFelhasznaloFoablak konyvesboltFelhasznaloFoablak = new KonyvesboltFelhasznaloFoablak(ID);
-            konyvesboltFelhasznaloFoablak.Show();
-            this.Close();
-        }
-
         private void checkBoxKategoriaIsmeretterjeszto_Checked(object sender, RoutedEventArgs e)
         {
             if (erdeklodesiKorCB[0].IsChecked == true)

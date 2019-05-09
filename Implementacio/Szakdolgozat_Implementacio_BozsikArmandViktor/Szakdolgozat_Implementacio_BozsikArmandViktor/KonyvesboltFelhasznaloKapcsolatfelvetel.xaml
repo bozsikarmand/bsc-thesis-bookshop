@@ -15,7 +15,7 @@
         <Label FontSize="22" Foreground="White" Content="E-mail:" HorizontalAlignment="Left" Margin="275,67,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.323,0.255"/>
         <Label FontSize="22" Foreground="White" Content="Uzenet:" HorizontalAlignment="Left" Margin="275,112,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.323,0.255"/>
         <TextBox x:Name="textBoxUzenet" AcceptsReturn="True" HorizontalAlignment="Left" Height="221" Margin="371,112,0,0" VerticalAlignment="Top" Width="400" Foreground="White" Background="#FF383F42" />
-        <Button x:Name="buttonUzenetKuldese" Content="Kuldes" HorizontalAlignment="Left" Margin="442,348,0,0" VerticalAlignment="Top" Width="329" Height="61" BorderBrush="Black" Background="#FFDD3333" OpacityMask="Black" Click="buttonUzenetKuldese_Click"/>
+        <Button x:Name="buttonUzenetKuldese" Content="Kuldes" HorizontalAlignment="Left" Margin="371,348,0,0" VerticalAlignment="Top" Width="400" Height="61" BorderBrush="Black" Background="#FFDD3333" OpacityMask="Black" Click="buttonUzenetKuldese_Click"/>
         <Button x:Name="buttonFacebook" HorizontalAlignment="Left" Margin="10,32,0,0" VerticalAlignment="Top" Width="228" Height="61" BorderBrush="Black" Background="#FF4267AA" OpacityMask="Black" Click="buttonFacebook_Click">
             <StackPanel Orientation="Horizontal">
                 <fa:FontAwesome Icon="FacebookOfficial" FontSize="42" Foreground="Black" />
@@ -29,6 +29,5 @@
                 <TextBlock TextWrapping="Wrap" Text="Kovess minket a Twitteren!" Width="104" TextAlignment="Center" VerticalAlignment="Center" Foreground="Black"/>
             </StackPanel>
         </Button>
-        <Button x:Name="buttonVisszaFelhasznaloFooldalra" Content="&lt;&lt;" HorizontalAlignment="Left" Margin="371,348,0,0" VerticalAlignment="Top" Width="66" Height="61" BorderBrush="Black" Background="#FFDD3333" OpacityMask="Black" Click="buttonVisszaFelhasznaloFooldalra_Click"/>
     </Grid>
 </Window>

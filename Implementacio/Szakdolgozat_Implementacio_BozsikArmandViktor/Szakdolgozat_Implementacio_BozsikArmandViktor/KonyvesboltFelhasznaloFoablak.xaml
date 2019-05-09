@@ -26,7 +26,7 @@
             <DataGrid.Columns>
             </DataGrid.Columns>
         </DataGrid>
-        <Label x:Name="labelFelhasznaloUdvozles" Content="" Foreground="White" HorizontalAlignment="Left" Margin="10,27,0,0" VerticalAlignment="Top" Height="26" Width="69"/>
+        <Label x:Name="labelFelhasznaloUdvozles" Content="" Foreground="White" HorizontalAlignment="Left" Margin="10,27,0,0" VerticalAlignment="Top" Height="26" Width="301"/>
         <Button x:Name="buttonTovabbAzESzamlaAtvetelehez" Background="#FFD9442A" Foreground="Black" IsEnabled="False" Content="Tovabb az e-szamla atvetelehez" HorizontalAlignment="Left" Margin="10,121.609,0,0" VerticalAlignment="Top" Width="1031" Height="51" Click="buttonTovabbAzESzamlaAtvetelehez_Click" Grid.Row="1"/>
         <DataGrid x:Name="dataGridKosar" HorizontalAlignment="Left" Height="296" Margin="574,122,0,0" VerticalAlignment="Top" Width="467" Background="#FF383F42" Grid.RowSpan="2" SelectionChanged="dataGridKosar_SelectionChanged">
             <DataGrid.Columns>
@@ -45,7 +45,7 @@
         </DataGrid>
         <Button x:Name="buttonKosarba" Background="#FFD9442A" Foreground="White" Content="Kosarba &gt;&gt;" HorizontalAlignment="Left" Margin="482,201,0,0" VerticalAlignment="Top" Width="87" Height="51" Click="buttonKosarba_Click"/>
         <Button x:Name="buttonKosarbol" Background="#FFD9442A" Foreground="White" Content="&lt;&lt; Kosarbol" HorizontalAlignment="Left" Margin="482,310,0,0" VerticalAlignment="Top" Width="87" Height="51" Click="buttonKosarbol_Click" Grid.RowSpan="2"/>
-        <Label x:Name="labelFelhasznaloTorzsvasarlo" Content="" Foreground="White" HorizontalAlignment="Left" Margin="833,29,0,0" VerticalAlignment="Top" Height="26" Width="208"/>
+        <Label x:Name="labelFelhasznaloTorzsvasarlo" Content="" Foreground="White" HorizontalAlignment="Left" Margin="831,29,0,0" VerticalAlignment="Top" Height="26" Width="210"/>
         <GridSplitter HorizontalAlignment="Left" Height="1027" Margin="522,-80,0,-388" VerticalAlignment="Top" Width="5" Background="White" RenderTransformOrigin="0.5,0.5" Grid.RowSpan="2">
             <GridSplitter.RenderTransform>
                 <TransformGroup>

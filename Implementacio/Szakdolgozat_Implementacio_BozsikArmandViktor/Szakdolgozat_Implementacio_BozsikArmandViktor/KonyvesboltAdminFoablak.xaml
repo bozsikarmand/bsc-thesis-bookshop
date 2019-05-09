@@ -10,6 +10,8 @@
         Title="Foablak (Adminisztrator)" Height="710.736" Width="800" Loaded="Window_Loaded">
     <Grid Background="Black">
         <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="792">
+            <MenuItem x:Name="menuItemFelhasznaloiAdatok" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznaloi adatok" Height="22" Click="menuItemFelhasznaloiAdatok_Click"/>
+            <Separator />
             <MenuItem Name="menuItemFelhasznalo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznalo" Height="22" Click="menuItemFelhasznalo_Click"/>
             <MenuItem Name="menuItemKonyv" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Konyv" Height="22" Click="menuItemKonyv_Click"/>
             <MenuItem Name="menuItemSzerzo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Szerzo" Height="22" Click="menuItemSzerzo_Click"/>

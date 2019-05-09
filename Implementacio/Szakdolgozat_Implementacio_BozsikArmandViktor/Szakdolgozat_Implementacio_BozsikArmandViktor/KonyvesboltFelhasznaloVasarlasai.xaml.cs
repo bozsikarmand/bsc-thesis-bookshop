@@ -47,13 +47,6 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             dataGridFelhasznaloVasarlasai.ItemsSource = felhasznaloVasarlasai;
         }
 
-        private void buttonVisszaFelhasznaloiAdatokhoz_Click(object sender, RoutedEventArgs e)
-        {
-            KonyvesboltFelhasznaloAdatai konyvesboltFelhasznaloAdatai = new KonyvesboltFelhasznaloAdatai(ID);
-            konyvesboltFelhasznaloAdatai.Show();
-            this.Close();
-        }
-
         private void menuItemKapcsolatfelvetel_Click(object sender, RoutedEventArgs e)
         {
             KonyvesboltFelhasznaloKapcsolatfelvetel konyvesboltFelhasznaloKapcsolatfelvetel = new KonyvesboltFelhasznaloKapcsolatfelvetel(ID);

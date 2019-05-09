@@ -50,7 +50,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             uzenet.From = new MailAddress("konyvesarmand@gmail.com");
             uzenet.To.Add(felhasznalo.Email);
             uzenet.Subject = "Ideiglenes jelszo kikuldese. Kerem valtoztassa meg az elso belepesnel!";
-            uzenet.Body = String.Concat("Tisztelt ", felhasznalo.Vezeteknev, " ", felhasznalo.Keresztnev, "!", "\n", "Jelszopotlast kezdemenyezett alkalmazasunkban, igy ezuton kuldjuk ideiglenes jelszavat:\n\n" + ideiglenesJelszo + "\n\nAmennyiben nem On kezdemenyezte a jelszocseret, kerem valaszoljon ezen levelre!");
+            uzenet.Body = String.Concat("Tisztelt ", felhasznalo.Vezeteknev, " ", felhasznalo.Keresztnev, "!", "\n\n", "Jelszopotlast kezdemenyezett alkalmazasunkban, igy ezuton kuldjuk ideiglenes jelszavat:\n\n" + ideiglenesJelszo + "\n\nAmennyiben nem On kezdemenyezte a jelszocseret, kerem valaszoljon ezen levelre!");
 
             smtp.Port = 587;
             smtp.Credentials = new System.Net.NetworkCredential("konyvesarmand", "qcrnbbsskbshovcg");

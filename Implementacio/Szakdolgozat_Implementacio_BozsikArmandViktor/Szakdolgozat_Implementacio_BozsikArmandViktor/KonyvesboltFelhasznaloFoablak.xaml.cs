@@ -85,7 +85,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             catch (Exception)
             {
                 dataGridKosar.Items.Clear();
-                MessageBox.Show("A kivalasztott e-konyvet mar egyszer megvetted!", "Figyelem", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("A kivalasztott e-konyvet mar egyszer megvette!", "Figyelem", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -121,7 +121,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                        where f.ID == ID
                                        select f).Single();
 
-            labelFelhasznaloUdvozles.Content = String.Concat("Udvozollek, ", felhasznaloUdvozles.Vezeteknev, " ", felhasznaloUdvozles.Keresztnev, "!");
+            labelFelhasznaloUdvozles.Content = String.Concat("Udvozlom, ", felhasznaloUdvozles.Vezeteknev, " ", felhasznaloUdvozles.Keresztnev, "!");
 
             Latogatas latogatas = new Latogatas();
             latogatas.Datum = DateTime.Now;
@@ -137,11 +137,11 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
             if (felhasznaloTorzsvasarlo >= 5)
             {
-                labelFelhasznaloTorzsvasarlo.Content = "A torzsvasarloi program tagja vagy!";
+                labelFelhasznaloTorzsvasarlo.Content = "On mar a torzsvasarloi program tagja!";
             }
             else
             {
-                labelFelhasznaloTorzsvasarlo.Content = "Nem vagy torzsvasarloi program tag!";
+                labelFelhasznaloTorzsvasarlo.Content = "On meg nem tagja torzsvasarloi programunknak!";
             }
         }
 

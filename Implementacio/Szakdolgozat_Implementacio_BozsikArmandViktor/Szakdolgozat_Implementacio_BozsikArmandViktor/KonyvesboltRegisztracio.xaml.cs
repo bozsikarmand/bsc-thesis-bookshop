@@ -42,102 +42,112 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         private void buttonFelhasznaloLetrehozasa_Click(object sender, RoutedEventArgs e)
         {
-            AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
-            bool helyesAJelszo = true;
-            var felhasznaloiNev = (from f
-                                   in adatbazis.Felhasznalos
-                                   where f.FelhNev == textBoxFelhNev.Text
-                                   select f.FelhNev).Single();
+            try
+            {
+                AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
+                bool helyesAJelszo = true;
+                var felhasznaloiNev = (from f
+                                       in adatbazis.Felhasznalos
+                                       where f.FelhNev == textBoxFelhNev.Text
+                                       select f.FelhNev).SingleOrDefault();
 
-            bool egyezikAFelhasznaloiNev = false;
+                bool egyezikAFelhasznaloiNev = false;
 
-            if (passwordBoxJelszo.Password != passwordBoxJelszoMegint.Password)
-            {
-                helyesAJelszo = false;
-                MessageBox.Show("A megadott jelszavak nem egyeznek!", "A jelszavak nem megfeleloek!", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            if (passwordBoxJelszo.Password.Length < 8)
-            {
-                helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo kevesebb mint nyolc karakter!", "Az uj jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
-
-            }
-            if (passwordBoxJelszoMegint.Password.Length < 8)
-            {
-                helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo megerositese nem sikeres, mivel kevesebb mint 8 karakter!", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            if (!passwordBoxJelszo.Password.Any(char.IsUpper))
-            {
-                helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo nem tartalmaz nagybetut! (pl. A, B, C, D, E, F, G, H)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            if (!passwordBoxJelszo.Password.Any(char.IsDigit))
-            {
-                helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo nem tartalmaz szamot! (pl. 1, 2, 3, 4, 5, 6, 7, 8)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            if (textBoxFelhNev.Text.Equals(felhasznaloiNev))
-            {
-                egyezikAFelhasznaloiNev = true;
-                MessageBoxResult eredmeny = MessageBox.Show("A megadott felhasznaloi nevvel mar letezik felhasznalo! A OK gomb megnyomasa utan valaszthat masik nevet, mig a Megse/Cancel gomb megnyomasaval automatikusan visszater a bejelentkezesi feluletre!", "A megadott felhasznaloi nevvel mar letezik felhasznalo!", MessageBoxButton.OKCancel, MessageBoxImage.Error);
-
-                if (eredmeny == MessageBoxResult.OK)
-                { 
-                    
-                }
-                if (eredmeny == MessageBoxResult.Cancel)
+                if (passwordBoxJelszo.Password != passwordBoxJelszoMegint.Password)
                 {
-                    MainWindow mainWindow = new MainWindow();
-                    mainWindow.Show();
-                    this.Close();
+                    helyesAJelszo = false;
+                    MessageBox.Show("A megadott jelszavak nem egyeznek!", "A jelszavak nem megfeleloek!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (passwordBoxJelszo.Password.Length < 8)
+                {
+                    helyesAJelszo = false;
+                    MessageBox.Show("A megadott uj jelszo kevesebb mint 8 karakter!", "Az uj jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                }
+                if (passwordBoxJelszoMegint.Password.Length < 8)
+                {
+                    helyesAJelszo = false;
+                    MessageBox.Show("A megadott uj jelszo megerositese nem sikeres, mivel kevesebb mint 8 karakter!", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (!passwordBoxJelszo.Password.Any(char.IsUpper))
+                {
+                    helyesAJelszo = false;
+                    MessageBox.Show("A megadott uj jelszo nem tartalmaz nagybetut! (pl. A, B, C, D, E, F, G, H)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (!passwordBoxJelszo.Password.Any(char.IsDigit))
+                {
+                    helyesAJelszo = false;
+                    MessageBox.Show("A megadott uj jelszo nem tartalmaz szamot! (pl. 1, 2, 3, 4, 5, 6, 7, 8)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (felhasznaloiNev == null)
+                {
+                    egyezikAFelhasznaloiNev = false;
+
+                    if (helyesAJelszo == false)
+                    {
+                        passwordBoxJelszo.Password = "";
+                        passwordBoxJelszoMegint.Password = "";
+                    }
+                    else
+                    {
+                        try
+                        {
+                            Felhasznalo felhasznalo = new Felhasznalo();
+                            //var felhasznalok = from f in adatbazis.Felhasznalos select f;
+
+                            felhasznalo.Vezeteknev = textBoxVezeteknev.Text;
+                            felhasznalo.Keresztnev = textBoxKeresztnev.Text;
+                            felhasznalo.Utonev = textBoxUtonev.Text;
+                            felhasznalo.FelhNev = textBoxFelhNev.Text;
+                            felhasznalo.SzulDatum = DateTime.ParseExact(textBoxSzulDatum.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture); // !
+                            felhasznalo.Email = textBoxEmail.Text;
+                            felhasznalo.Tel = textBoxTel.Text;
+                            //felhasznalo.Hirlevel = Convert.ToBoolean(textBoxHirlevel.Text); // !
+                            felhasznalo.Hirlevel = checkBoxHirlevel.IsChecked.Value;
+                            felhasznalo.Jelszo = BCrypt.Net.BCrypt.EnhancedHashPassword(passwordBoxJelszo.Password);
+                            // yyyy-mm-dd
+                            felhasznalo.Nevnap = DateTime.ParseExact(textBoxNevnap.Text, "MM-dd", CultureInfo.InvariantCulture); // !
+                            felhasznalo.Varos = textBoxVaros.Text;
+                            felhasznalo.Utca = textBoxUtca.Text;
+                            felhasznalo.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
+                            //felhasznalo.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
+
+                            felhasznalo.ErdeklodesiKorID = erdeklodesiKorID;
+
+                            felhasznalo.JogID = 2;
+
+                            adatbazis.Felhasznalos.InsertOnSubmit(felhasznalo);
+                            adatbazis.SubmitChanges();
+                            MessageBox.Show("On sikeresen regisztralt rendszerunkben! Automatikusan visszairanyitjuk a kezdo oldalra ahol belephet az adataival!");
+
+                            MainWindow mainWindow = new MainWindow();
+                            mainWindow.Show();
+                            this.Close();
+                        }
+                        catch
+                        {
+                            MessageBox.Show("A regisztracios kerelmevel kapcsolatban hibakat eszleltunk! Kerem tekintse at es javitsa adatait, majd probalja ujra az urlap elkuldeset!", "Tajekoztatas", MessageBoxButton.OK, MessageBoxImage.Stop);
+                        }
+                    }
+                }
+                else if (felhasznaloiNev.Equals(textBoxFelhNev.Text))
+                {
+                    egyezikAFelhasznaloiNev = true;
+                    if (egyezikAFelhasznaloiNev)
+                    {
+                        MessageBox.Show("A kivant felhasznalonevvel mar regisztraltak rendszerunkbe!", "A valasztott felhasznalonev nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                        textBoxFelhNev.Text = "";
+                    }
+                    if (helyesAJelszo == false)
+                    {
+                        passwordBoxJelszo.Password = "";
+                        passwordBoxJelszoMegint.Password = "";
+                    }
                 }
             }
-            if (helyesAJelszo == false)
+            catch (Exception)
             {
-                passwordBoxJelszo.Password = "";
-                passwordBoxJelszoMegint.Password = "";
-            }
-            else
-            {
-                try
-                {
-                    Felhasznalo felhasznalo = new Felhasznalo();
-                    //var felhasznalok = from f in adatbazis.Felhasznalos select f;
-
-                    felhasznalo.Vezeteknev = textBoxVezeteknev.Text;
-                    felhasznalo.Keresztnev = textBoxKeresztnev.Text;
-                    felhasznalo.Utonev = textBoxUtonev.Text;
-                    felhasznalo.FelhNev = textBoxFelhNev.Text;
-                    felhasznalo.SzulDatum = DateTime.ParseExact(textBoxSzulDatum.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture); // !
-                    felhasznalo.Email = textBoxEmail.Text;
-                    felhasznalo.Tel = textBoxTel.Text;
-                    //felhasznalo.Hirlevel = Convert.ToBoolean(textBoxHirlevel.Text); // !
-                    felhasznalo.Hirlevel = checkBoxHirlevel.IsChecked.Value;
-                    felhasznalo.Jelszo = BCrypt.Net.BCrypt.EnhancedHashPassword(passwordBoxJelszo.Password);
-                    // yyyy-mm-dd
-                    felhasznalo.Nevnap = DateTime.ParseExact(textBoxNevnap.Text, "MM-dd", CultureInfo.InvariantCulture); // !
-                    felhasznalo.Varos = textBoxVaros.Text;
-                    felhasznalo.Utca = textBoxUtca.Text;
-                    felhasznalo.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
-                    //felhasznalo.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
-
-                    felhasznalo.ErdeklodesiKorID = erdeklodesiKorID;
-
-                    felhasznalo.JogID = 2;
-
-                    adatbazis.Felhasznalos.InsertOnSubmit(felhasznalo);
-                    adatbazis.SubmitChanges();
-                    MessageBox.Show("On sikeresen regisztralt rendszerunkben! Automatikusan visszairanyitjuk a kezdo oldalra ahol belephet az adataival!");
-
-                    MainWindow mainWindow = new MainWindow();
-                    mainWindow.Show();
-                    this.Close();
-                }
-                catch
-                {
-                    MessageBox.Show("A regisztracios kerelmevel kapcsolatban hibakat eszleltunk! Kerem tekintse at es javitsa adatait, majd probalja ujra az urlap elkuldeset!", "Tajekoztatas", MessageBoxButton.OK, MessageBoxImage.Stop);
-                }
+                MessageBox.Show("Helytelen adat!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

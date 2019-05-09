@@ -83,7 +83,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
             SaveFileDialog szamlaMenteseDialog = new SaveFileDialog();
             szamlaMenteseDialog.Filter = "PDF|*.pdf";
-            szamlaMenteseDialog.Title = "Kerem adja meg, hogy hova illetve milyen neven mentsuk el a a PDF e-szamlat";
+            szamlaMenteseDialog.Title = "Kerem adja meg, hogy hova, illetve milyen neven mentsuk el a a PDF e-szamlat";
 
             bool? eredmeny = szamlaMenteseDialog.ShowDialog();
 

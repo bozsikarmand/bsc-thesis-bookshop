@@ -72,7 +72,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                        where f.ID == ID
                                        select f).Single();
 
-            labelAdminUdvozles.Content = String.Concat("Udvozollek, ", adminUdvozles.Vezeteknev, " ", adminUdvozles.Keresztnev,"!");
+            labelAdminUdvozles.Content = String.Concat("Udvozlom, ", adminUdvozles.Vezeteknev, " ", adminUdvozles.Keresztnev,"!");
 
             Latogatas latogatas = new Latogatas();
             latogatas.Datum = DateTime.Now;
@@ -149,6 +149,13 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         private void CartesianChart_Loaded(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void menuItemFelhasznaloiAdatok_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvesboltFelhasznaloAdatai konyvesboltFelhasznaloAdatai = new KonyvesboltFelhasznaloAdatai(ID);
+            konyvesboltFelhasznaloAdatai.Show();
+            this.Close();
         }
     }
 }

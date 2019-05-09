@@ -38,7 +38,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
                 uzenet.From = new MailAddress(textBoxEMail.Text);
                 uzenet.To.Add("konyvesarmand@gmail.com");
-                uzenet.Subject = "Uzenet erkezett egy regisztralt felhasznalodtol!";
+                uzenet.Subject = "Uzenet erkezett egy regisztralt felhasznalotol!";
                 uzenet.Body = "Nev: " + textBoxNev.Text + 
                               "\n" + 
                               "Email: " + textBoxEMail.Text + 
@@ -50,7 +50,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 smtp.EnableSsl = true;
                 smtp.Send(uzenet);
 
-                MessageBox.Show("Az uzeneted elkuldesre kerult munkatarsaink szamara!");
+                MessageBox.Show("Az uzenete elkuldesre kerult munkatarsaink szamara!");
             }
             catch (Exception)
             {
@@ -77,13 +77,6 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         private void buttonTwitter_Click(object sender, RoutedEventArgs e)
         {
             Process.Start("https://twitter.com/bozsikarmand");
-        }
-
-        private void buttonVisszaFelhasznaloFooldalra_Click(object sender, RoutedEventArgs e)
-        {
-            KonyvesboltFelhasznaloFoablak konyvesboltFelhasznaloFoablak = new KonyvesboltFelhasznaloFoablak(ID);
-            konyvesboltFelhasznaloFoablak.Show();
-            this.Close();
         }
     }
 }
