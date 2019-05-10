@@ -47,5 +47,12 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
             dataGridLegujabbKonyvek.ItemsSource = legujabbKonyvek;
         }
+
+        private void buttonVisszaAFelhasznaloiFooldalra_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvesboltFelhasznaloFoablak konyvesboltFelhasznaloFoablak = new KonyvesboltFelhasznaloFoablak(ID);
+            konyvesboltFelhasznaloFoablak.Show();
+            this.Close();
+        }
     }
 }

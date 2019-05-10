@@ -19,8 +19,10 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
     /// </summary>
     public partial class KonuvesboltAdminSzerzo : Window
     {
-        public KonuvesboltAdminSzerzo()
+        private int ID;
+        public KonuvesboltAdminSzerzo(int ID)
         {
+            this.ID = ID;
             InitializeComponent();
             DataGridFeltoltese();
         }
@@ -167,15 +169,22 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         private void menuItemFelhasznalo_Click(object sender, RoutedEventArgs e)
         {
-            KonuvesboltAdminFelhasznalo konuvesboltAdminFelhasznalo = new KonuvesboltAdminFelhasznalo();
+            KonuvesboltAdminFelhasznalo konuvesboltAdminFelhasznalo = new KonuvesboltAdminFelhasznalo(ID);
             konuvesboltAdminFelhasznalo.Show();
             this.Close();
         }
 
         private void menuItemKonyv_Click(object sender, RoutedEventArgs e)
         {
-            KonyvesboltAdminKonyv konyvesboltAdminKonyv = new KonyvesboltAdminKonyv();
+            KonyvesboltAdminKonyv konyvesboltAdminKonyv = new KonyvesboltAdminKonyv(ID);
             konyvesboltAdminKonyv.Show();
+            this.Close();
+        }
+
+        private void buttonVisszaAdminFooldalra_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvtarFoablak konyvesbooltAdminFoablak = new KonyvtarFoablak(ID);
+            konyvesbooltAdminFoablak.Show();
             this.Close();
         }
     }

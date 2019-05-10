@@ -25,12 +25,13 @@
         <CheckBox x:Name="checkBoxKategoriaKlasszikusTudomanyok" Content="Klasszikus tudomanyok" Foreground="White" HorizontalAlignment="Left" Margin="34,562,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaKlasszikusTudomanyok_Checked" Unchecked="checkBoxKategoriaKlasszikusTudomanyok_Unchecked" Width="202"/>
         <CheckBox x:Name="checkBoxKategoriaOktatas" Content="Oktatas" Foreground="White" HorizontalAlignment="Left" Margin="34,622,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaOktatas_Checked" Unchecked="checkBoxKategoriaOktatas_Unchecked" Width="85"/>
         <GroupBox Header="Erdeklodesi korok" Foreground="White" HorizontalAlignment="Left" Height="145" Margin="8,502,0,0" VerticalAlignment="Top" Width="239"/>
-        <Button x:Name="buttonFelhasznaloAdatokModositasa" Background="#FFD9442A" Foreground="White" Content="Adatok modositasa" HorizontalAlignment="Left" Margin="271,529,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonFelhasznaloAdatokModositasa_Click"/>
+        <Button x:Name="buttonFelhasznaloAdatokModositasa" Background="#FFD9442A" Foreground="White" Content="Adatok modositasa" HorizontalAlignment="Left" Margin="271,505,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonFelhasznaloAdatokModositasa_Click"/>
         <StackPanel HorizontalAlignment="Left" Height="56" Margin="271,10,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42">
             <CheckBox x:Name="checkBoxHirlevel" Content="Hirlevel" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="White" Height="56" Width="157"/>
         </StackPanel>
-        <Button x:Name="buttonJelszoModositasa" Background="#FFD9442A" Foreground="White" Content="Jelszo modositasa" HorizontalAlignment="Left" Margin="271,445,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonJelszoModositasa_Click"/>
+        <Button x:Name="buttonJelszoModositasa" Background="#FFD9442A" Foreground="White" Content="Jelszo modositasa" HorizontalAlignment="Left" Margin="271,422,0,0" VerticalAlignment="Top" Width="238" Height="66" Click="buttonJelszoModositasa_Click"/>
         <TextBox x:Name="textBoxHazszam" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="271,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
-        <Button x:Name="buttonVasarlasokMegtekintese" Background="#FFD9442A" Foreground="White" Content="Vasarlasok megtekintese" HorizontalAlignment="Left" Margin="271,359,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonVasarlasokMegtekintese_Click"/>
+        <Button x:Name="buttonVasarlasokMegtekintese" Background="#FFD9442A" Foreground="White" Content="Vasarlasok megtekintese" HorizontalAlignment="Left" Margin="271,342,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonVasarlasokMegtekintese_Click"/>
+        <Button x:Name="buttonVisszaFooldalra" Content="&lt;&lt;Vissza" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="271,590,0,0" VerticalAlignment="Top" Width="238" Height="57" Click="buttonVisszaFooldalra_Click"/>
     </Grid>
 </Window>

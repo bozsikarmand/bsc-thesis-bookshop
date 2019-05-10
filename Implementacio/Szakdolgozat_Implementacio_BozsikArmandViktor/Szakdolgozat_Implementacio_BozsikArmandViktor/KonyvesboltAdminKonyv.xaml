@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
         mc:Ignorable="d"
-        Title="Konyvek adminisztracioja" Height="450" Width="870">
+        Title="Konyvek adminisztracioja" Height="532.059" Width="870">
     <Grid Background="Black">
         <DataGrid x:Name="dataGridKonyv" HorizontalAlignment="Left" Height="326" Margin="10,27,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42">
             <DataGrid.Columns>
@@ -28,5 +28,6 @@
         <TextBox x:Name="textBoxNyelv" HorizontalAlignment="Left" Height="56" Margin="694,223,0,0" TextWrapping="Wrap" Text="Nyelv" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
         <TextBox x:Name="textBoxCim" HorizontalAlignment="Left" Height="56" Margin="694,284,0,0" TextWrapping="Wrap" Text="Cim" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
         <Button x:Name="buttonHozzaadas" Background="#FFD9442A" Foreground="White" Content="Hozzaadas" HorizontalAlignment="Left" Margin="513,358,0,0" VerticalAlignment="Top" Width="338" Height="51" Click="buttonHozzaadas_Click"/>
+        <Button x:Name="buttonVisszaAdminFooldalra" Content="&lt;&lt;Vissza" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,434,0,0" VerticalAlignment="Top" Width="178" Height="57" Click="buttonVisszaAdminFooldalra_Click"/>
     </Grid>
 </Window>

@@ -36,7 +36,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         /// <param name="e"></param>
         private void menuItemFelhasznalo_Click(object sender, RoutedEventArgs e)
         {
-            KonuvesboltAdminFelhasznalo konyvesboltAdminFelhasznalo = new KonuvesboltAdminFelhasznalo();
+            KonuvesboltAdminFelhasznalo konyvesboltAdminFelhasznalo = new KonuvesboltAdminFelhasznalo(ID);
             konyvesboltAdminFelhasznalo.Show();
             this.Close();
         }
@@ -48,7 +48,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         /// <param name="e"></param>
         private void menuItemKonyv_Click(object sender, RoutedEventArgs e)
         {
-            KonyvesboltAdminKonyv konyvesboltAdminKonyv = new KonyvesboltAdminKonyv();
+            KonyvesboltAdminKonyv konyvesboltAdminKonyv = new KonyvesboltAdminKonyv(ID);
             konyvesboltAdminKonyv.Show();
             this.Close();
         }
@@ -60,7 +60,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         /// <param name="e"></param>
         private void menuItemSzerzo_Click(object sender, RoutedEventArgs e)
         {
-            KonuvesboltAdminSzerzo konyvesboltAdminSzerzo = new KonuvesboltAdminSzerzo();
+            KonuvesboltAdminSzerzo konyvesboltAdminSzerzo = new KonuvesboltAdminSzerzo(ID);
             konyvesboltAdminSzerzo.Show();
             this.Close();
         }

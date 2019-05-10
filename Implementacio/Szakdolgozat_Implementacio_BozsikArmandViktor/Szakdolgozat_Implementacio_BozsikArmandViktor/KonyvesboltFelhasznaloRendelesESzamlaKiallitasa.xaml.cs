@@ -489,7 +489,14 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                     MessageBox.Show("Hiba! A tetelek listaja ures!");
                 }
             }
-            MessageBox.Show("A kivant neven elmentettuk szamlajat es el is kuldtuk azt regisztralt email cimere!", "Koszonjuk!", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBoxResult siker = MessageBox.Show("A kivant neven elmentettuk szamlajat es el is kuldtuk azt regisztralt email cimere!", "Koszonjuk!", MessageBoxButton.OK, MessageBoxImage.Information);
+
+            if (siker == MessageBoxResult.OK)
+            {
+                KonyvesboltFelhasznaloFoablak konyvesboltFelhasznaloFoablak = new KonyvesboltFelhasznaloFoablak(ID);
+                konyvesboltFelhasznaloFoablak.Show();
+                this.Close();
+            }
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)

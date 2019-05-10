@@ -20,8 +20,10 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
     /// </summary>
     public partial class KonuvesboltAdminFelhasznalo : Window
     {
-        public KonuvesboltAdminFelhasznalo()
+        private int ID;
+        public KonuvesboltAdminFelhasznalo(int ID)
         {
+            this.ID = ID;
             InitializeComponent();
             DataGridFeltoltese();
         }
@@ -268,14 +270,14 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         private void menuItemKonyv_Click(object sender, RoutedEventArgs e)
         {
-            KonyvesboltAdminKonyv konyvesboltAdminKonyv = new KonyvesboltAdminKonyv();
+            KonyvesboltAdminKonyv konyvesboltAdminKonyv = new KonyvesboltAdminKonyv(ID);
             konyvesboltAdminKonyv.Show();
             this.Close();
         }
 
         private void menuItemSzerzo_Click(object sender, RoutedEventArgs e)
         {
-            KonuvesboltAdminSzerzo konuvesboltAdminSzerzo = new KonuvesboltAdminSzerzo();
+            KonuvesboltAdminSzerzo konuvesboltAdminSzerzo = new KonuvesboltAdminSzerzo(ID);
             konuvesboltAdminSzerzo.Show();
             this.Close();
         }
@@ -331,6 +333,13 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                          Szamlas.Tartalom
                                      };
             dataGridFelhasznaloSzamlai.ItemsSource = felhasznaloSzamlai;
+        }
+
+        private void buttonVisszaAdminFooldalra_Click(object sender, RoutedEventArgs e)
+        {
+            KonyvtarFoablak konyvesboltAdminFoablak = new KonyvtarFoablak(ID);
+            konyvesboltAdminFoablak.Show();
+            this.Close();
         }
     }
 }

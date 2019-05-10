@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
         mc:Ignorable="d"
-        Title="Felhasznalok adminisztracioja" Height="628" Width="1060" Loaded="Window_Loaded">
+        Title="Felhasznalok adminisztracioja" Height="716" Width="1060" Loaded="Window_Loaded">
     <Grid Background="Black" Margin="0,0,0,0">
         <DataGrid x:Name="dataGridFelhasznalo" HorizontalAlignment="Left" Height="310" Margin="10,46,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42" SelectionChanged="dataGridFelhasznalo_SelectionChanged">
             <DataGrid.Columns>
@@ -31,15 +31,16 @@
         <TextBox x:Name="textBoxUtca" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="878,107,0,0" TextWrapping="Wrap" Text="Utca" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxHazszam" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="878,170,0,0" TextWrapping="Wrap" Text="Hazszam" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxErdeklodesiKorID" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="513,292,0,0" TextWrapping="Wrap" Text="ErdeklodesiKorID" VerticalAlignment="Top" Width="157"/>
-        <GroupBox Header="Adminisztrator hozzaadasa" Foreground="White" BorderBrush="DarkRed" HorizontalAlignment="Left" Height="399" Margin="500,26,0,0" VerticalAlignment="Top" Width="549"/>
+        <GroupBox Header="Adminisztrator hozzaadasa" Foreground="White" BorderBrush="DarkRed" HorizontalAlignment="Left" Height="330" Margin="500,26,0,0" VerticalAlignment="Top" Width="549"/>
         <GroupBox Header="Felhasznalo adminisztracioja" Foreground="White" BorderBrush="DarkBlue" HorizontalAlignment="Left" Height="399" VerticalAlignment="Top" Width="495" Margin="0,26,0,0"/>
         <GroupBox Header="A felhasznalo vasarlasainak listaja" Foreground="White" BorderBrush="DarkBlue" HorizontalAlignment="Left" Height="166" Margin="0,426,0,0" VerticalAlignment="Top" Width="495">
             <DataGrid x:Name="dataGridFelhasznaloVasarlasai" HorizontalAlignment="Left" Height="130" Margin="4,10,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42"/>
         </GroupBox>
-        <GroupBox Header="A felhasznalo szamlainak listaja" Foreground="White" BorderBrush="DarkBlue" HorizontalAlignment="Left" Height="166" Margin="500,426,0,0" VerticalAlignment="Top" Width="490">
-            <DataGrid x:Name="dataGridFelhasznaloSzamlai" HorizontalAlignment="Left" Height="130" Margin="4,10,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42"/>
+        <GroupBox Header="A felhasznalo szamlainak listaja" Foreground="White" BorderBrush="DarkBlue" HorizontalAlignment="Left" Height="166" Margin="500,426,0,0" VerticalAlignment="Top" Width="549">
+            <DataGrid x:Name="dataGridFelhasznaloSzamlai" HorizontalAlignment="Left" Height="130" Margin="4,10,0,0" VerticalAlignment="Top" Width="530" Background="#FF383F42"/>
         </GroupBox>
         <PasswordBox x:Name="passwordBoxJelszo" HorizontalAlignment="Left" Height="56" Margin="694,231,0,0" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
         <PasswordBox x:Name="passwordBoxJelszoMegint" HorizontalAlignment="Left" Height="56" Margin="878,231,0,0" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
+        <Button x:Name="buttonVisszaAdminFooldalra" Content="&lt;&lt;Vissza" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,618,0,0" VerticalAlignment="Top" Width="178" Height="57" Click="buttonVisszaAdminFooldalra_Click"/>
     </Grid>
 </Window>
