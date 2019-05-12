@@ -83,11 +83,10 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             {
                 hazszamHelyes = false;
                 MessageBox.Show("A megadott hazszam nem megengedett formatumu!", "A megadott hazszam nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
-
-                if (hazszamHelyes == false)
-                {
-                    textBoxHazszam.Text = "";
-                }
+            }
+            else
+            {
+                hazszamHelyes = true;
             }
             if (Jelszo != null)
             {
@@ -96,6 +95,10 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             if (Jelszo == null)
             {
                 felhasznaloAdatai.Jelszo = passwordBoxJelszo.Password;
+            }
+            if (hazszamHelyes == false)
+            {
+                textBoxHazszam.Text = "";
             }
             if (hazszamHelyes)
             {
