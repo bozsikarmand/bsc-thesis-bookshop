@@ -28,6 +28,9 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             DataGridFeltoltese();
         }
 
+        int erdeklodesiKorID = 0;
+        List<CheckBox> erdeklodesiKorCB = new List<CheckBox>();
+
         /// <summary>
         /// Letrehozom a DataContextet, mely az objektum-relacios modellt reprezentalja
         /// Az osszes felhasznalo lekerdezesre kerul
@@ -165,6 +168,9 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                        select f.FelhNev).SingleOrDefault();
 
                 bool egyezikAFelhasznaloiNev = false;
+                bool kisbetusFelhasznaloiNev = true;
+                bool joAFelhNevHossza = true;
+                bool hazszamHelyes = true;
 
                 if (passwordBoxJelszo.Password != passwordBoxJelszoMegint.Password)
                 {
@@ -192,43 +198,74 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                     helyesAJelszo = false;
                     MessageBox.Show("A megadott uj jelszo nem tartalmaz szamot! (pl. 1, 2, 3, 4, 5, 6, 7, 8)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
+                if (!textBoxFelhNev.Text.All(char.IsLower))
+                {
+                    kisbetusFelhasznaloiNev = false;
+                    MessageBox.Show("A megadott felhasznalonev nagybetut tartalmaz! (pl. A, B, C, D, E, F, G, H)", "A valasztott felhasznaloi nev nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (textBoxFelhNev.Text.Length < 3)
+                {
+                    joAFelhNevHossza = false;
+                    MessageBox.Show("A megadott felhasznaloi nev rovidebb mint 3 karakter!", "A valasztott felhasznaloi nev nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                if (!textBoxHazszam.Text.All(char.IsDigit))
+                {
+                    hazszamHelyes = false;
+                    MessageBox.Show("A megadott hazszam nem megengedett formatumu!", "A megadott hazszam nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
                 if (felhasznaloiNev == null)
                 {
-                    egyezikAFelhasznaloiNev = false;
-
+                    if (kisbetusFelhasznaloiNev == false || joAFelhNevHossza == false)
+                    {
+                        textBoxFelhNev.Text = "";
+                    }
+                    if (hazszamHelyes == false)
+                    {
+                        textBoxHazszam.Text = "";
+                    }
                     if (helyesAJelszo == false)
                     {
                         passwordBoxJelszo.Password = "";
                         passwordBoxJelszoMegint.Password = "";
                     }
-                    else
+                    else 
                     {
-                        try
-                        {
-                            felhasznalo.Vezeteknev = textBoxVezeteknev.Text;
-                            felhasznalo.Keresztnev = textBoxKeresztnev.Text;
-                            felhasznalo.Utonev = textBoxUtonev.Text;
-                            felhasznalo.FelhNev = textBoxFelhNev.Text;
-                            felhasznalo.SzulDatum = DateTime.ParseExact(textBoxSzulDatum.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture); // !
-                            felhasznalo.Email = textBoxEmail.Text;
-                            felhasznalo.Tel = textBoxTel.Text;
-                            felhasznalo.Hirlevel = Convert.ToBoolean(textBoxHirlevel.Text); // !
-                            felhasznalo.Jelszo = BCrypt.Net.BCrypt.EnhancedHashPassword(passwordBoxJelszo.Password);
-                            felhasznalo.Nevnap = DateTime.ParseExact(textBoxNevnap.Text, "MM-dd", CultureInfo.InvariantCulture); // !
-                            felhasznalo.Varos = textBoxVaros.Text;
-                            felhasznalo.Utca = textBoxUtca.Text;
-                            felhasznalo.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
-                            felhasznalo.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
-                            felhasznalo.JogID = 1;
+                        egyezikAFelhasznaloiNev = false;
 
-                            adatbazis.Felhasznalos.InsertOnSubmit(felhasznalo);
-                            adatbazis.SubmitChanges();
-                            MessageBox.Show("Az uj adminisztrator sikeresen felvetelre kerult a rendszerbe!");
-                            DataGridFeltoltese();
-                        }
-                        catch 
+                        if (helyesAJelszo == false)
                         {
-                            MessageBox.Show("Az adminisztrator regisztracioja kozben hiba(ka)t eszleltunk! Kerem tekintse at es javitsa a munkavallalo adatait, majd probalja ujra az urlap elkuldeset!", "Tajekoztatas", MessageBoxButton.OK, MessageBoxImage.Stop);
+                            passwordBoxJelszo.Password = "";
+                            passwordBoxJelszoMegint.Password = "";
+                        }
+                        else
+                        {
+                            try
+                            {
+                                felhasznalo.Vezeteknev = textBoxVezeteknev.Text;
+                                felhasznalo.Keresztnev = textBoxKeresztnev.Text;
+                                felhasznalo.Utonev = textBoxUtonev.Text;
+                                felhasznalo.FelhNev = textBoxFelhNev.Text;
+                                felhasznalo.SzulDatum = DateTime.ParseExact(dateTimePickerSzulDatum.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture); // !
+                                felhasznalo.Email = maskedTextBoxEmail.Text;
+                                felhasznalo.Tel = textBoxTel.Text;
+                                felhasznalo.Hirlevel = Convert.ToBoolean(checkBoxHirlevel.IsChecked.Value); // !
+                                felhasznalo.Jelszo = BCrypt.Net.BCrypt.EnhancedHashPassword(passwordBoxJelszo.Password);
+                                felhasznalo.Nevnap = DateTime.ParseExact(dateTimePickerNevnap.Text, "MM-dd", CultureInfo.InvariantCulture); // !
+                                felhasznalo.Varos = textBoxVaros.Text;
+                                felhasznalo.Utca = textBoxUtca.Text;
+                                felhasznalo.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
+                                felhasznalo.ErdeklodesiKorID = erdeklodesiKorID;
+                                felhasznalo.JogID = 1;
+
+                                adatbazis.Felhasznalos.InsertOnSubmit(felhasznalo);
+                                adatbazis.SubmitChanges();
+                                MessageBox.Show("Az uj adminisztrator sikeresen felvetelre kerult a rendszerbe!");
+                                DataGridFeltoltese();
+                            }
+                            catch
+                            {
+                                MessageBox.Show("Az adminisztrator regisztracioja kozben hiba(ka)t eszleltunk! Kerem tekintse at es javitsa a munkavallalo adatait, majd probalja ujra az urlap elkuldeset!", "Tajekoztatas", MessageBoxButton.OK, MessageBoxImage.Stop);
+                            }
                         }
                     }
                 }
@@ -299,7 +336,17 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            erdeklodesiKorCB.Add(checkBoxKategoriaIsmeretterjeszto);
+            erdeklodesiKorCB.Add(checkBoxKategoriaSzamitastechnika);
+            erdeklodesiKorCB.Add(checkBoxKategoriaIrodalom);
+            erdeklodesiKorCB.Add(checkBoxKategoriaTortenelemEsEmber);
+            erdeklodesiKorCB.Add(checkBoxKategoriaKlasszikusTudomanyok);
+            erdeklodesiKorCB.Add(checkBoxKategoriaOktatas);
 
+            if (checkBoxKategoriaIsmeretterjeszto.IsChecked == false)
+            {
+                checkBoxKategoriaIsmeretterjeszto.IsChecked = true;
+            }
         }
 
         private void dataGridFelhasznalo_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -340,6 +387,173 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             KonyvtarFoablak konyvesboltAdminFoablak = new KonyvtarFoablak(ID);
             konyvesboltAdminFoablak.Show();
             this.Close();
+        }
+
+        private void checkBoxKategoriaIsmeretterjeszto_Checked(object sender, RoutedEventArgs e)
+        {
+            if (erdeklodesiKorCB[0].IsChecked == true)
+            {
+                foreach (var i in erdeklodesiKorCB)
+                {
+                    if (!i.IsChecked == true)
+                    {
+                        i.IsEnabled = false;
+                    }
+                }
+
+                erdeklodesiKorID = 1;
+            }
+        }
+
+        private void checkBoxKategoriaIsmeretterjeszto_Unchecked(object sender, RoutedEventArgs e)
+        {
+            erdeklodesiKorID = 0;
+            checkBoxKategoriaIsmeretterjeszto.IsEnabled = true;
+            checkBoxKategoriaSzamitastechnika.IsEnabled = true;
+            checkBoxKategoriaIrodalom.IsEnabled = true;
+            checkBoxKategoriaTortenelemEsEmber.IsEnabled = true;
+            checkBoxKategoriaKlasszikusTudomanyok.IsEnabled = true;
+            checkBoxKategoriaOktatas.IsEnabled = true;
+        }
+
+        private void checkBoxKategoriaSzamitastechnika_Checked(object sender, RoutedEventArgs e)
+        {
+            if (erdeklodesiKorCB[1].IsChecked == true)
+            {
+                foreach (var i in erdeklodesiKorCB)
+                {
+                    if (!i.IsChecked == true)
+                    {
+                        i.IsEnabled = false;
+                    }
+                }
+
+                erdeklodesiKorID = 2;
+            }
+        }
+
+        private void checkBoxKategoriaSzamitastechnika_Unchecked(object sender, RoutedEventArgs e)
+        {
+            erdeklodesiKorID = 0;
+
+            checkBoxKategoriaIsmeretterjeszto.IsEnabled = true;
+            checkBoxKategoriaSzamitastechnika.IsEnabled = true;
+            checkBoxKategoriaIrodalom.IsEnabled = true;
+            checkBoxKategoriaTortenelemEsEmber.IsEnabled = true;
+            checkBoxKategoriaKlasszikusTudomanyok.IsEnabled = true;
+            checkBoxKategoriaOktatas.IsEnabled = true;
+        }
+
+        private void checkBoxKategoriaIrodalom_Checked(object sender, RoutedEventArgs e)
+        {
+            if (erdeklodesiKorCB[2].IsChecked == true)
+            {
+                foreach (var i in erdeklodesiKorCB)
+                {
+                    if (!i.IsChecked == true)
+                    {
+                        i.IsEnabled = false;
+                    }
+                }
+
+                erdeklodesiKorID = 3;
+            }
+        }
+
+        private void checkBoxKategoriaIrodalom_Unchecked(object sender, RoutedEventArgs e)
+        {
+            erdeklodesiKorID = 0;
+
+            checkBoxKategoriaIsmeretterjeszto.IsEnabled = true;
+            checkBoxKategoriaSzamitastechnika.IsEnabled = true;
+            checkBoxKategoriaIrodalom.IsEnabled = true;
+            checkBoxKategoriaTortenelemEsEmber.IsEnabled = true;
+            checkBoxKategoriaKlasszikusTudomanyok.IsEnabled = true;
+            checkBoxKategoriaOktatas.IsEnabled = true;
+        }
+
+        private void checkBoxKategoriaTortenelemEsEmber_Checked(object sender, RoutedEventArgs e)
+        {
+            if (erdeklodesiKorCB[3].IsChecked == true)
+            {
+                foreach (var i in erdeklodesiKorCB)
+                {
+                    if (!i.IsChecked == true)
+                    {
+                        i.IsEnabled = false;
+                    }
+                }
+
+                erdeklodesiKorID = 4;
+            }
+        }
+
+        private void checkBoxKategoriaTortenelemEsEmber_Unchecked(object sender, RoutedEventArgs e)
+        {
+            erdeklodesiKorID = 0;
+
+            checkBoxKategoriaIsmeretterjeszto.IsEnabled = true;
+            checkBoxKategoriaSzamitastechnika.IsEnabled = true;
+            checkBoxKategoriaIrodalom.IsEnabled = true;
+            checkBoxKategoriaTortenelemEsEmber.IsEnabled = true;
+            checkBoxKategoriaKlasszikusTudomanyok.IsEnabled = true;
+            checkBoxKategoriaOktatas.IsEnabled = true;
+        }
+
+        private void checkBoxKategoriaKlasszikusTudomanyok_Checked(object sender, RoutedEventArgs e)
+        {
+            if (erdeklodesiKorCB[4].IsChecked == true)
+            {
+                foreach (var i in erdeklodesiKorCB)
+                {
+                    if (!i.IsChecked == true)
+                    {
+                        i.IsEnabled = false;
+                    }
+                }
+
+                erdeklodesiKorID = 5;
+            }
+        }
+
+        private void checkBoxKategoriaKlasszikusTudomanyok_Unchecked(object sender, RoutedEventArgs e)
+        {
+            erdeklodesiKorID = 0;
+
+            checkBoxKategoriaIsmeretterjeszto.IsEnabled = true;
+            checkBoxKategoriaSzamitastechnika.IsEnabled = true;
+            checkBoxKategoriaIrodalom.IsEnabled = true;
+            checkBoxKategoriaTortenelemEsEmber.IsEnabled = true;
+            checkBoxKategoriaKlasszikusTudomanyok.IsEnabled = true;
+            checkBoxKategoriaOktatas.IsEnabled = true;
+        }
+
+        private void checkBoxKategoriaOktatas_Checked(object sender, RoutedEventArgs e)
+        {
+            if (erdeklodesiKorCB[5].IsChecked == true)
+            {
+                foreach (var i in erdeklodesiKorCB)
+                {
+                    if (!i.IsChecked == true)
+                    {
+                        i.IsEnabled = false;
+                    }
+                }
+
+                erdeklodesiKorID = 6;
+            }
+        }
+
+        private void checkBoxKategoriaOktatas_Unchecked(object sender, RoutedEventArgs e)
+        {
+            erdeklodesiKorID = 0;
+
+            checkBoxKategoriaIsmeretterjeszto.IsEnabled = true;
+            checkBoxKategoriaSzamitastechnika.IsEnabled = true;
+            checkBoxKategoriaIrodalom.IsEnabled = true;
+            checkBoxKategoriaTortenelemEsEmber.IsEnabled = true;
+            checkBoxKategoriaKlasszikusTudomanyok.IsEnabled = true;
+            checkBoxKategoriaOktatas.IsEnabled = true;
         }
     }
 }

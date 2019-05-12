@@ -1,9 +1,10 @@
-﻿<Window x:Class="Szakdolgozat_Implementacio_BozsikArmandViktor.KonyvesboltFelhasznaloAdatai"
+﻿<Window
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" x:Class="Szakdolgozat_Implementacio_BozsikArmandViktor.KonyvesboltFelhasznaloAdatai"
         mc:Ignorable="d"
         Title="Felhasznalo adatai" Height="694.789" Width="533.803" Loaded="Window_Loaded">
     <Grid Background="Black" Margin="0,0,0,0">
@@ -11,9 +12,6 @@
         <TextBox x:Name="textBoxKeresztnev" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="58" Margin="8,71,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241"/>
         <TextBox x:Name="textBoxUtonev" HorizontalAlignment="Left" Height="56" Margin="8,134,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="241"/>
         <TextBox x:Name="textBoxFelhNev" IsEnabled="False" HorizontalAlignment="Left" Height="56" Margin="8,195,0,0" TextWrapping="Wrap" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="241"/>
-        <TextBox x:Name="textBoxSzulDatum" HorizontalAlignment="Left" Height="56" Margin="8,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
-        <TextBox x:Name="textBoxNevnap" HorizontalAlignment="Left" Height="56" Margin="8,318,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White" />
-        <TextBox x:Name="textBoxEmail" HorizontalAlignment="Left" Height="56" Margin="8,379,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
         <TextBox x:Name="textBoxTel" HorizontalAlignment="Left" Height="56" Margin="8,440,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White"/>
         <PasswordBox x:Name="passwordBoxJelszo" IsEnabled="False" HorizontalAlignment="Left" Height="58" Margin="271,71,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
         <TextBox x:Name="textBoxVaros" HorizontalAlignment="Left" Height="56" Margin="271,134,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White" />
@@ -33,5 +31,8 @@
         <TextBox x:Name="textBoxHazszam" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="271,257,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="238"/>
         <Button x:Name="buttonVasarlasokMegtekintese" Background="#FFD9442A" Foreground="White" Content="Vasarlasok megtekintese" HorizontalAlignment="Left" Margin="271,342,0,0" VerticalAlignment="Top" Width="238" Height="65" Click="buttonVasarlasokMegtekintese_Click"/>
         <Button x:Name="buttonVisszaFooldalra" Content="&lt;&lt;Vissza" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="271,590,0,0" VerticalAlignment="Top" Width="238" Height="57" Click="buttonVisszaFooldalra_Click"/>
+        <xctk:DateTimePicker x:Name="dateTimePickerSzulDatum" ShowButtonSpinner="False" TextAlignment="Left" AllowSpin="True" HorizontalAlignment="Left" DefaultValue="1910-01-01" Foreground="White" Format="Custom" FormatString="yyyy-MM-dd" Margin="8,256,0,0" VerticalAlignment="Top" Width="241" TimePickerVisibility="Hidden" Height="57" Background="#FF383F42" />
+        <xctk:DateTimePicker x:Name="dateTimePickerNevnap" ShowButtonSpinner="False" TextAlignment="Left" HorizontalAlignment="Left" DefaultValue="1910-01-01" Foreground="White" Format="Custom" FormatString="MM-dd" Margin="8,318,0,0" VerticalAlignment="Top" Width="241" TimePickerVisibility="Hidden" Height="56" Background="#FF383F42" />
+        <xctk:MaskedTextBox x:Name="maskedTextBoxEmail" HorizontalAlignment="Left" Height="56" Margin="8,379,0,0" TextWrapping="Wrap" Text=""  VerticalAlignment="Top" Width="241" Background="#FF383F42" Foreground="White" />
     </Grid>
 </Window>

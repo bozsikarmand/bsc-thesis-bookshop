@@ -36,6 +36,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         int erdeklodesiKorID = 0;
         List<CheckBox> erdeklodesiKorCB = new List<CheckBox>();
+        bool hazszamHelyes = true;
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
@@ -48,13 +49,13 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             textBoxKeresztnev.Text = felhasznaloAdatai.Keresztnev;
             textBoxUtonev.Text = felhasznaloAdatai.Utonev;
             textBoxFelhNev.Text = felhasznaloAdatai.FelhNev;
-            textBoxSzulDatum.Text = felhasznaloAdatai.SzulDatum.ToString("yyyy-MM-dd");
-            textBoxEmail.Text = felhasznaloAdatai.Email;
+            dateTimePickerSzulDatum.Value = felhasznaloAdatai.SzulDatum;
+            maskedTextBoxEmail.Text = felhasznaloAdatai.Email;
             textBoxTel.Text = felhasznaloAdatai.Tel;
             //textBoxHirlevel.Text = felhasznaloAdatai.Hirlevel.ToString();
             checkBoxHirlevel.IsChecked = (bool)felhasznaloAdatai.Hirlevel;
             passwordBoxJelszo.Password = felhasznaloAdatai.Jelszo;
-            textBoxNevnap.Text = felhasznaloAdatai.Nevnap.ToString("MM-dd");
+            dateTimePickerNevnap.Value = felhasznaloAdatai.Nevnap;
             textBoxVaros.Text = felhasznaloAdatai.Varos;
             textBoxUtca.Text = felhasznaloAdatai.Utca;
             textBoxHazszam.Text = Convert.ToString(felhasznaloAdatai.Hazszam);
@@ -78,31 +79,43 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                      where f.ID == ID
                                      select f).Single();
 
+            if (!textBoxHazszam.Text.All(char.IsDigit))
+            {
+                hazszamHelyes = false;
+                MessageBox.Show("A megadott hazszam nem megengedett formatumu!", "A megadott hazszam nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                if (hazszamHelyes == false)
+                {
+                    textBoxHazszam.Text = "";
+                }
+            }
             if (Jelszo != null)
             {
                 felhasznaloAdatai.Jelszo = Jelszo;
             }
-            else
+            if (Jelszo == null)
             {
                 felhasznaloAdatai.Jelszo = passwordBoxJelszo.Password;
             }
-            felhasznaloAdatai.Vezeteknev = textBoxVezeteknev.Text;
-            felhasznaloAdatai.Keresztnev = textBoxKeresztnev.Text;
-            felhasznaloAdatai.Utonev = textBoxUtonev.Text;
-            felhasznaloAdatai.FelhNev = textBoxFelhNev.Text;
-            felhasznaloAdatai.SzulDatum = DateTime.ParseExact(textBoxSzulDatum.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture);
-            felhasznaloAdatai.Email = textBoxEmail.Text;
-            felhasznaloAdatai.Tel = textBoxTel.Text;
-            felhasznaloAdatai.Hirlevel = checkBoxHirlevel.IsChecked.Value;
-            felhasznaloAdatai.Nevnap = DateTime.ParseExact(textBoxNevnap.Text, "MM-dd", CultureInfo.InvariantCulture);
-            felhasznaloAdatai.Varos = textBoxVaros.Text;
-            felhasznaloAdatai.Utca = textBoxUtca.Text;
-            felhasznaloAdatai.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
-            //felhasznaloAdatai.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
-            felhasznaloAdatai.ErdeklodesiKorID = erdeklodesiKorID;
-
-            adatbazis.SubmitChanges();
-            MessageBox.Show("Adatait sikeresen frissitettuk!", "Adatait sikeresen frissitettuk!", MessageBoxButton.OK, MessageBoxImage.Information);
+            if (hazszamHelyes)
+            {
+                felhasznaloAdatai.Hazszam = Convert.ToInt32(textBoxHazszam.Text);
+                felhasznaloAdatai.Vezeteknev = textBoxVezeteknev.Text;
+                felhasznaloAdatai.Keresztnev = textBoxKeresztnev.Text;
+                felhasznaloAdatai.Utonev = textBoxUtonev.Text;
+                felhasznaloAdatai.FelhNev = textBoxFelhNev.Text;
+                felhasznaloAdatai.SzulDatum = DateTime.ParseExact(dateTimePickerSzulDatum.Text, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+                felhasznaloAdatai.Email = maskedTextBoxEmail.Text;
+                felhasznaloAdatai.Tel = textBoxTel.Text;
+                felhasznaloAdatai.Hirlevel = checkBoxHirlevel.IsChecked.Value;
+                felhasznaloAdatai.Nevnap = DateTime.ParseExact(dateTimePickerNevnap.Text, "MM-dd", CultureInfo.InvariantCulture);
+                felhasznaloAdatai.Varos = textBoxVaros.Text;
+                felhasznaloAdatai.Utca = textBoxUtca.Text;
+                //felhasznaloAdatai.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
+                felhasznaloAdatai.ErdeklodesiKorID = erdeklodesiKorID;
+                adatbazis.SubmitChanges();
+                MessageBox.Show("Adatait sikeresen frissitettuk!", "Adatait sikeresen frissitettuk!", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
 
         private void checkBoxKategoriaIsmeretterjeszto_Checked(object sender, RoutedEventArgs e)
