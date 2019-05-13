@@ -50,9 +50,29 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         private void buttonVisszaAFelhasznaloiFooldalra_Click(object sender, RoutedEventArgs e)
         {
-            KonyvesboltFelhasznaloFoablak konyvesboltFelhasznaloFoablak = new KonyvesboltFelhasznaloFoablak(ID);
-            konyvesboltFelhasznaloFoablak.Show();
-            this.Close();
+            AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
+            var felhasznaloID = (from ft
+                                 in adatbazis.Felhasznalos
+                                 where ft.ID == ID
+                                 select ft.ID).Single();
+
+            var felhasznaloJog = (from ft
+                                  in adatbazis.Felhasznalos
+                                  where ft.ID == ID
+                                  select ft.Jog.Nev).Single();
+
+            if (felhasznaloJog.Equals("Adminisztrator"))
+            {
+                KonyvtarFoablak konyvesboltAdminisztratorFoablak = new KonyvtarFoablak(felhasznaloID);
+                konyvesboltAdminisztratorFoablak.Show();
+                this.Close();
+            }
+            if (felhasznaloJog.Equals("Felhasznalo"))
+            {
+                KonyvesboltFelhasznaloFoablak konyvesboltFelhasznaloFoablak = new KonyvesboltFelhasznaloFoablak(felhasznaloID);
+                konyvesboltFelhasznaloFoablak.Show();
+                this.Close();
+            }
         }
     }
 }

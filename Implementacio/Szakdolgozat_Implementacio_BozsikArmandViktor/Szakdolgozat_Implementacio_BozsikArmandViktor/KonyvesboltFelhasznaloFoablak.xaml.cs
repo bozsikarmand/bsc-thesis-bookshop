@@ -81,6 +81,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 buttonKosarba.IsEnabled = false;
                 buttonKosarba.Foreground = new SolidColorBrush(Colors.Black);
                 buttonKosarbol.IsEnabled = true;
+                MessageBox.Show("Sikeresen kosarba helyezte a termeket!", "Koszonjuk!", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception)
             {
@@ -91,15 +92,27 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         private void ElemKiveteleAKosarbol()
         {
-            /*Konyv kosarSora = dataGridKosar.SelectedItem as Konyv;
+            AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
+            Konyv kosarSora = dataGridKosar.SelectedItem as Konyv;
+
+            var kosar = (from ks
+                         in adatbazis.FelhasznaloKonyvs
+                         where ks.KonyvID == kosarSora.ID &&
+                               ks.FelhasznaloID == ID
+                         select ks).Single();
+
             dataGridKosar.Items.Remove(kosarSora);
+            adatbazis.FelhasznaloKonyvs.DeleteOnSubmit(kosar);
+            adatbazis.SubmitChanges();
+
+            MessageBox.Show("Sikeresen eltavolitotta a kosarbol a termeket!", "Megerosites", MessageBoxButton.OK, MessageBoxImage.Information);
 
             if (dataGridKosar.Items.IsEmpty == true)
             {
                 buttonKosarba.IsEnabled = true;
-                buttonTovabbARendelesOsszesitesehez.IsEnabled = false;
-                buttonTovabbARendelesOsszesitesehez.Foreground = new SolidColorBrush(Colors.White);
-            }*/
+                buttonTovabbAzESzamlaAtvetelehez.IsEnabled = false;
+                buttonTovabbAzESzamlaAtvetelehez.Foreground = new SolidColorBrush(Colors.White);
+            }
         }
 
         private void menuItemKapcsolatfelvetel_Click(object sender, RoutedEventArgs e)
@@ -178,19 +191,37 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         {
             var ertek = textBoxKereses.Text.Trim();
             AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
-            var keresesiLekerdezes = (from k in adatbazis.Konyvs
-                                      where 
-                                            k.Cim.Contains(ertek)
-                                      select k).ToList();
+            try
+            {
+                var keresesiLekerdezes = (from k in adatbazis.Konyvs
+                                          where
+                                                k.Almufaj.Contains(ertek) ||
+                                                k.Ar.Equals(ertek) ||
+                                                k.Cim.Contains(ertek) ||
+                                                k.Fajlmeret.Equals(ertek) ||
+                                                k.ISBN.Contains(ertek) ||
+                                                k.KiadasiEv.Equals(ertek) ||
+                                                k.Kiado.Contains(ertek) ||
+                                                k.Mufaj.Contains(ertek) ||
+                                                k.Nyelv.Contains(ertek) ||
+                                                k.Oldalszam.Equals(ertek)
+                                          select k).ToList();
 
-            if (String.IsNullOrEmpty(textBoxKereses.Text))
+
+                if (String.IsNullOrEmpty(textBoxKereses.Text) || textBoxKereses.Text == "")
+                {
+                    var konyv = (from k in adatbazis.Konyvs select k);
+                    dataGridKonyv.ItemsSource = konyv;
+                }
+                else
+                {
+                    dataGridKonyv.ItemsSource = keresesiLekerdezes;
+                }
+            }
+            catch (Exception)
             {
                 var konyv = (from k in adatbazis.Konyvs select k);
                 dataGridKonyv.ItemsSource = konyv;
-            }
-            else
-            {
-                dataGridKonyv.ItemsSource = keresesiLekerdezes;
             }
         }
 

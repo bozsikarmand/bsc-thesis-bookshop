@@ -45,13 +45,24 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 helyesAJelszo = false;
                 MessageBox.Show("A megadott jelszavak nem egyeznek!", "A jelszavak nem megfeleloek!", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-            if (passwordBoxUjJelszo.Password.Length < 8)
+            if (felhasznaloAdatai.JogID == 1 && passwordBoxUjJelszo.Password.Length < 16)
             {
                 helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo kevesebb mint nyolc karakter!", "Az uj jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("A megadott uj jelszo kevesebb mint 16 karakter!", "Az uj jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
 
             }
-            if (passwordBoxUjJelszoMegint.Password.Length < 8)
+            if (felhasznaloAdatai.JogID == 1 && passwordBoxUjJelszoMegint.Password.Length < 16)
+            {
+                helyesAJelszo = false;
+                MessageBox.Show("A megadott uj jelszo megerositese nem sikeres, mivel kevesebb mint 16 karakter!", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            if (felhasznaloAdatai.JogID == 2 && passwordBoxUjJelszo.Password.Length < 8)
+            {
+                helyesAJelszo = false;
+                MessageBox.Show("A megadott uj jelszo kevesebb mint 8 karakter!", "Az uj jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+
+            }
+            if (felhasznaloAdatai.JogID == 2 && passwordBoxUjJelszoMegint.Password.Length < 8)
             {
                 helyesAJelszo = false;
                 MessageBox.Show("A megadott uj jelszo megerositese nem sikeres, mivel kevesebb mint 8 karakter!", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);

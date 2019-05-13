@@ -69,10 +69,10 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         {
             AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
             var adminUdvozles = (from f in adatbazis.Felhasznalos
-                                       where f.ID == ID
-                                       select f).Single();
+                                 where f.ID == ID
+                                 select f).Single();
 
-            labelAdminUdvozles.Content = String.Concat("Udvozlom, ", adminUdvozles.Vezeteknev, " ", adminUdvozles.Keresztnev,"!");
+            labelAdminUdvozles.Content = String.Concat("Udvozlom, ", adminUdvozles.Vezeteknev, " ", adminUdvozles.Keresztnev, "!");
 
             Latogatas latogatas = new Latogatas();
             latogatas.Datum = DateTime.Now;
@@ -80,13 +80,13 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             latogatas.Vasarolt = false;
 
             var konyvek = from ok in adatbazis.Konyvs
-                              select ok;
+                          select ok;
 
             var konyvekSzama = konyvek.Count();
 
             var magyarKonyvek = (from mk in adatbazis.Konyvs
-                                where mk.Nyelv == "Magyar"
-                                select mk);
+                                 where mk.Nyelv == "Magyar"
+                                 select mk);
 
             var magyarKonyvekSzama = magyarKonyvek.Count();
 
@@ -133,6 +133,17 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 {
                     Title = "\u03A3",
                     Values = new ChartValues<int>(felhasznalokDarabszama)
+                });
+
+            var felhasznaloiLatogatottsag = from fl in adatbazis.Latogatas
+                                            orderby fl.ID ascending
+                                            select fl.ID;
+
+            felhasznaloiLatogatottsagChart.Series.Add(
+                new LineSeries
+                {
+                    Title = "Latogatasok szama",
+                    Values = new ChartValues<int>(felhasznaloiLatogatottsag)
                 });
         }
 

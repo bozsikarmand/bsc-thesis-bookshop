@@ -31,11 +31,6 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         int erdeklodesiKorID = 0;
         List<CheckBox> erdeklodesiKorCB = new List<CheckBox>();
 
-        /// <summary>
-        /// Letrehozom a DataContextet, mely az objektum-relacios modellt reprezentalja
-        /// Az osszes felhasznalo lekerdezesre kerul
-        /// A dataGrid forrasa a lekerdezes eredmenytablaja lesz
-        /// </summary>
         private void DataGridFeltoltese()
         {
             AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
@@ -43,17 +38,6 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             dataGridFelhasznalo.ItemsSource = felhasznalo;
         }
 
-        /// <summary>
-        /// Letrehozom a DataContextet
-        /// Eltarolom a felhasznalo altal kivalasztott sort
-        /// A sorbol kivalasztom az ID-t
-        /// Az adatbazis felhasznalo tablajabol kivalasztom azokat a rekordokat, ahol az ID es a sor ID-ja egyezik.
-        /// A felhasznalo objektumnak ertekul adom a dataGrid megfelelo oszlopait
-        /// Rogzitem a valtoztatasokat a kivalasztott elemen
-        /// Visszajelzek a felhasznalonak
-        /// Frissitem a dataGrid-et
-        /// Ha hiba tortenik, lekezelem
-        /// </summary>
         private void DataGridFrissitese()
         {
             try
@@ -87,21 +71,10 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             }
             catch (Exception ex)
             {
-                MessageBox.Show("HIBA!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
+                
             }
         }
 
-        /// <summary>
-        /// Letrehozom a DataContextet
-        /// Eltarolom a felhasznalo altal kivalasztott sort
-        /// A sorbol kivalasztom az ID-t
-        /// Az adatbazis felhasznalo tablajabol kivalasztom azokat a rekordokat, ahol az ID es a sor ID-ja egyezik.
-        /// Torlom a kivalasztott elemet
-        /// Elkuldom a valtozasokat az adatbazis szerver fele
-        /// Visszajelzek a felhasznalonak
-        /// Frissitem a dataGrid-et
-        /// Ha hiba tortenik, lekezelem (pl. mar vasarlast vegrehajtott felhasznalot nem torolhetek!)
-        /// </summary>
         private void DataGridElemTorlese()
         {
             try
@@ -119,7 +92,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             }
             catch (Exception ex)
             {
-                MessageBox.Show("A felhasznalo mar vasarolt!", "Nem torolheto esetleges kesobbi vevopanasz miatt!", MessageBoxButton.OK, MessageBoxImage.Error);
+                
             }
         }
 
@@ -143,16 +116,6 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             DataGridElemTorlese();
         }
 
-        /// <summary>
-        /// Letrehozom a DataContext-et
-        /// Letrehozok egy uj felhasznalo objektumot
-        /// Ertekul adom az objektumnak a beviteli mezok erteket
-        /// Az uj rekordot beillesztem az adatbazisba
-        /// Elkuldom a valtozasokat az adatbazis szerver fele
-        /// Visszajelzek a felhasznalonak
-        /// Frissitem a dataGrid-et
-        /// Ha hiba tortenik, lekezelem
-        /// </summary>
         private void DataGridElemHozzaadasa()
         {
             try
@@ -358,28 +321,53 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                where f.ID == felhasznaloSora.ID
                                select f).Single();
 
-            var felhasznaloVasarlasai = (from FelhasznaloKonyvs in adatbazis.FelhasznaloKonyvs
-                                         from Felhasznalos in adatbazis.Felhasznalos
-                                         where
-                                         FelhasznaloKonyvs.FelhasznaloID == felhasznalo.ID
-                                         select new
-                                         {
-                                             FelhasznaloKonyvs.Konyv.Cim,
-                                             FelhasznaloKonyvs.Konyv.Ar
-                                         }).Distinct();
+            if (felhasznalo != null)
+            {
+                var felhasznaloVasarlasai = (from FelhasznaloKonyvs in adatbazis.FelhasznaloKonyvs
+                                             from Felhasznalos in adatbazis.Felhasznalos
+                                             where
+                                             FelhasznaloKonyvs.FelhasznaloID == felhasznalo.ID
+                                             select new
+                                             {
+                                                 FelhasznaloKonyvs.Konyv.Cim,
+                                                 FelhasznaloKonyvs.Konyv.Ar
+                                             }).Distinct();
 
-            dataGridFelhasznaloVasarlasai.ItemsSource = felhasznaloVasarlasai;
+                if (felhasznaloVasarlasai != null)
+                {
+                    dataGridFelhasznaloVasarlasai.ItemsSource = felhasznaloVasarlasai;
 
-            var felhasznaloSzamlai = from Szamlas in adatbazis.Szamlas
-                                     where
-                                     Szamlas.KonyvID == Szamlas.FelhasznaloKonyv.KonyvID &&
-                                     Szamlas.FelhasznaloKonyv.Felhasznalo.ID == 73
-                                     select new
-                                     {
-                                         Szamlas.ID,
-                                         Szamlas.Tartalom
-                                     };
-            dataGridFelhasznaloSzamlai.ItemsSource = felhasznaloSzamlai;
+                    var felhasznaloSzamlai = (from Szamlas in adatbazis.Szamlas
+                                              from Felhasznalos in adatbazis.Felhasznalos
+                                              where
+                                                Szamlas.KonyvID == Szamlas.FelhasznaloKonyv.KonyvID &&
+                                                Szamlas.FelhasznaloKonyv.FelhasznaloID == felhasznalo.ID
+                                              select new
+                                              {
+                                                  Szamlas.ID,
+                                                  Szamlas.KonyvID,
+                                                  Szamlas.Tartalom
+                                              }).Distinct();
+
+                    if (dataGridFelhasznaloVasarlasai.Items.Count != 0)
+                    {
+                        if (felhasznaloSzamlai != null)
+                        {
+                            dataGridFelhasznaloSzamlai.ItemsSource = felhasznaloSzamlai;
+                        }
+                        else
+                        {
+                            string felhasznaloMegNemKapottSzamlat = "A felhasznalonak meg nenincs szamlaja!";
+                            dataGridFelhasznaloSzamlai.ItemsSource = felhasznaloMegNemKapottSzamlat;
+                        }
+                    }
+                }
+                else
+                {
+                    string aFelhasznaloMegNemVasarolt = "A felhasznalo meg nem vasarolt!";
+                    dataGridFelhasznaloVasarlasai.ItemsSource = aFelhasznaloMegNemVasarolt;
+                }
+            }
         }
 
         private void buttonVisszaAdminFooldalra_Click(object sender, RoutedEventArgs e)

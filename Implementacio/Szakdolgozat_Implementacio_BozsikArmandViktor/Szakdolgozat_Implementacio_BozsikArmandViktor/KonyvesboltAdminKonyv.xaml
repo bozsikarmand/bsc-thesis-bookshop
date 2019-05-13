@@ -5,9 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
         mc:Ignorable="d"
-        Title="Konyvek adminisztracioja" Height="692.206" Width="870">
+        Title="Konyvek adminisztracioja" Height="596.912" Width="870">
     <Grid Background="Black">
-        <DataGrid x:Name="dataGridKonyv" HorizontalAlignment="Left" Height="374" Margin="10,27,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42">
+        <DataGrid x:Name="dataGridKonyv" HorizontalAlignment="Left" Height="191" Margin="10,27,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42">
             <DataGrid.Columns>
             </DataGrid.Columns>
         </DataGrid>
@@ -15,8 +15,8 @@
             <MenuItem x:Name="menuItemFelhasznalo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznalo" Height="22" Click="menuItemFelhasznalo_Click"/>
             <MenuItem x:Name="menuItemSzerzo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Szerzo" Height="22" Click="menuItemSzerzo_Click"/>
         </Menu>
-        <Button x:Name="buttonModositas" Background="#FFD9442A" Foreground="White" Content="Modositas" HorizontalAlignment="Left" Margin="10,412,0,0" VerticalAlignment="Top" Width="223" Height="51" Click="buttonModositas_Click"/>
-        <Button x:Name="buttonTorles" Background="#FFD9442A" Foreground="White" Content="Torles" HorizontalAlignment="Left" Margin="262,412,0,0" VerticalAlignment="Top" Width="223" Height="51" Click="buttonTorles_Click"/>
+        <Button x:Name="buttonModositas" Background="#FFD9442A" Foreground="White" Content="Modositas" HorizontalAlignment="Left" Margin="10,425,0,0" VerticalAlignment="Top" Width="223" Height="52" Click="buttonModositas_Click"/>
+        <Button x:Name="buttonTorles" Background="#FFD9442A" Foreground="White" Content="Torles" HorizontalAlignment="Left" Margin="262,425,0,0" VerticalAlignment="Top" Width="223" Height="52" Click="buttonTorles_Click"/>
         <TextBox x:Name="textBoxISBN" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="513,38,0,0" TextWrapping="Wrap" Text="ISBN" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxKiadasiEv" HorizontalAlignment="Left" Height="56" Margin="513,99,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" Text="KiadasiEv" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxKiado" HorizontalAlignment="Left" Height="56" Margin="513,162,0,0" TextWrapping="Wrap" Text="Kiado" Background="#FF383F42" Foreground="White" VerticalAlignment="Top" Width="157"/>
@@ -27,8 +27,10 @@
         <TextBox x:Name="textBoxAlmufaj" HorizontalAlignment="Left" Height="56" Margin="694,162,0,0" TextWrapping="Wrap" Text="Almufaj" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
         <TextBox x:Name="textBoxNyelv" HorizontalAlignment="Left" Height="56" Margin="694,223,0,0" TextWrapping="Wrap" Text="Nyelv" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
         <TextBox x:Name="textBoxCim" HorizontalAlignment="Left" Height="56" Margin="694,284,0,0" TextWrapping="Wrap" Text="Cim" VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White"/>
-        <Button x:Name="buttonHozzaadas" Background="#FFD9442A" Foreground="White" Content="Hozzaadas" HorizontalAlignment="Left" Margin="513,412,0,0" VerticalAlignment="Top" Width="338" Height="51" Click="buttonHozzaadas_Click"/>
-        <Button x:Name="buttonVisszaAdminFooldalra" Content="&lt;&lt;Vissza" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,488,0,0" VerticalAlignment="Top" Width="178" Height="57" Click="buttonVisszaAdminFooldalra_Click"/>
+        <Button x:Name="buttonHozzaadas" Background="#FFD9442A" Foreground="White" Content="Hozzaadas" HorizontalAlignment="Left" Margin="513,425,0,0" VerticalAlignment="Top" Width="338" Height="52" Click="buttonHozzaadas_Click"/>
+        <Button x:Name="buttonVisszaAdminFooldalra" Content="&lt;&lt;Vissza" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,501,0,0" VerticalAlignment="Top" Width="178" Height="58" Click="buttonVisszaAdminFooldalra_Click"/>
         <TextBox x:Name="textBoxSzerzo" HorizontalAlignment="Left" Height="56" Margin="513,345,0,0" TextWrapping="Wrap" Text="Szerzo" VerticalAlignment="Top" Width="338" Background="#FF383F42" Foreground="White" />
+        <DataGrid x:Name="dataGridKonyvSzerzo" HorizontalAlignment="Left" Height="178" Margin="238,234,0,0" VerticalAlignment="Top" Width="247" Background="#FF383F42"/>
+        <DataGrid x:Name="dataGridSzerzo" HorizontalAlignment="Left" Height="178" Margin="10,234,0,0" VerticalAlignment="Top" Width="223" Background="#FF383F42"/>
     </Grid>
 </Window>

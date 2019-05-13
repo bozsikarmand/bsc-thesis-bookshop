@@ -36,20 +36,20 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
         private void DataGridFeltoltese()
         {
             AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
-            var konyvEsSzerzo = from KonyvSzerzos in adatbazis.KonyvSzerzos
-                                select new
-                                {
-                                    KonyvSzerzos.Konyv.ISBN,
-                                    KonyvSzerzos.Konyv.Mufaj,
-                                    KonyvSzerzos.Konyv.Almufaj,
-                                    KonyvSzerzos.Szerzo.Szerzonev,
-                                    KonyvSzerzos.Konyv.Cim,
-                                    KonyvSzerzos.Konyv.KiadasiEv,
-                                    KonyvSzerzos.Konyv.Kiado,
-                                    KonyvSzerzos.Konyv.Oldalszam,
-                                    KonyvSzerzos.Konyv.Ar
-                                };
-            dataGridKonyv.ItemsSource = konyvEsSzerzo;
+            var konyv = from k in adatbazis.Konyvs
+                        select k;
+
+            dataGridKonyv.ItemsSource = konyv;
+
+            var szerzo = from sz in adatbazis.Szerzos
+                         select sz;
+
+            dataGridSzerzo.ItemsSource = szerzo;
+
+            var konyvSzerzo = from ksz in adatbazis.KonyvSzerzos
+                              select ksz;
+
+            dataGridKonyvSzerzo.ItemsSource = konyvSzerzo;
         }
 
         /// <summary>
@@ -68,30 +68,49 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             try
             {
                 AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
-                KonyvSzerzo konyvSora = dataGridKonyv.SelectedItem as KonyvSzerzo;
+                Konyv konyvSora = dataGridKonyv.SelectedItem as Konyv;
 
                 Konyv konyv = (from k in adatbazis.Konyvs
-                               where k.ID == konyvSora.KonyvID
+                               where k.ID == konyvSora.ID
                                select k).Single();
-                Szerzo szerzo = (from sz in adatbazis.Szerzos
-                                 where sz.ID == konyvSora.SzerzoID
-                                 select sz).Single();
-                konyv.ISBN = konyvSora.Konyv.ISBN;
-                konyv.KiadasiEv = konyvSora.Konyv.KiadasiEv;
-                konyv.Kiado = konyvSora.Konyv.Kiado;
-                konyv.Oldalszam = konyvSora.Konyv.Oldalszam;
-                konyv.Fajlmeret = konyvSora.Konyv.Fajlmeret;
-                konyv.Ar = konyvSora.Konyv.Ar;
-                konyv.Mufaj = konyvSora.Konyv.Mufaj;
-                konyv.Almufaj = konyvSora.Konyv.Almufaj;
-                konyv.Nyelv = konyvSora.Konyv.Nyelv;
-                konyv.Cim = konyvSora.Konyv.Cim;
-                szerzo.KonyvISBN = konyvSora.Szerzo.KonyvISBN;
-                szerzo.Szerzonev = konyvSora.Szerzo.Szerzonev;
 
-                adatbazis.SubmitChanges();
-                MessageBox.Show("A konyv sikeresen frissitve!");
-                DataGridFeltoltese();
+                konyv.ISBN = konyvSora.ISBN;
+                konyv.KiadasiEv = konyvSora.KiadasiEv;
+                konyv.Kiado = konyvSora.Kiado;
+                konyv.Oldalszam = konyvSora.Oldalszam;
+                konyv.Fajlmeret = konyvSora.Fajlmeret;
+                konyv.Ar = konyvSora.Ar;
+                konyv.Mufaj = konyvSora.Mufaj;
+                konyv.Almufaj = konyvSora.Almufaj;
+                konyv.Nyelv = konyvSora.Nyelv;
+                konyv.Cim = konyvSora.Cim;
+
+                Szerzo szerzoSora = dataGridSzerzo.SelectedItem as Szerzo;
+
+                var szerzo = (from sz in adatbazis.Szerzos
+                              where sz.ID == szerzoSora.ID
+                              select sz).Single();
+
+                szerzo.KonyvISBN = szerzoSora.KonyvISBN;
+                szerzo.Szerzonev = szerzoSora.Szerzonev;
+
+                KonyvSzerzo konyvSzerzoSora = dataGridKonyvSzerzo.SelectedItem as KonyvSzerzo;
+
+                var konyvSzerzo = (from ksz in adatbazis.KonyvSzerzos
+                                   where ksz.KonyvID == konyvSzerzoSora.KonyvID && ksz.SzerzoID == konyvSzerzoSora.SzerzoID
+                                   select ksz).Single();
+
+                if (konyv.ID == konyvSzerzo.KonyvID && konyvSzerzo.SzerzoID == szerzo.ID)
+                {
+                    adatbazis.SubmitChanges();
+                    MessageBox.Show("Az elemek sikeresen frissitve!");
+                    DataGridFeltoltese();
+                }
+                else
+                {
+                    MessageBox.Show("HIBA!");
+                }
+                
             }
             catch (SqlException)
             {
@@ -115,23 +134,37 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             try
             {
                 AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
-                KonyvSzerzo konyvSora = dataGridKonyv.SelectedItem as KonyvSzerzo;
+                Konyv konyvSora = dataGridKonyv.SelectedItem as Konyv;
 
                 var konyv = (from k in adatbazis.Konyvs
-                             where k.ID == konyvSora.KonyvID
+                             where k.ID == konyvSora.ID
                              select k).Single();
+
+                Szerzo szerzoSora = dataGridSzerzo.SelectedItem as Szerzo;
+
                 var szerzo = (from sz in adatbazis.Szerzos
-                              where sz.ID == konyvSora.SzerzoID
+                              where sz.ID == szerzoSora.ID
                               select sz).Single();
-                var konyvEsSzerzo = (from ksz in adatbazis.KonyvSzerzos
-                                     where ksz.KonyvID == konyvSora.KonyvID &&
-                                           ksz.SzerzoID == konyvSora.SzerzoID
-                                     select ksz).Single();
-                adatbazis.Konyvs.DeleteOnSubmit(konyv);
-                adatbazis.Szerzos.DeleteOnSubmit(szerzo);
-                adatbazis.SubmitChanges();
-                MessageBox.Show("A konyv sikeresen torolve!");
-                DataGridFeltoltese();
+
+                KonyvSzerzo konyvSzerzoSora = dataGridKonyvSzerzo.SelectedItem as KonyvSzerzo;
+
+                var konyvSzerzo = (from ksz in adatbazis.KonyvSzerzos
+                                   where ksz.KonyvID == konyvSzerzoSora.KonyvID && ksz.SzerzoID == konyvSzerzoSora.SzerzoID
+                                   select ksz).Single();
+
+                if (konyv.ID == konyvSzerzo.KonyvID && konyvSzerzo.SzerzoID == szerzo.ID)
+                {
+                    adatbazis.Konyvs.DeleteOnSubmit(konyv);
+                    adatbazis.KonyvSzerzos.DeleteOnSubmit(konyvSzerzo);
+                    adatbazis.Szerzos.DeleteOnSubmit(szerzo);
+                    adatbazis.SubmitChanges();
+                    MessageBox.Show("Az elemek sikeresen torolve!");
+                    DataGridFeltoltese();
+                }
+                else
+                {
+                    MessageBox.Show("HIBA!");
+                }
             }
             catch (Exception)
             {
@@ -186,7 +219,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 adatbazis.KonyvSzerzos.InsertOnSubmit(konyvSzerzo);
 
                 adatbazis.SubmitChanges();
-                MessageBox.Show("A sor sikeresen hozzaadva!");
+                MessageBox.Show("Az elemek sikeresen hozzaadva!");
                 DataGridFeltoltese();
             }
             catch (SqlException)

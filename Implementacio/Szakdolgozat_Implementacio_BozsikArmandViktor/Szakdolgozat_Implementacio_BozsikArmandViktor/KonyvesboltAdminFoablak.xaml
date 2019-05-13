@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
         xmlns:fa="http://schemas.fontawesome.io/icons/"
         mc:Ignorable="d"
-        Title="Foablak (Adminisztrator)" Height="710.736" Width="800" Loaded="Window_Loaded">
+        Title="Foablak (Adminisztrator)" Height="949.798" Width="781.25" Loaded="Window_Loaded">
     <Grid Background="Black">
         <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="792">
             <MenuItem x:Name="menuItemFelhasznaloiAdatok" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznaloi adatok" Height="22" Click="menuItemFelhasznaloiAdatok_Click"/>
@@ -17,14 +17,14 @@
             <MenuItem Name="menuItemSzerzo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Szerzo" Height="22" Click="menuItemSzerzo_Click"/>
         </Menu>
         <Label x:Name="labelAdminUdvozles" Content="" HorizontalAlignment="Left" Margin="10,27,0,0" VerticalAlignment="Top" Foreground="White" />
-        <Button x:Name="buttonKilepes" HorizontalAlignment="Left" Margin="633,614,0,0" VerticalAlignment="Top" Width="149" FontFamily="Arial" Height="56" Background="#FFD9442A" Click="buttonKilepes_Click">
+        <Button x:Name="buttonKilepes" HorizontalAlignment="Left" Margin="614,853,0,0" VerticalAlignment="Top" Width="149" FontFamily="Arial" Height="56" Background="#FFD9442A" Click="buttonKilepes_Click">
             <StackPanel Orientation="Horizontal">
                 <fa:FontAwesome Icon="SignOut" FontSize="42" Foreground="Black" />
                 <TextBlock TextWrapping="Wrap" Text="Kilepes" Width="104" TextAlignment="Right" Foreground="Black">
                 </TextBlock>
             </StackPanel>
         </Button>
-        <lvc:PieChart x:Name="konyvMegoszlasChart" LegendLocation="None" Hoverable="False" Margin="10,134,482,246" Loaded="PieChart_Loaded">
+        <lvc:PieChart x:Name="konyvMegoszlasChart" LegendLocation="None" Hoverable="False" Margin="10,134,482,485" Loaded="PieChart_Loaded">
             <lvc:PieChart.ChartLegend>
                 <lvc:DefaultLegend BulletSize="24" Background="Red"/>
             </lvc:PieChart.ChartLegend>
@@ -43,7 +43,7 @@
             </Label.ToolTip>
         </Label>
         <Label Content="Konyvek nyelvi megoszlasa:" FontSize="16" Foreground="White" HorizontalAlignment="Left" Margin="10,100,0,0" VerticalAlignment="Top"/>
-        <lvc:CartesianChart x:Name="indulasOtaRegisztraltFelhasznalokChart" LegendLocation="None" Margin="335,134,61,246" Loaded="CartesianChart_Loaded" >
+        <lvc:CartesianChart x:Name="indulasOtaRegisztraltFelhasznalokChart" LegendLocation="None" Margin="335,134,61,485" Loaded="CartesianChart_Loaded" >
             <lvc:CartesianChart.AxisY>
                 <lvc:Axis Title="Regisztralt felhasznalo"></lvc:Axis>
             </lvc:CartesianChart.AxisY>
@@ -52,5 +52,14 @@
             </lvc:CartesianChart.AxisX>
         </lvc:CartesianChart>
         <Label Content="Regisztralt felhasznalok szama:" FontSize="16" Foreground="White" HorizontalAlignment="Left" Margin="367,100,0,0" VerticalAlignment="Top"/>
+        <Label Content="Latogatottsag:" FontSize="16" Foreground="White" HorizontalAlignment="Left" Margin="10,439,0,0" VerticalAlignment="Top"/>
+        <lvc:CartesianChart x:Name="felhasznaloiLatogatottsagChart" LegendLocation="None" Margin="10,475,61,105" Loaded="CartesianChart_Loaded" >
+            <lvc:CartesianChart.AxisY>
+                <lvc:Axis Title="Regisztralt felhasznalo"/>
+            </lvc:CartesianChart.AxisY>
+            <lvc:CartesianChart.AxisX>
+                <lvc:Axis Title="Mukodesi ido"/>
+            </lvc:CartesianChart.AxisX>
+        </lvc:CartesianChart>
     </Grid>
 </Window>

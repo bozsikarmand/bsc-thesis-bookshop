@@ -57,7 +57,7 @@
             </GridSplitter.RenderTransform>
         </GridSplitter>
         <Label Content="Kereses" Foreground="White" FontSize="16" HorizontalAlignment="Left" Margin="10,78,0,0" VerticalAlignment="Top"/>
-        <TextBox x:Name="textBoxKereses" HorizontalAlignment="Left" Height="39" Margin="78,78,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="963" TextChanged="textBoxKereses_TextChanged"/>
+        <TextBox x:Name="textBoxKereses" HorizontalAlignment="Left" Height="39" MaxLength="100" Margin="78,78,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="963" TextChanged="textBoxKereses_TextChanged"/>
         <StatusBar HorizontalAlignment="Left" Height="42" Margin="0,191.609,0,0" VerticalAlignment="Top" Width="1061" Background="DarkBlue" Grid.Row="1">
         </StatusBar>
     </Grid>
