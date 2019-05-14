@@ -54,7 +54,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 var jelszoHashEgyezik = BCrypt.Net.BCrypt.EnhancedVerify(passwordBoxJelszo.Password, felhasznaloJelszo);
                 var felhasznaloEllenorzese = adatbazis.Felhasznalos.FirstOrDefault(f => f.FelhNev.Equals(textBoxFelhNev.Text) &&
                                                                                         jelszoHashEgyezik == true);
-                //f.Jelszo.Equals(passwordBoxJelszo.Password.ToString()));
+                //Felhasznalo joganak ellenorzese
 
                 if (felhasznaloEllenorzese == null)
                 {

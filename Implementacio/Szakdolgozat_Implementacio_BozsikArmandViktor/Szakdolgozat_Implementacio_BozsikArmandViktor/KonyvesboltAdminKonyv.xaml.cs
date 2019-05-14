@@ -278,5 +278,12 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             konyvesboltAdminFoablak.Show();
             this.Close();
         }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            dataGridKonyv.CanUserAddRows = false;
+            dataGridKonyvSzerzo.CanUserAddRows = false;
+            dataGridSzerzo.CanUserAddRows = false;
+        }
     }
 }

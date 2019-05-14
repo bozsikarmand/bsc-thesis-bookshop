@@ -70,7 +70,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Gelytelen adat!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Helytelen adat!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -186,6 +186,11 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             KonyvtarFoablak konyvesbooltAdminFoablak = new KonyvtarFoablak(ID);
             konyvesbooltAdminFoablak.Show();
             this.Close();
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            dataGridSzerzo.CanUserAddRows = false;
         }
     }
 }

@@ -124,6 +124,8 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            dataGridKonyv.CanUserAddRows = false;
+            dataGridKosar.CanUserAddRows = false;
             buttonKosarba.IsEnabled = false;
             buttonKosarba.Foreground = new SolidColorBrush(Colors.Black);
             buttonKosarbol.IsEnabled = false;

@@ -310,6 +310,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             {
                 checkBoxKategoriaIsmeretterjeszto.IsChecked = true;
             }
+            dataGridFelhasznalo.CanUserAddRows = false;
         }
 
         private void dataGridFelhasznalo_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -317,56 +318,63 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             AdatbazisOsztalyDataContext adatbazis = new AdatbazisOsztalyDataContext();
             Felhasznalo felhasznaloSora = dataGridFelhasznalo.SelectedItem as Felhasznalo;
 
-            var felhasznalo = (from f in adatbazis.Felhasznalos
-                               where f.ID == felhasznaloSora.ID
-                               select f).Single();
-
-            if (felhasznalo != null)
+            if (felhasznaloSora != null)
             {
-                var felhasznaloVasarlasai = (from FelhasznaloKonyvs in adatbazis.FelhasznaloKonyvs
-                                             from Felhasznalos in adatbazis.Felhasznalos
-                                             where
-                                             FelhasznaloKonyvs.FelhasznaloID == felhasznalo.ID
-                                             select new
-                                             {
-                                                 FelhasznaloKonyvs.Konyv.Cim,
-                                                 FelhasznaloKonyvs.Konyv.Ar
-                                             }).Distinct();
+                var felhasznalo = (from f in adatbazis.Felhasznalos
+                               where f.ID == felhasznaloSora.ID
+                               select f).SingleOrDefault();
 
-                if (felhasznaloVasarlasai != null)
+                if (felhasznalo != null)
                 {
-                    dataGridFelhasznaloVasarlasai.ItemsSource = felhasznaloVasarlasai;
+                    var felhasznaloVasarlasai = (from FelhasznaloKonyvs in adatbazis.FelhasznaloKonyvs
+                                                 from Felhasznalos in adatbazis.Felhasznalos
+                                                 where
+                                                 FelhasznaloKonyvs.FelhasznaloID == felhasznalo.ID
+                                                 select new
+                                                 {
+                                                     FelhasznaloKonyvs.Konyv.Cim,
+                                                     FelhasznaloKonyvs.Konyv.Ar
+                                                 }).Distinct();
 
-                    var felhasznaloSzamlai = (from Szamlas in adatbazis.Szamlas
-                                              from Felhasznalos in adatbazis.Felhasznalos
-                                              where
-                                                Szamlas.KonyvID == Szamlas.FelhasznaloKonyv.KonyvID &&
-                                                Szamlas.FelhasznaloKonyv.FelhasznaloID == felhasznalo.ID
-                                              select new
-                                              {
-                                                  Szamlas.ID,
-                                                  Szamlas.KonyvID,
-                                                  Szamlas.Tartalom
-                                              }).Distinct();
-
-                    if (dataGridFelhasznaloVasarlasai.Items.Count != 0)
+                    if (felhasznaloVasarlasai != null)
                     {
-                        if (felhasznaloSzamlai != null)
+                        dataGridFelhasznaloVasarlasai.ItemsSource = felhasznaloVasarlasai;
+
+                        var felhasznaloSzamlai = (from Szamlas in adatbazis.Szamlas
+                                                  from Felhasznalos in adatbazis.Felhasznalos
+                                                  where
+                                                    Szamlas.KonyvID == Szamlas.FelhasznaloKonyv.KonyvID &&
+                                                    Szamlas.FelhasznaloKonyv.FelhasznaloID == felhasznalo.ID
+                                                  select new
+                                                  {
+                                                      Szamlas.ID,
+                                                      Szamlas.KonyvID,
+                                                      Szamlas.Tartalom
+                                                  }).Distinct();
+
+                        if (dataGridFelhasznaloVasarlasai.Items.Count != 0)
                         {
-                            dataGridFelhasznaloSzamlai.ItemsSource = felhasznaloSzamlai;
-                        }
-                        else
-                        {
-                            string felhasznaloMegNemKapottSzamlat = "A felhasznalonak meg nenincs szamlaja!";
-                            dataGridFelhasznaloSzamlai.ItemsSource = felhasznaloMegNemKapottSzamlat;
+                            if (felhasznaloSzamlai != null)
+                            {
+                                dataGridFelhasznaloSzamlai.ItemsSource = felhasznaloSzamlai;
+                            }
+                            else
+                            {
+                                string felhasznaloMegNemKapottSzamlat = "A felhasznalonak meg nincs szamlaja!";
+                                dataGridFelhasznaloSzamlai.ItemsSource = felhasznaloMegNemKapottSzamlat;
+                            }
                         }
                     }
+                    else
+                    {
+                        string aFelhasznaloMegNemVasarolt = "A felhasznalo meg nem vasarolt!";
+                        dataGridFelhasznaloVasarlasai.ItemsSource = aFelhasznaloMegNemVasarolt;
+                    }
                 }
-                else
-                {
-                    string aFelhasznaloMegNemVasarolt = "A felhasznalo meg nem vasarolt!";
-                    dataGridFelhasznaloVasarlasai.ItemsSource = aFelhasznaloMegNemVasarolt;
-                }
+            }
+            else
+            {
+                MessageBox.Show("Az elozoleg kijelolt listaelem allapotaban valtozas tortent!", "Kerem valasszon listaelemet!", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
