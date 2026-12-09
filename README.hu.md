@@ -57,6 +57,10 @@ Az adatbázis felhasználói rekordjai a [Fake Name Generator](https://www.faken
 
 2019-ben elkészült. Referenciának megőrizve, nem karbantartott.
 
+- A felület csak magyar, ékezetek nélkül (ahogy a kódban is).
+- Élő demó nincs, és demó-belépés sincs dokumentálva; a futtatáshoz Windows,
+  SQL Server és Visual Studio kell, a fent leírt módon.
+
 ## Licenc
 
 Licencfájl nincs mellékelve. Minden jog fenntartva. A külső csomagokra és a generált tesztadatokra saját licencük vonatkozik.

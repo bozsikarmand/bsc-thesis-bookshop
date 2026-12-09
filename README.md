@@ -57,6 +57,10 @@ The user records in the database were generated with the [Fake Name Generator](h
 
 Finished in 2019. Kept for reference and not maintained.
 
+- The interface is in Hungarian only, written without accents (as in the code).
+- There is no live demo, and no demo login is documented; running it needs
+  Windows, SQL Server and Visual Studio, as described above.
+
 ## Licence
 
 No licence file is included. All rights reserved. Third-party packages and the generated test data are under their own licences.
