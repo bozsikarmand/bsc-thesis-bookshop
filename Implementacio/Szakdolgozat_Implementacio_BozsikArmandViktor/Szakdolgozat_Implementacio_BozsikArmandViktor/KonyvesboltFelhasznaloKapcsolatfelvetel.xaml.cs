@@ -50,11 +50,11 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 smtp.EnableSsl = true;
                 smtp.Send(uzenet);
 
-                MessageBox.Show("Az uzenete elkuldesre kerult munkatarsaink szamara!");
+                MessageBox.Show(Properties.Strings.MessageSent);
             }
             catch (Exception)
             {
-                MessageBox.Show("HIBA!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.Error, Properties.Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

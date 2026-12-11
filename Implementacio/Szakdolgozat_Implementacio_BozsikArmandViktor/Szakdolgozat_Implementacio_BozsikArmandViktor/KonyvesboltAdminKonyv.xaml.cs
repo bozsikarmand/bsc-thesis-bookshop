@@ -103,18 +103,18 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 if (konyv.ID == konyvSzerzo.KonyvID && konyvSzerzo.SzerzoID == szerzo.ID)
                 {
                     adatbazis.SubmitChanges();
-                    MessageBox.Show("Az elemek sikeresen frissitve!");
+                    MessageBox.Show(Properties.Strings.ItemsUpdated);
                     DataGridFeltoltese();
                 }
                 else
                 {
-                    MessageBox.Show("HIBA!");
+                    MessageBox.Show(Properties.Strings.Error);
                 }
                 
             }
             catch (SqlException)
             {
-                MessageBox.Show("Ilyen ISBN szamon mar van termek bejegyezve, igy a frissites elvetesre kerul!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.IsbnExistsUpdateDiscarded, Properties.Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -158,17 +158,17 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                     adatbazis.KonyvSzerzos.DeleteOnSubmit(konyvSzerzo);
                     adatbazis.Szerzos.DeleteOnSubmit(szerzo);
                     adatbazis.SubmitChanges();
-                    MessageBox.Show("Az elemek sikeresen torolve!");
+                    MessageBox.Show(Properties.Strings.ItemsDeleted);
                     DataGridFeltoltese();
                 }
                 else
                 {
-                    MessageBox.Show("HIBA!");
+                    MessageBox.Show(Properties.Strings.Error);
                 }
             }
             catch (Exception)
             {
-                MessageBox.Show("A konyv mar felhasznalo(k)hoz tartozik, igy nem torolheto!", "Figyelem!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.BookOwnedCannotDelete, Properties.Strings.WarningExcl, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -219,12 +219,12 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 adatbazis.KonyvSzerzos.InsertOnSubmit(konyvSzerzo);
 
                 adatbazis.SubmitChanges();
-                MessageBox.Show("Az elemek sikeresen hozzaadva!");
+                MessageBox.Show(Properties.Strings.ItemsAdded);
                 DataGridFeltoltese();
             }
             catch (SqlException)
             {
-                MessageBox.Show("Ilyen ISBN szamon mar van termek bejegyezve!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.IsbnExists, Properties.Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

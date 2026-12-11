@@ -5,22 +5,23 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:p="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor.Properties"
         xmlns:fa="http://schemas.fontawesome.io/icons/"
         mc:Ignorable="d"
-        Title="Foablak (Adminisztrator)" Height="949.798" Width="781.25" Loaded="Window_Loaded">
+        Title="{x:Static p:Strings.AdminMainTitle}" Height="949.798" Width="781.25" Loaded="Window_Loaded">
     <Grid Background="Black">
         <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="792">
-            <MenuItem x:Name="menuItemFelhasznaloiAdatok" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznaloi adatok" Height="22" Click="menuItemFelhasznaloiAdatok_Click"/>
+            <MenuItem x:Name="menuItemFelhasznaloiAdatok" HorizontalAlignment="Left" VerticalAlignment="Top" Header="{x:Static p:Strings.UserData}" Height="22" Click="menuItemFelhasznaloiAdatok_Click"/>
             <Separator />
-            <MenuItem Name="menuItemFelhasznalo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznalo" Height="22" Click="menuItemFelhasznalo_Click"/>
-            <MenuItem Name="menuItemKonyv" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Konyv" Height="22" Click="menuItemKonyv_Click"/>
-            <MenuItem Name="menuItemSzerzo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Szerzo" Height="22" Click="menuItemSzerzo_Click"/>
+            <MenuItem Name="menuItemFelhasznalo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="{x:Static p:Strings.User}" Height="22" Click="menuItemFelhasznalo_Click"/>
+            <MenuItem Name="menuItemKonyv" HorizontalAlignment="Left" VerticalAlignment="Top" Header="{x:Static p:Strings.Book}" Height="22" Click="menuItemKonyv_Click"/>
+            <MenuItem Name="menuItemSzerzo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="{x:Static p:Strings.Author}" Height="22" Click="menuItemSzerzo_Click"/>
         </Menu>
         <Label x:Name="labelAdminUdvozles" Content="" HorizontalAlignment="Left" Margin="10,27,0,0" VerticalAlignment="Top" Foreground="White" />
         <Button x:Name="buttonKilepes" HorizontalAlignment="Left" Margin="614,853,0,0" VerticalAlignment="Top" Width="149" FontFamily="Arial" Height="56" Background="#FFD9442A" Click="buttonKilepes_Click">
             <StackPanel Orientation="Horizontal">
                 <fa:FontAwesome Icon="SignOut" FontSize="42" Foreground="Black" />
-                <TextBlock TextWrapping="Wrap" Text="Kilepes" Width="104" TextAlignment="Right" Foreground="Black">
+                <TextBlock TextWrapping="Wrap" Text="{x:Static p:Strings.LogOut}" Width="104" TextAlignment="Right" Foreground="Black">
                 </TextBlock>
             </StackPanel>
         </Button>
@@ -32,33 +33,33 @@
                 <lvc:DefaultTooltip BulletSize="24" Background="Gray"/>
             </lvc:PieChart.DataTooltip>
         </lvc:PieChart>
-        <Label Content="Statisztika" FontSize="24" Foreground="White" HorizontalAlignment="Left" Margin="10,53,0,0" VerticalAlignment="Top">
+        <Label Content="{x:Static p:Strings.Statistics}" FontSize="24" Foreground="White" HorizontalAlignment="Left" Margin="10,53,0,0" VerticalAlignment="Top">
             <Label.ToolTip>
                 <ToolTip>
                     <StackPanel>
-                        <TextBlock FontWeight="Bold">Statisztika megjelenitese</TextBlock>
-                        <TextBlock>Vigye a kivant statisztika fole az egermutatot a magyarazat megtekintesehez!</TextBlock>
+                        <TextBlock FontWeight="Bold" Text="{x:Static p:Strings.StatisticsTooltipTitle}"/>
+                        <TextBlock Text="{x:Static p:Strings.StatisticsTooltipText}"/>
                     </StackPanel>
                 </ToolTip>
             </Label.ToolTip>
         </Label>
-        <Label Content="Konyvek nyelvi megoszlasa:" FontSize="16" Foreground="White" HorizontalAlignment="Left" Margin="10,100,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.BooksByLanguage}" FontSize="16" Foreground="White" HorizontalAlignment="Left" Margin="10,100,0,0" VerticalAlignment="Top"/>
         <lvc:CartesianChart x:Name="indulasOtaRegisztraltFelhasznalokChart" LegendLocation="None" Margin="335,134,61,485" Loaded="CartesianChart_Loaded" >
             <lvc:CartesianChart.AxisY>
-                <lvc:Axis Title="Regisztralt felhasznalo"></lvc:Axis>
+                <lvc:Axis Title="{x:Static p:Strings.RegisteredUserAxis}"></lvc:Axis>
             </lvc:CartesianChart.AxisY>
             <lvc:CartesianChart.AxisX>
-                <lvc:Axis Title="Mukodesi ido"></lvc:Axis>
+                <lvc:Axis Title="{x:Static p:Strings.OperatingTimeAxis}"></lvc:Axis>
             </lvc:CartesianChart.AxisX>
         </lvc:CartesianChart>
-        <Label Content="Regisztralt felhasznalok szama:" FontSize="16" Foreground="White" HorizontalAlignment="Left" Margin="367,100,0,0" VerticalAlignment="Top"/>
-        <Label Content="Latogatottsag:" FontSize="16" Foreground="White" HorizontalAlignment="Left" Margin="10,439,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.RegisteredUserCount}" FontSize="16" Foreground="White" HorizontalAlignment="Left" Margin="367,100,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.Visits}" FontSize="16" Foreground="White" HorizontalAlignment="Left" Margin="10,439,0,0" VerticalAlignment="Top"/>
         <lvc:CartesianChart x:Name="felhasznaloiLatogatottsagChart" LegendLocation="None" Margin="10,475,61,105" Loaded="CartesianChart_Loaded" >
             <lvc:CartesianChart.AxisY>
-                <lvc:Axis Title="Regisztralt felhasznalo"/>
+                <lvc:Axis Title="{x:Static p:Strings.RegisteredUserAxis}"/>
             </lvc:CartesianChart.AxisY>
             <lvc:CartesianChart.AxisX>
-                <lvc:Axis Title="Mukodesi ido"/>
+                <lvc:Axis Title="{x:Static p:Strings.OperatingTimeAxis}"/>
             </lvc:CartesianChart.AxisX>
         </lvc:CartesianChart>
     </Grid>

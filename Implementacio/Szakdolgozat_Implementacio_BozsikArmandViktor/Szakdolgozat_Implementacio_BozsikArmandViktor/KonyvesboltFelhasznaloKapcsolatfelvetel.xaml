@@ -4,31 +4,32 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:p="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor.Properties"
         xmlns:fa="http://schemas.fontawesome.io/icons/"
         mc:Ignorable="d"
-        Title="Kapcsolatfelvetel" Height="450" Width="800" Loaded="Window_Loaded">
+        Title="{x:Static p:Strings.ContactTitle}" Height="450" Width="800" Loaded="Window_Loaded">
     <Grid Background="Black">
         <GridSplitter HorizontalAlignment="Left" Height="399" Margin="253,10,0,0" VerticalAlignment="Top" Width="5" Background="#dd3333"/>
         <TextBox x:Name="textBoxNev" IsReadOnly="True" HorizontalAlignment="Left" Height="36" Margin="371,25,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="400" Foreground="White" Background="#FF383F42"/>
         <TextBox x:Name="textBoxEMail" IsReadOnly="True" HorizontalAlignment="Left" Height="34" Margin="371,71,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="400" Foreground="White" Background="#FF383F42"/>
-        <Label FontSize="22" Foreground="White" Content="Nev:" HorizontalAlignment="Left" Margin="275,23,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.323,0.255"/>
-        <Label FontSize="22" Foreground="White" Content="E-mail:" HorizontalAlignment="Left" Margin="275,67,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.323,0.255"/>
-        <Label FontSize="22" Foreground="White" Content="Uzenet:" HorizontalAlignment="Left" Margin="275,112,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.323,0.255"/>
+        <Label FontSize="22" Foreground="White" Content="{x:Static p:Strings.NameLabel}" HorizontalAlignment="Left" Margin="275,23,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.323,0.255"/>
+        <Label FontSize="22" Foreground="White" Content="{x:Static p:Strings.EMailLabel}" HorizontalAlignment="Left" Margin="275,67,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.323,0.255"/>
+        <Label FontSize="22" Foreground="White" Content="{x:Static p:Strings.MessageLabel}" HorizontalAlignment="Left" Margin="275,112,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.323,0.255"/>
         <TextBox x:Name="textBoxUzenet" AcceptsReturn="True" HorizontalAlignment="Left" Height="221" Margin="371,112,0,0" VerticalAlignment="Top" Width="400" Foreground="White" Background="#FF383F42" />
-        <Button x:Name="buttonUzenetKuldese" Foreground="White" Content="Kuldes" HorizontalAlignment="Left" Margin="463,348,0,0" VerticalAlignment="Top" Width="308" Height="61" BorderBrush="Black" Background="#FFDD3333" OpacityMask="Black" Click="buttonUzenetKuldese_Click"/>
+        <Button x:Name="buttonUzenetKuldese" Foreground="White" Content="{x:Static p:Strings.Send}" HorizontalAlignment="Left" Margin="463,348,0,0" VerticalAlignment="Top" Width="308" Height="61" BorderBrush="Black" Background="#FFDD3333" OpacityMask="Black" Click="buttonUzenetKuldese_Click"/>
         <Button x:Name="buttonFacebook" HorizontalAlignment="Left" Margin="10,32,0,0" VerticalAlignment="Top" Width="228" Height="61" BorderBrush="Black" Background="#FF4267AA" OpacityMask="Black" Click="buttonFacebook_Click">
             <StackPanel Orientation="Horizontal">
                 <fa:FontAwesome Icon="FacebookOfficial" FontSize="42" Foreground="Black" />
-                <TextBlock TextWrapping="Wrap" Text="Lajkolj minket a Facebookon!" Width="104" TextAlignment="Center" VerticalAlignment="Center" Foreground="Black">
+                <TextBlock TextWrapping="Wrap" Text="{x:Static p:Strings.LikeOnFacebook}" Width="104" TextAlignment="Center" VerticalAlignment="Center" Foreground="Black">
                 </TextBlock>
             </StackPanel>
         </Button>
         <Button x:Name="buttonTwitter" HorizontalAlignment="Left" Margin="10,98,0,0" VerticalAlignment="Top" Width="228" Height="61" BorderBrush="Black" Background="#FF00ACEA" OpacityMask="Black" Click="buttonTwitter_Click">
             <StackPanel Orientation="Horizontal">
                 <fa:FontAwesome Icon="TwitterSquare" FontSize="42" Foreground="Black" />
-                <TextBlock TextWrapping="Wrap" Text="Kovess minket a Twitteren!" Width="104" TextAlignment="Center" VerticalAlignment="Center" Foreground="Black"/>
+                <TextBlock TextWrapping="Wrap" Text="{x:Static p:Strings.FollowOnTwitter}" Width="104" TextAlignment="Center" VerticalAlignment="Center" Foreground="Black"/>
             </StackPanel>
         </Button>
-        <Button x:Name="buttonVisszaFooldalra" Content="&lt;&lt;Vissza" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="371,348,0,0" VerticalAlignment="Top" Width="87" Height="61" Click="buttonVisszaFooldalra_Click"/>
+        <Button x:Name="buttonVisszaFooldalra" Content="{x:Static p:Strings.Back}" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="371,348,0,0" VerticalAlignment="Top" Width="87" Height="61" Click="buttonVisszaFooldalra_Click"/>
     </Grid>
 </Window>

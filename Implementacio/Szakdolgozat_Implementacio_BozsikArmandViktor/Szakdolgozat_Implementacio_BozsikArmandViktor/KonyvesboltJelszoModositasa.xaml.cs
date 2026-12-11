@@ -43,39 +43,39 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             if (passwordBoxUjJelszo.Password.ToString() != passwordBoxUjJelszoMegint.Password.ToString())
             {
                 helyesAJelszo = false;
-                MessageBox.Show("A megadott jelszavak nem egyeznek!", "A jelszavak nem megfeleloek!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.PasswordsDoNotMatch, Properties.Strings.PasswordsInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
             }
             if (felhasznaloAdatai.JogID == 1 && passwordBoxUjJelszo.Password.Length < 16)
             {
                 helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo kevesebb mint 16 karakter!", "Az uj jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.NewPasswordShorterThan16, Properties.Strings.NewPasswordInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
 
             }
             if (felhasznaloAdatai.JogID == 1 && passwordBoxUjJelszoMegint.Password.Length < 16)
             {
                 helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo megerositese nem sikeres, mivel kevesebb mint 16 karakter!", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.ConfirmationShorterThan16, Properties.Strings.ConfirmationInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
             }
             if (felhasznaloAdatai.JogID == 2 && passwordBoxUjJelszo.Password.Length < 8)
             {
                 helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo kevesebb mint 8 karakter!", "Az uj jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.NewPasswordShorterThan8, Properties.Strings.NewPasswordInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
 
             }
             if (felhasznaloAdatai.JogID == 2 && passwordBoxUjJelszoMegint.Password.Length < 8)
             {
                 helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo megerositese nem sikeres, mivel kevesebb mint 8 karakter!", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.ConfirmationShorterThan8, Properties.Strings.ConfirmationInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
             }
             if (!passwordBoxUjJelszo.Password.Any(char.IsUpper))
             {
                 helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo nem tartalmaz nagybetut! (pl. A, B, C, D, E, F, G, H)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.NewPasswordNoCapital, Properties.Strings.ConfirmationInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
             }
             if (!passwordBoxUjJelszo.Password.Any(char.IsDigit))
             {
                 helyesAJelszo = false;
-                MessageBox.Show("A megadott uj jelszo  nem tartalmaz szamot! (pl. 1, 2, 3, 4, 5, 6, 7, 8)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.NewPasswordNoDigit, Properties.Strings.ConfirmationInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
             if (helyesAJelszo == false)

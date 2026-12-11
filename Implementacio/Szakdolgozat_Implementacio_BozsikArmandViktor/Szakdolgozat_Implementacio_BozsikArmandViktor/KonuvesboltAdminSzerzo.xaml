@@ -4,22 +4,23 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:p="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor.Properties"
         mc:Ignorable="d"
-        Title="Szerzok adminisztracioja" Height="450" Width="800" Loaded="Window_Loaded">
+        Title="{x:Static p:Strings.AuthorAdminTitle}" Height="450" Width="800" Loaded="Window_Loaded">
     <Grid Background="Black">
         <DataGrid x:Name="dataGridSzerzo" HorizontalAlignment="Left" Height="310" Margin="10,38,0,0" VerticalAlignment="Top" Width="475" Background="#FF383F42">
             <DataGrid.Columns>
             </DataGrid.Columns>
         </DataGrid>
         <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="792">
-            <MenuItem x:Name="menuItemFelhasznalo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznalo" Height="22" Click="menuItemFelhasznalo_Click"/>
-            <MenuItem x:Name="menuItemKonyv" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Konyv" Height="22" Click="menuItemKonyv_Click"/>
+            <MenuItem x:Name="menuItemFelhasznalo" HorizontalAlignment="Left" VerticalAlignment="Top" Header="{x:Static p:Strings.User}" Height="22" Click="menuItemFelhasznalo_Click"/>
+            <MenuItem x:Name="menuItemKonyv" HorizontalAlignment="Left" VerticalAlignment="Top" Header="{x:Static p:Strings.Book}" Height="22" Click="menuItemKonyv_Click"/>
         </Menu>
-        <Button x:Name="buttonModositas" Content="Modositas" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="513,239,0,0" VerticalAlignment="Top" Width="269" Height="51" Click="buttonModositas_Click" RenderTransformOrigin="0.5,0.5"/>
-        <Button x:Name="buttonTorles" Content="Torles" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="513,297,0,0" VerticalAlignment="Top" Width="269" Height="51" Click="buttonTorles_Click"/>
+        <Button x:Name="buttonModositas" Content="{x:Static p:Strings.Modify}" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="513,239,0,0" VerticalAlignment="Top" Width="269" Height="51" Click="buttonModositas_Click" RenderTransformOrigin="0.5,0.5"/>
+        <Button x:Name="buttonTorles" Content="{x:Static p:Strings.Delete}" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="513,297,0,0" VerticalAlignment="Top" Width="269" Height="51" Click="buttonTorles_Click"/>
         <TextBox x:Name="textBoxKonyvISBN" HorizontalAlignment="Left" Height="56" Margin="513,38,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" Text="KonyvISBN" VerticalAlignment="Top" Width="269"/>
         <TextBox x:Name="textBoxSzerzonev" HorizontalAlignment="Left" Height="56" Margin="513,99,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" Text="Szerzonev" VerticalAlignment="Top" Width="269"/>
-        <Button x:Name="buttonHozzaadas" Content="Hozzaadas" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="513,183,0,0" VerticalAlignment="Top" Width="269" Height="51" Click="buttonHozzaadas_Click"/>
-        <Button x:Name="buttonVisszaAdminFooldalra" Content="&lt;&lt;Vissza" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,353,0,0" VerticalAlignment="Top" Width="178" Height="57" Click="buttonVisszaAdminFooldalra_Click"/>
+        <Button x:Name="buttonHozzaadas" Content="{x:Static p:Strings.Add}" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="513,183,0,0" VerticalAlignment="Top" Width="269" Height="51" Click="buttonHozzaadas_Click"/>
+        <Button x:Name="buttonVisszaAdminFooldalra" Content="{x:Static p:Strings.Back}" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,353,0,0" VerticalAlignment="Top" Width="178" Height="57" Click="buttonVisszaAdminFooldalra_Click"/>
     </Grid>
 </Window>

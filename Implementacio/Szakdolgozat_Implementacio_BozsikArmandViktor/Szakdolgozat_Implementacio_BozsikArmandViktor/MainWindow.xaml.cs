@@ -58,7 +58,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
                 if (felhasznaloEllenorzese == null)
                 {
-                    MessageBox.Show("A felhasznalo nem talalhato!", "A felhasznalo nem talalhato!", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Properties.Strings.UserNotFound, Properties.Strings.UserNotFound, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 else
                 {
@@ -78,7 +78,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             }
             catch (Exception)
             {
-                MessageBox.Show("Varatlan hiba tortent!", "Varatlan hiba tortnt!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.UnexpectedError, Properties.Strings.UnexpectedErrorTitle, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

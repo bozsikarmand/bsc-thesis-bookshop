@@ -4,13 +4,14 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:p="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor.Properties"
         mc:Ignorable="d"
-        Title="Jelszo modositasa" Height="294" Width="269" Loaded="Window_Loaded">
+        Title="{x:Static p:Strings.ChangePassword}" Height="294" Width="269" Loaded="Window_Loaded">
     <Grid Background="Black">
         <PasswordBox x:Name="passwordBoxUjJelszo" HorizontalAlignment="Left" Height="56" Margin="10,72,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
         <PasswordBox x:Name="passwordBoxUjJelszoMegint" HorizontalAlignment="Left" Height="56" Margin="10,133,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
         <PasswordBox x:Name="passwordBoxJelszo" IsEnabled="False" HorizontalAlignment="Left" Height="58" Margin="10,9,0,0" VerticalAlignment="Top" Width="238" Background="#FF383F42" Foreground="White"/>
-        <Button x:Name="buttonJelszoModositasa" Background="#FFD9442A" Foreground="White" Content="Jelszo modositasa" HorizontalAlignment="Left" Margin="102,194,0,0" VerticalAlignment="Top" Width="146" Height="65" Click="buttonJelszoModositasa_Click"/>
-        <Button x:Name="buttonVissza" Content="&lt;&lt;Vissza" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,194,0,0" VerticalAlignment="Top" Width="87" Height="65" Click="buttonVissza_Click"/>
+        <Button x:Name="buttonJelszoModositasa" Background="#FFD9442A" Foreground="White" Content="{x:Static p:Strings.ChangePassword}" HorizontalAlignment="Left" Margin="102,194,0,0" VerticalAlignment="Top" Width="146" Height="65" Click="buttonJelszoModositasa_Click"/>
+        <Button x:Name="buttonVissza" Content="{x:Static p:Strings.Back}" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,194,0,0" VerticalAlignment="Top" Width="87" Height="65" Click="buttonVissza_Click"/>
     </Grid>
 </Window>

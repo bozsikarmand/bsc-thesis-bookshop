@@ -65,12 +65,12 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 szerzo.Szerzonev = szerzoSora.Szerzonev;                
 
                 adatbazis.SubmitChanges();
-                MessageBox.Show("A szerzo sikeresen frissitve!");
+                MessageBox.Show(Properties.Strings.AuthorUpdated);
                 DataGridFeltoltese();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Helytelen adat!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.InvalidData, Properties.Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -97,12 +97,12 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                    select sz).Single();
                 adatbazis.Szerzos.DeleteOnSubmit(szerzo);
                 adatbazis.SubmitChanges();
-                MessageBox.Show("A szerzo sikeresen torolve!");
+                MessageBox.Show(Properties.Strings.AuthorDeleted);
                 DataGridFeltoltese();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("HIBA!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.Error, Properties.Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -148,12 +148,12 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
                 adatbazis.Szerzos.InsertOnSubmit(szerzo);
                 adatbazis.SubmitChanges();
-                MessageBox.Show("A szerzo sikeresen hozzaadva!");
+                MessageBox.Show(Properties.Strings.AuthorAdded);
                 DataGridFeltoltese();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("HIBA!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.Error, Properties.Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

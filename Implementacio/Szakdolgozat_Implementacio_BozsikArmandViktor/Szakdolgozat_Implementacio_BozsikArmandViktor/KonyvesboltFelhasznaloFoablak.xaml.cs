@@ -81,12 +81,12 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 buttonKosarba.IsEnabled = false;
                 buttonKosarba.Foreground = new SolidColorBrush(Colors.Black);
                 buttonKosarbol.IsEnabled = true;
-                MessageBox.Show("Sikeresen kosarba helyezte a termeket!", "Koszonjuk!", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Properties.Strings.AddedToBasket, Properties.Strings.ThankYou, MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception)
             {
                 dataGridKosar.Items.Clear();
-                MessageBox.Show("A kivalasztott e-konyvet mar egyszer megvette!", "Figyelem", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Properties.Strings.AlreadyBought, Properties.Strings.Warning, MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -105,7 +105,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             adatbazis.FelhasznaloKonyvs.DeleteOnSubmit(kosar);
             adatbazis.SubmitChanges();
 
-            MessageBox.Show("Sikeresen eltavolitotta a kosarbol a termeket!", "Megerosites", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(Properties.Strings.RemovedFromBasket, Properties.Strings.Confirmation, MessageBoxButton.OK, MessageBoxImage.Information);
 
             if (dataGridKosar.Items.IsEmpty == true)
             {
@@ -136,7 +136,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                        where f.ID == ID
                                        select f).Single();
 
-            labelFelhasznaloUdvozles.Content = String.Concat("Udvozlom, ", felhasznaloUdvozles.Vezeteknev, " ", felhasznaloUdvozles.Keresztnev, "!");
+            labelFelhasznaloUdvozles.Content = String.Concat(Properties.Strings.GreetingPrefix, felhasznaloUdvozles.Vezeteknev, " ", felhasznaloUdvozles.Keresztnev, "!");
 
             Latogatas latogatas = new Latogatas();
             latogatas.Datum = DateTime.Now;
@@ -152,11 +152,11 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
             if (felhasznaloTorzsvasarlo >= 5)
             {
-                labelFelhasznaloTorzsvasarlo.Content = "On mar a torzsvasarloi program tagja!";
+                labelFelhasznaloTorzsvasarlo.Content = Properties.Strings.LoyaltyMember;
             }
             else
             {
-                labelFelhasznaloTorzsvasarlo.Content = "On meg nem tagja torzsvasarloi programunknak!";
+                labelFelhasznaloTorzsvasarlo.Content = Properties.Strings.LoyaltyNotMember;
             }
         }
 
@@ -176,7 +176,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
             vasarlasBeallitasa.Vasarolt = true;
             adatbazis.SubmitChanges();
-            MessageBox.Show("Sikeres vasarlas! A kovetkezo oldalon veheti at a rendeleserol keszult e-szamlat!", "Koszonjuk!", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(Properties.Strings.PurchaseSucceeded, Properties.Strings.ThankYou, MessageBoxButton.OK, MessageBoxImage.Information);
 
             konyvSora = dataGridKosar.Items[0] as Konyv;
             KonyvesboltFelhasznaloRendelesOsszesites konyvesboltFelhasznaloRendelesOsszesites = new KonyvesboltFelhasznaloRendelesOsszesites(ID, konyvSora);

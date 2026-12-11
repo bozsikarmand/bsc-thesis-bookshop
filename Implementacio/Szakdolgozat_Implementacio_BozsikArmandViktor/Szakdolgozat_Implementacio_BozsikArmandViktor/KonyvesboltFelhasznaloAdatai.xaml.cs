@@ -82,7 +82,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             if (!textBoxHazszam.Text.All(char.IsDigit))
             {
                 hazszamHelyes = false;
-                MessageBox.Show("A megadott hazszam nem megengedett formatumu!", "A megadott hazszam nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.HouseNumberFormat, Properties.Strings.HouseNumberInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
             }
             else
             {
@@ -117,7 +117,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 //felhasznaloAdatai.ErdeklodesiKorID = Convert.ToInt32(textBoxErdeklodesiKorID.Text);
                 felhasznaloAdatai.ErdeklodesiKorID = erdeklodesiKorID;
                 adatbazis.SubmitChanges();
-                MessageBox.Show("Adatait sikeresen frissitettuk!", "Adatait sikeresen frissitettuk!", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Properties.Strings.DetailsUpdated, Properties.Strings.DetailsUpdated, MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 

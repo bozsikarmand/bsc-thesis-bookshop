@@ -4,19 +4,20 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:p="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor.Properties"
         mc:Ignorable="d"
-        Title="E-szamla kiallitasa" Height="389.972" Width="400" Loaded="Window_Loaded">
+        Title="{x:Static p:Strings.IssueInvoiceTitle}" Height="389.972" Width="400" Loaded="Window_Loaded">
     <Grid Background="Black">
-        <TextBlock Foreground="White" FontSize="18" TextWrapping="Wrap" TextAlignment="Justify" Margin="0,0,10,240">Jelen oldal arra szolgal, hogy attekinthesse vasarolt teteleit, melyek az e-szamlan fognak szerepelni:</TextBlock>
+        <TextBlock Foreground="White" FontSize="18" TextWrapping="Wrap" TextAlignment="Justify" Margin="0,0,10,240" Text="{x:Static p:Strings.InvoicePageIntro}"/>
         <DataGrid x:Name="dataGridSzamlaOsszesito" Background="#FF383F42" HorizontalAlignment="Left" Height="98" Margin="10,95,0,0" VerticalAlignment="Top" Width="372"/>
         <StackPanel HorizontalAlignment="Left" Height="84" Margin="10,204,0,0" VerticalAlignment="Top" Width="372" Background="#FF383F42">
             <CheckBox x:Name="checkBoxASZF" Foreground="White" HorizontalAlignment="Left" VerticalAlignment="Top" Checked="checkBoxASZF_Checked">
-                <TextBlock TextWrapping="Wrap" Width="303"><Run Text="Az Altalanos Szerzodesi Feltetelek tartalmat megertettem es elfogadom."/></TextBlock>
+                <TextBlock TextWrapping="Wrap" Width="303"><Run Text="{x:Static p:Strings.AcceptTerms}"/></TextBlock>
             </CheckBox>
         </StackPanel>
         <CheckBox x:Name="checkBoxAdatkezelesiTajekoztato" Foreground="White" HorizontalAlignment="Left" Margin="10,240,0,0" VerticalAlignment="Top" Checked="checkBoxAdatkezelesiTajekoztato_Checked">
-            <TextBlock TextWrapping="Wrap" Width="303"><Run Text="Az Adatkezelesi Tajekoztato tartalmat megertettem es elfogadom."/></TextBlock>
+            <TextBlock TextWrapping="Wrap" Width="303"><Run Text="{x:Static p:Strings.AcceptPrivacy}"/></TextBlock>
         </CheckBox>
-        <Button x:Name="buttonESzamla" Background="#FFD9442A" Foreground="Black" IsEnabled="False" Content="E-szamla kerese" HorizontalAlignment="Left" Margin="10,302,0,0" VerticalAlignment="Top" Width="372" Height="51" Click="buttonESzamla_Click"/>
+        <Button x:Name="buttonESzamla" Background="#FFD9442A" Foreground="Black" IsEnabled="False" Content="{x:Static p:Strings.RequestInvoice}" HorizontalAlignment="Left" Margin="10,302,0,0" VerticalAlignment="Top" Width="372" Height="51" Click="buttonESzamla_Click"/>
     </Grid>
 </Window>

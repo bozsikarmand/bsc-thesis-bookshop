@@ -4,14 +4,15 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:p="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor.Properties"
         mc:Ignorable="d"
-        Title="Ajanlott konyvek" Height="371.648" Width="698.449" Loaded="Window_Loaded">
+        Title="{x:Static p:Strings.RecommendedBooks}" Height="371.648" Width="698.449" Loaded="Window_Loaded">
     <Grid Background="Black">
         <DataGrid x:Name="dataGridAjanlottKonyvek" HorizontalAlignment="Left" Height="216" Margin="10,33,0,0" VerticalAlignment="Top" Width="664" Background="#FF383F42"/>
         <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="776">
-            <MenuItem x:Name="menuItemFelhasznaloiAdatok" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznaloi adatok" Height="22" Click="menuItemFelhasznaloiAdatok_Click"/>
-            <MenuItem x:Name="menuItemKapcsolatfelvetel" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Segitsegre van szuksege?" Height="22" Click="menuItemKapcsolatfelvetel_Click"/>
+            <MenuItem x:Name="menuItemFelhasznaloiAdatok" HorizontalAlignment="Left" VerticalAlignment="Top" Header="{x:Static p:Strings.UserData}" Height="22" Click="menuItemFelhasznaloiAdatok_Click"/>
+            <MenuItem x:Name="menuItemKapcsolatfelvetel" HorizontalAlignment="Left" VerticalAlignment="Top" Header="{x:Static p:Strings.NeedHelp}" Height="22" Click="menuItemKapcsolatfelvetel_Click"/>
         </Menu>
-        <Button x:Name="buttonVisszaFelhasznaloFooldalra" Background="#FFD9442A" Foreground="White" Content="&lt;&lt; Vissza" HorizontalAlignment="Left" Margin="10,267,0,0" VerticalAlignment="Top" Width="144" Height="65" Click="buttonVisszaFelhasznaloFooldalra_Click"/>
+        <Button x:Name="buttonVisszaFelhasznaloFooldalra" Background="#FFD9442A" Foreground="White" Content="{x:Static p:Strings.BackSpaced}" HorizontalAlignment="Left" Margin="10,267,0,0" VerticalAlignment="Top" Width="144" Height="65" Click="buttonVisszaFelhasznaloFooldalra_Click"/>
     </Grid>
 </Window>

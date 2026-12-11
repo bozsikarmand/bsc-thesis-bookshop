@@ -83,7 +83,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
             SaveFileDialog szamlaMenteseDialog = new SaveFileDialog();
             szamlaMenteseDialog.Filter = "PDF|*.pdf";
-            szamlaMenteseDialog.Title = "Kerem adja meg, hogy hova, illetve milyen neven mentsuk el a a PDF e-szamlat";
+            szamlaMenteseDialog.Title = Properties.Strings.SaveInvoiceDialogTitle;
 
             bool? eredmeny = szamlaMenteseDialog.ShowDialog();
 
@@ -486,10 +486,10 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 }
                 catch (Exception)
                 {
-                    MessageBox.Show("Hiba! A tetelek listaja ures!");
+                    MessageBox.Show(Properties.Strings.EmptyItemList);
                 }
             }
-            MessageBoxResult siker = MessageBox.Show("A kivant neven elmentettuk szamlajat es el is kuldtuk azt regisztralt email cimere!", "Koszonjuk!", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBoxResult siker = MessageBox.Show(Properties.Strings.InvoiceSavedAndSent, Properties.Strings.ThankYou, MessageBoxButton.OK, MessageBoxImage.Information);
 
             if (siker == MessageBoxResult.OK)
             {

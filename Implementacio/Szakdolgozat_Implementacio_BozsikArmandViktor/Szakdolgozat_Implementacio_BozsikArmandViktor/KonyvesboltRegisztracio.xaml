@@ -4,9 +4,10 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:p="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor.Properties"
         xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" x:Class="Szakdolgozat_Implementacio_BozsikArmandViktor.KonyvesboltRegisztracio"
         mc:Ignorable="d"
-        Title="Regisztracio" Height="798.059" Width="366.049" Loaded="Window_Loaded">
+        Title="{x:Static p:Strings.Registration}" Height="798.059" Width="366.049" Loaded="Window_Loaded">
     <Grid Background="Black" Margin="0,0,0,0">
         <TextBox x:Name="textBoxVezeteknev" Background="#FF383F42" Foreground="White" HorizontalAlignment="Left" Height="56" Margin="10,37,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="157"/>
         <TextBox x:Name="textBoxKeresztnev" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="10,120,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="157"/>
@@ -16,56 +17,56 @@
         <TextBox x:Name="textBoxVaros" HorizontalAlignment="Left" Height="56" Margin="191,286,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="155" Background="#FF383F42" Foreground="White" />
         <TextBox x:Name="textBoxUtca" HorizontalAlignment="Left" Height="56" Margin="191,369,0,0" Background="#FF383F42" Foreground="White" TextWrapping="Wrap" VerticalAlignment="Top" Width="155"/>
         <TextBox x:Name="textBoxHazszam" HorizontalAlignment="Left" Background="#FF383F42" Foreground="White" Height="56" Margin="191,452,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="155"/>
-        <Button x:Name="buttonVisszaAFooldalra" Background="#FFD9442A" Foreground="White" Content="&lt;&lt; Vissza" HorizontalAlignment="Left" Margin="10,697,0,0" VerticalAlignment="Top" Width="157" Height="65" Click="buttonVisszaAFooldalra_Click"/>
-        <Button x:Name="buttonFelhasznaloLetrehozasa" Background="#FFD9442A" Foreground="White" Content="Felhasznalo letrehozasa" HorizontalAlignment="Left" Margin="191,697,0,0" VerticalAlignment="Top" Width="157" Height="65" Click="buttonFelhasznaloLetrehozasa_Click"/>
+        <Button x:Name="buttonVisszaAFooldalra" Background="#FFD9442A" Foreground="White" Content="{x:Static p:Strings.BackSpaced}" HorizontalAlignment="Left" Margin="10,697,0,0" VerticalAlignment="Top" Width="157" Height="65" Click="buttonVisszaAFooldalra_Click"/>
+        <Button x:Name="buttonFelhasznaloLetrehozasa" Background="#FFD9442A" Foreground="White" Content="{x:Static p:Strings.CreateUser}" HorizontalAlignment="Left" Margin="191,697,0,0" VerticalAlignment="Top" Width="157" Height="65" Click="buttonFelhasznaloLetrehozasa_Click"/>
         <PasswordBox x:Name="passwordBoxJelszo" HorizontalAlignment="Left" Height="56" Margin="191,121,0,0" VerticalAlignment="Top" Width="155" Background="#FF383F42" Foreground="White"/>
         <StackPanel HorizontalAlignment="Left" Height="56" Margin="191,37,0,0" VerticalAlignment="Top" Width="157" Background="#FF383F42">
-            <CheckBox x:Name="checkBoxHirlevel" Content="Hirlevel" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="White" Height="56" Width="157"/>
+            <CheckBox x:Name="checkBoxHirlevel" Content="{x:Static p:Strings.Newsletter}" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="White" Height="56" Width="157"/>
         </StackPanel>
-        <CheckBox x:Name="checkBoxKategoriaIsmeretterjeszto" Content="Ismeretterjeszto" Foreground="White" HorizontalAlignment="Left" Margin="196,558,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaIsmeretterjeszto_Checked" Unchecked="checkBoxKategoriaIsmeretterjeszto_Unchecked"/>
-        <CheckBox x:Name="checkBoxKategoriaSzamitastechnika" Content="Szamitastechnika" Foreground="White" HorizontalAlignment="Left" Margin="196,608,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaSzamitastechnika_Checked" Unchecked="checkBoxKategoriaSzamitastechnika_Unchecked"/>
-        <CheckBox x:Name="checkBoxKategoriaIrodalom" Content="Irodalom" Foreground="White" HorizontalAlignment="Left" Margin="196,574,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaIrodalom_Checked" Unchecked="checkBoxKategoriaIrodalom_Unchecked"/>
-        <CheckBox x:Name="checkBoxKategoriaTortenelemEsEmber" Content="Tortenelem es ember" Foreground="White" HorizontalAlignment="Left" Margin="196,628,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaTortenelemEsEmber_Checked" Unchecked="checkBoxKategoriaTortenelemEsEmber_Unchecked"/>
-        <CheckBox x:Name="checkBoxKategoriaKlasszikusTudomanyok" Content="Klasszikus tudomanyok" Foreground="White" HorizontalAlignment="Left" Margin="196,592,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaKlasszikusTudomanyok_Checked" Unchecked="checkBoxKategoriaKlasszikusTudomanyok_Unchecked"/>
-        <CheckBox x:Name="checkBoxKategoriaOktatas" Content="Oktatas" Foreground="White" HorizontalAlignment="Left" Margin="196,646,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaOktatas_Checked" Unchecked="checkBoxKategoriaOktatas_Unchecked"/>
-        <GroupBox Header="Erdeklodesi korok" ToolTip="Egy elem kijelolese szukseges!" Foreground="White" HorizontalAlignment="Left" Height="139" Margin="190,535,0,0" VerticalAlignment="Top" Width="156"/>
+        <CheckBox x:Name="checkBoxKategoriaIsmeretterjeszto" Content="{x:Static p:Strings.InterestPopularScience}" Foreground="White" HorizontalAlignment="Left" Margin="196,558,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaIsmeretterjeszto_Checked" Unchecked="checkBoxKategoriaIsmeretterjeszto_Unchecked"/>
+        <CheckBox x:Name="checkBoxKategoriaSzamitastechnika" Content="{x:Static p:Strings.InterestComputing}" Foreground="White" HorizontalAlignment="Left" Margin="196,608,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaSzamitastechnika_Checked" Unchecked="checkBoxKategoriaSzamitastechnika_Unchecked"/>
+        <CheckBox x:Name="checkBoxKategoriaIrodalom" Content="{x:Static p:Strings.InterestLiterature}" Foreground="White" HorizontalAlignment="Left" Margin="196,574,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaIrodalom_Checked" Unchecked="checkBoxKategoriaIrodalom_Unchecked"/>
+        <CheckBox x:Name="checkBoxKategoriaTortenelemEsEmber" Content="{x:Static p:Strings.InterestHistory}" Foreground="White" HorizontalAlignment="Left" Margin="196,628,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaTortenelemEsEmber_Checked" Unchecked="checkBoxKategoriaTortenelemEsEmber_Unchecked"/>
+        <CheckBox x:Name="checkBoxKategoriaKlasszikusTudomanyok" Content="{x:Static p:Strings.InterestClassics}" Foreground="White" HorizontalAlignment="Left" Margin="196,592,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaKlasszikusTudomanyok_Checked" Unchecked="checkBoxKategoriaKlasszikusTudomanyok_Unchecked"/>
+        <CheckBox x:Name="checkBoxKategoriaOktatas" Content="{x:Static p:Strings.InterestEducation}" Foreground="White" HorizontalAlignment="Left" Margin="196,646,0,0" VerticalAlignment="Top" Checked="checkBoxKategoriaOktatas_Checked" Unchecked="checkBoxKategoriaOktatas_Unchecked"/>
+        <GroupBox Header="{x:Static p:Strings.Interests}" ToolTip="{x:Static p:Strings.SelectOneItem}" Foreground="White" HorizontalAlignment="Left" Height="139" Margin="190,535,0,0" VerticalAlignment="Top" Width="156"/>
         <PasswordBox x:Name="passwordBoxJelszoMegint" HorizontalAlignment="Left" Height="56" Margin="191,203,0,0" VerticalAlignment="Top" Width="155" Background="#FF383F42" Foreground="White"/>
         <xctk:DateTimePicker x:Name="dateTimePickerSzulDatum" ShowButtonSpinner="False" TextAlignment="Left" AllowSpin="True" HorizontalAlignment="Left" DefaultValue="1910-01-01" Foreground="White" Format="Custom" FormatString="yyyy-MM-dd" Margin="10,369,0,0" VerticalAlignment="Top" Width="157" TimePickerVisibility="Hidden" Height="56" Background="#FF383F42" />
         <xctk:DateTimePicker x:Name="dateTimePickerNevnap" ShowButtonSpinner="False" TextAlignment="Left" HorizontalAlignment="Left" DefaultValue="1910-01-01" Foreground="White" Format="Custom" FormatString="MM-dd" Margin="10,452,0,0" VerticalAlignment="Top" Width="157" TimePickerVisibility="Hidden" Height="56" Background="#FF383F42" />
         <xctk:MaskedTextBox x:Name="maskedTextBoxEmail" HorizontalAlignment="Left" Height="56" Margin="10,535,0,0" TextWrapping="Wrap" Text=""  VerticalAlignment="Top" Width="157" Background="#FF383F42" Foreground="White" />
-        <Label Content="Vezeteknev:" Foreground="White" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
-        <Label Content="Keresztnev:" Foreground="White" HorizontalAlignment="Left" Margin="10,93,0,0" VerticalAlignment="Top"/>
-        <Label Content="Utonev:" Foreground="White" HorizontalAlignment="Left" Margin="10,176,0,0" VerticalAlignment="Top"/>
-        <Label Content="Felhasznalonev:" Foreground="White" HorizontalAlignment="Left" Margin="10,259,0,0" VerticalAlignment="Top"/>
-        <Label Content="Szuletesi datum:" Foreground="White" HorizontalAlignment="Left" Margin="10,342,0,0" VerticalAlignment="Top"/>
-        <Label Content="Nevnap:" Foreground="White" HorizontalAlignment="Left" Margin="10,425,0,0" VerticalAlignment="Top"/>
-        <Label Content="Email cim:" Foreground="White" HorizontalAlignment="Left" Margin="10,508,0,0" VerticalAlignment="Top"/>
-        <Label Content="Telefonszam:" ToolTip="Vezetekes vagy mobilszam is megfelelo!" Foreground="White" HorizontalAlignment="Left" Margin="10,591,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.449,0.442"/>
-        <Label Content="Ker hirlevelet?" ToolTip="A negyzet kijelolesevel feliratkozik kesobb indulo hirlevelunkre!" Foreground="White" HorizontalAlignment="Left" Margin="192,10,0,0" VerticalAlignment="Top"/>
-        <Label Content="Jelszo:" Foreground="White" HorizontalAlignment="Left" Margin="191,93,0,0" VerticalAlignment="Top">
+        <Label Content="{x:Static p:Strings.FamilyNameLabel}" Foreground="White" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.FirstNameLabel}" Foreground="White" HorizontalAlignment="Left" Margin="10,93,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.MiddleNameLabel}" Foreground="White" HorizontalAlignment="Left" Margin="10,176,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.UsernameLabel}" Foreground="White" HorizontalAlignment="Left" Margin="10,259,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.DateOfBirthLabel}" Foreground="White" HorizontalAlignment="Left" Margin="10,342,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.NameDayLabel}" Foreground="White" HorizontalAlignment="Left" Margin="10,425,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.EmailAddressLabel}" Foreground="White" HorizontalAlignment="Left" Margin="10,508,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.PhoneLabel}" ToolTip="{x:Static p:Strings.PhoneTooltip}" Foreground="White" HorizontalAlignment="Left" Margin="10,591,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.449,0.442"/>
+        <Label Content="{x:Static p:Strings.NewsletterQuestion}" ToolTip="{x:Static p:Strings.NewsletterTooltip}" Foreground="White" HorizontalAlignment="Left" Margin="192,10,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.PasswordLabel}" Foreground="White" HorizontalAlignment="Left" Margin="191,93,0,0" VerticalAlignment="Top">
             <Label.ToolTip>
                 <ToolTip>
                     <StackPanel>
-                        <TextBlock FontWeight="Bold">Jelszo kriteriumok:</TextBlock>
-                        <TextBlock>- Legyen legalabb 8 karakter hosszu</TextBlock>
-                        <TextBlock>- Tartalmazzon legalabb egy nagybetut (A-Z)</TextBlock>
-                        <TextBlock>- Tartalmazzon szamot (0-9)</TextBlock>
+                        <TextBlock FontWeight="Bold" Text="{x:Static p:Strings.PasswordRulesTitle}"/>
+                        <TextBlock Text="{x:Static p:Strings.PasswordRuleLength8}"/>
+                        <TextBlock Text="{x:Static p:Strings.PasswordRuleCapital}"/>
+                        <TextBlock Text="{x:Static p:Strings.PasswordRuleDigit}"/>
                     </StackPanel>
                 </ToolTip>
             </Label.ToolTip>
         </Label>
-        <Label Content="Jelszo ellenorzese:" Foreground="White" HorizontalAlignment="Left" Margin="192,177,0,0" VerticalAlignment="Top">
+        <Label Content="{x:Static p:Strings.ConfirmPasswordLabel}" Foreground="White" HorizontalAlignment="Left" Margin="192,177,0,0" VerticalAlignment="Top">
             <Label.ToolTip>
                 <ToolTip>
                     <StackPanel>
-                        <TextBlock FontWeight="Bold"><Run Text="A ket jelszonak egyezonek kell lennie!"/></TextBlock>
+                        <TextBlock FontWeight="Bold"><Run Text="{x:Static p:Strings.PasswordsMustMatch}"/></TextBlock>
 
                     </StackPanel>
                 </ToolTip>
             </Label.ToolTip>
         </Label>
-        <Label Content="Varos:" Foreground="White" HorizontalAlignment="Left" Margin="192,259,0,0" VerticalAlignment="Top"/>
-        <Label Content="Utca:" Foreground="White" HorizontalAlignment="Left" Margin="192,342,0,0" VerticalAlignment="Top"/>
-        <Label Content="Hazszam:" Foreground="White" HorizontalAlignment="Left" Margin="192,425,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.CityLabel}" Foreground="White" HorizontalAlignment="Left" Margin="192,259,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.StreetLabel}" Foreground="White" HorizontalAlignment="Left" Margin="192,342,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.HouseNumberLabel}" Foreground="White" HorizontalAlignment="Left" Margin="192,425,0,0" VerticalAlignment="Top"/>
     </Grid>
 </Window>

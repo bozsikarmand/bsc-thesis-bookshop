@@ -4,12 +4,13 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:p="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor.Properties"
         mc:Ignorable="d"
-        Title="Elfelejtette jelszavat? Itt kerhet ujat!" Height="197.746" Width="235.915">
+        Title="{x:Static p:Strings.ForgottenPasswordTitle}" Height="197.746" Width="235.915">
     <Grid Background="Black">
-        <Label Content="Regisztralt felhasznaloi neve:" Foreground="White" FontSize="16" HorizontalAlignment="Left" Margin="10,0,0,0" VerticalAlignment="Top"/>
+        <Label Content="{x:Static p:Strings.RegisteredUsernameLabel}" Foreground="White" FontSize="16" HorizontalAlignment="Left" Margin="10,0,0,0" VerticalAlignment="Top"/>
         <TextBox x:Name="textBoxFelhNev" HorizontalAlignment="Left" Height="40" Margin="10,36,0,0" TextWrapping="Wrap" Foreground="White" VerticalAlignment="Top" Width="212" Background="#FF383F42"/>
-        <Button x:Name="buttonJelszoKerese" Content="Kerem a jelszavam!" HorizontalAlignment="Left" Margin="44,81,0,0" VerticalAlignment="Top" Width="178" Height="78" Click="buttonJelszoKerese_Click" Background="#FFD9442A" Foreground="White"/>
+        <Button x:Name="buttonJelszoKerese" Content="{x:Static p:Strings.RequestPassword}" HorizontalAlignment="Left" Margin="44,81,0,0" VerticalAlignment="Top" Width="178" Height="78" Click="buttonJelszoKerese_Click" Background="#FFD9442A" Foreground="White"/>
         <Button x:Name="buttonJelszoVisszaABejelentkezeshez" Content="&lt;&lt;" HorizontalAlignment="Left" Margin="10,81,0,0" VerticalAlignment="Top" Width="29" Height="78" Click="buttonJelszoVisszaABejelentkezeshez_Click" Background="#FFD9442A" Foreground="White"/>
     </Grid>
 </Window>

@@ -60,42 +60,42 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                 if (passwordBoxJelszo.Password != passwordBoxJelszoMegint.Password)
                 {
                     helyesAJelszo = false;
-                    MessageBox.Show("A megadott jelszavak nem egyeznek!", "A jelszavak nem megfeleloek!", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Properties.Strings.PasswordsDoNotMatch, Properties.Strings.PasswordsInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 if (passwordBoxJelszo.Password.Length < 8)
                 {
                     helyesAJelszo = false;
-                    MessageBox.Show("A megadott uj jelszo kevesebb mint 8 karakter!", "Az uj jelszo nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Properties.Strings.NewPasswordShorterThan8, Properties.Strings.NewPasswordInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 if (passwordBoxJelszoMegint.Password.Length < 8)
                 {
                     helyesAJelszo = false;
-                    MessageBox.Show("A megadott uj jelszo megerositese nem sikeres, mivel kevesebb mint 8 karakter!", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Properties.Strings.ConfirmationShorterThan8, Properties.Strings.ConfirmationInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 if (!passwordBoxJelszo.Password.Any(char.IsUpper))
                 {
                     helyesAJelszo = false;
-                    MessageBox.Show("A megadott uj jelszo nem tartalmaz nagybetut! (pl. A, B, C, D, E, F, G, H)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Properties.Strings.NewPasswordNoCapital, Properties.Strings.ConfirmationInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 if (!passwordBoxJelszo.Password.Any(char.IsDigit))
                 {
                     helyesAJelszo = false;
-                    MessageBox.Show("A megadott uj jelszo nem tartalmaz szamot! (pl. 1, 2, 3, 4, 5, 6, 7, 8)", "Az uj jelszo megerositese nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Properties.Strings.NewPasswordNoDigit, Properties.Strings.ConfirmationInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 if (!textBoxFelhNev.Text.All(char.IsLower))
                 {
                     kisbetusFelhasznaloiNev = false;
-                    MessageBox.Show("A megadott felhasznalonev nagybetut tartalmaz! (pl. A, B, C, D, E, F, G, H)", "A valasztott felhasznaloi nev nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Properties.Strings.UsernameHasCapital, Properties.Strings.UsernameInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 if (textBoxFelhNev.Text.Length < 3)
                 {
                     joAFelhNevHossza = false;
-                    MessageBox.Show("A megadott felhasznaloi nev rovidebb mint 3 karakter!", "A valasztott felhasznaloi nev nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Properties.Strings.UsernameShorterThan3, Properties.Strings.UsernameInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 if (!textBoxHazszam.Text.All(char.IsDigit))
                 {
                     hazszamHelyes = false;
-                    MessageBox.Show("A megadott hazszam nem megengedett formatumu!", "A megadott hazszam nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(Properties.Strings.HouseNumberFormat, Properties.Strings.HouseNumberInvalidTitle, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 if (felhasznaloiNev == null)
                 {
@@ -151,7 +151,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
 
                                 adatbazis.Felhasznalos.InsertOnSubmit(felhasznalo);
                                 adatbazis.SubmitChanges();
-                                MessageBox.Show("On sikeresen regisztralt rendszerunkben! Automatikusan visszairanyitjuk a kezdo oldalra ahol belephet az adataival!");
+                                MessageBox.Show(Properties.Strings.RegistrationSucceeded);
 
                                 MainWindow mainWindow = new MainWindow();
                                 mainWindow.Show();
@@ -159,7 +159,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                             }
                             catch
                             {
-                                MessageBox.Show("A regisztracios kerelmevel kapcsolatban hibakat eszleltunk! Kerem tekintse at es javitsa adatait, majd probalja ujra az urlap elkuldeset!", "Tajekoztatas", MessageBoxButton.OK, MessageBoxImage.Stop);
+                                MessageBox.Show(Properties.Strings.RegistrationErrors, Properties.Strings.Information, MessageBoxButton.OK, MessageBoxImage.Stop);
                             }
                         }
                     }
@@ -169,7 +169,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                     egyezikAFelhasznaloiNev = true;
                     if (egyezikAFelhasznaloiNev)
                     {
-                        MessageBox.Show("A kivant felhasznalonevvel mar regisztraltak rendszerunkbe!", "A valasztott felhasznalonev nem megfelelo!", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(Properties.Strings.UsernameTaken, Properties.Strings.UsernameTakenTitle, MessageBoxButton.OK, MessageBoxImage.Error);
                         textBoxFelhNev.Text = "";
                     }
                     if (helyesAJelszo == false)
@@ -181,7 +181,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             }
             catch (Exception)
             {
-                MessageBox.Show("Helytelen adat!", "HIBA!", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Properties.Strings.InvalidData, Properties.Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

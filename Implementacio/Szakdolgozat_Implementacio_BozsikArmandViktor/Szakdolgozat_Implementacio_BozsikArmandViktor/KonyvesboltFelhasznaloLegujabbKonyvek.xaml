@@ -4,14 +4,15 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor"
+        xmlns:p="clr-namespace:Szakdolgozat_Implementacio_BozsikArmandViktor.Properties"
         mc:Ignorable="d"
-        Title="Legujabb konyvek" Height="375.529" Width="588.091" Background="Black" Loaded="Window_Loaded">
+        Title="{x:Static p:Strings.LatestBooks}" Height="375.529" Width="588.091" Background="Black" Loaded="Window_Loaded">
     <Grid>
         <DataGrid x:Name="dataGridLegujabbKonyvek" HorizontalAlignment="Left" Height="216" Margin="10,41,0,0" VerticalAlignment="Top" Width="559" Background="#FF383F42"/>
         <Menu HorizontalAlignment="Left" Height="22" VerticalAlignment="Top" Width="588">
-            <MenuItem x:Name="menuItemFelhasznaloiAdatok" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Felhasznaloi adatok" Height="22" Click="menuItemFelhasznaloiAdatok_Click"/>
-            <MenuItem x:Name="menuItemKapcsolatfelvetel" HorizontalAlignment="Left" VerticalAlignment="Top" Header="Segitsegre van szuksege?" Height="22" Click="menuItemKapcsolatfelvetel_Click"/>
+            <MenuItem x:Name="menuItemFelhasznaloiAdatok" HorizontalAlignment="Left" VerticalAlignment="Top" Header="{x:Static p:Strings.UserData}" Height="22" Click="menuItemFelhasznaloiAdatok_Click"/>
+            <MenuItem x:Name="menuItemKapcsolatfelvetel" HorizontalAlignment="Left" VerticalAlignment="Top" Header="{x:Static p:Strings.NeedHelp}" Height="22" Click="menuItemKapcsolatfelvetel_Click"/>
         </Menu>
-        <Button x:Name="buttonVisszaAFelhasznaloiFooldalra" Content="&lt;&lt;Vissza" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,274,0,0" VerticalAlignment="Top" Width="87" Height="61" Click="buttonVisszaAFelhasznaloiFooldalra_Click"/>
+        <Button x:Name="buttonVisszaAFelhasznaloiFooldalra" Content="{x:Static p:Strings.Back}" Background="#FFD9442A" Foreground="White" HorizontalAlignment="Left" Margin="10,274,0,0" VerticalAlignment="Top" Width="87" Height="61" Click="buttonVisszaAFelhasznaloiFooldalra_Click"/>
     </Grid>
 </Window>

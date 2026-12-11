@@ -57,7 +57,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             smtp.EnableSsl = true;
             smtp.Send(uzenet);
 
-            MessageBox.Show("Jelszavat sikeresen frissitettuk egy generalt ideiglenes jelszora! A jelszot elkuldtuk regisztralt e-mail cimere! Kerem az elso belepes utan valtoztassa meg a [Felhasznalo adatai] menupont segitsegevel!", "Adatait sikeresen frissitettuk!", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(Properties.Strings.TemporaryPasswordSent, Properties.Strings.DetailsUpdated, MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void buttonJelszoVisszaABejelentkezeshez_Click(object sender, RoutedEventArgs e)

@@ -72,7 +72,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
                                  where f.ID == ID
                                  select f).Single();
 
-            labelAdminUdvozles.Content = String.Concat("Udvozlom, ", adminUdvozles.Vezeteknev, " ", adminUdvozles.Keresztnev, "!");
+            labelAdminUdvozles.Content = String.Concat(Properties.Strings.GreetingPrefix, adminUdvozles.Vezeteknev, " ", adminUdvozles.Keresztnev, "!");
 
             Latogatas latogatas = new Latogatas();
             latogatas.Datum = DateTime.Now;
@@ -103,7 +103,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             konyvMegoszlasChart.Series.Add(
                 new PieSeries
                 {
-                    Title = "Magyar",
+                    Title = Properties.Strings.ChartHungarian,
                     Fill = Brushes.Red,
                     StrokeThickness = 0,
                     Values = new ChartValues<double>
@@ -115,7 +115,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             konyvMegoszlasChart.Series.Add(
                 new PieSeries
                 {
-                    Title = "Idegennyelvu",
+                    Title = Properties.Strings.ChartForeignLanguage,
                     Fill = Brushes.Blue,
                     StrokeThickness = 0,
                     Values = new ChartValues<double>
@@ -142,7 +142,7 @@ namespace Szakdolgozat_Implementacio_BozsikArmandViktor
             felhasznaloiLatogatottsagChart.Series.Add(
                 new LineSeries
                 {
-                    Title = "Latogatasok szama",
+                    Title = Properties.Strings.ChartVisitCount,
                     Values = new ChartValues<int>(felhasznaloiLatogatottsag)
                 });
         }

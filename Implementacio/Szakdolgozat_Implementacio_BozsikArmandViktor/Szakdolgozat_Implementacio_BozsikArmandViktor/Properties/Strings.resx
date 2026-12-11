@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AuthorAdminTitle" xml:space="preserve">
+    <value>Szerzok adminisztracioja</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>Felhasznalo</value>
+  </data>
+  <data name="Book" xml:space="preserve">
+    <value>Konyv</value>
+  </data>
+  <data name="Author" xml:space="preserve">
+    <value>Szerzo</value>
+  </data>
+  <data name="Modify" xml:space="preserve">
+    <value>Modositas</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Torles</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Hozzaadas</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>&lt;&lt;Vissza</value>
+  </data>
+  <data name="BackSpaced" xml:space="preserve">
+    <value>&lt;&lt; Vissza</value>
+  </data>
+  <data name="UserAdminTitle" xml:space="preserve">
+    <value>Felhasznalok adminisztracioja</value>
+  </data>
+  <data name="AddAdministrator" xml:space="preserve">
+    <value>Adminisztrator hozzaadasa</value>
+  </data>
+  <data name="ManageUser" xml:space="preserve">
+    <value>Felhasznalo adminisztracioja</value>
+  </data>
+  <data name="UserPurchasesList" xml:space="preserve">
+    <value>A felhasznalo vasarlasainak listaja</value>
+  </data>
+  <data name="UserInvoicesList" xml:space="preserve">
+    <value>A felhasznalo szamlainak listaja</value>
+  </data>
+  <data name="FamilyNameLabel" xml:space="preserve">
+    <value>Vezeteknev:</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email:</value>
+  </data>
+  <data name="CityLabel" xml:space="preserve">
+    <value>Varos:</value>
+  </data>
+  <data name="FirstNameLabel" xml:space="preserve">
+    <value>Keresztnev:</value>
+  </data>
+  <data name="PhoneLabel" xml:space="preserve">
+    <value>Telefonszam:</value>
+  </data>
+  <data name="StreetLabel" xml:space="preserve">
+    <value>Utca:</value>
+  </data>
+  <data name="MiddleNameLabel" xml:space="preserve">
+    <value>Utonev:</value>
+  </data>
+  <data name="NewsletterQuestion" xml:space="preserve">
+    <value>Ker hirlevelet?</value>
+  </data>
+  <data name="HouseNumberLabel" xml:space="preserve">
+    <value>Hazszam:</value>
+  </data>
+  <data name="UsernameLabel" xml:space="preserve">
+    <value>Felhasznalonev:</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>Jelszo:</value>
+  </data>
+  <data name="ConfirmPasswordLabel" xml:space="preserve">
+    <value>Jelszo ellenorzese:</value>
+  </data>
+  <data name="DateOfBirthLabel" xml:space="preserve">
+    <value>Szuletesi datum:</value>
+  </data>
+  <data name="NameDayLabel" xml:space="preserve">
+    <value>Nevnap:</value>
+  </data>
+  <data name="Newsletter" xml:space="preserve">
+    <value>Hirlevel</value>
+  </data>
+  <data name="InterestPopularScience" xml:space="preserve">
+    <value>Ismeretterjeszto</value>
+  </data>
+  <data name="InterestComputing" xml:space="preserve">
+    <value>Szamitastechnika</value>
+  </data>
+  <data name="InterestLiterature" xml:space="preserve">
+    <value>Irodalom</value>
+  </data>
+  <data name="InterestHistory" xml:space="preserve">
+    <value>Tortenelem es ember</value>
+  </data>
+  <data name="InterestClassics" xml:space="preserve">
+    <value>Klasszikus tudomanyok</value>
+  </data>
+  <data name="InterestEducation" xml:space="preserve">
+    <value>Oktatas</value>
+  </data>
+  <data name="Interests" xml:space="preserve">
+    <value>Erdeklodesi korok</value>
+  </data>
+  <data name="SelectOneItem" xml:space="preserve">
+    <value>Egy elem kijelolese szukseges!</value>
+  </data>
+  <data name="ForgottenPasswordTitle" xml:space="preserve">
+    <value>Elfelejtette jelszavat? Itt kerhet ujat!</value>
+  </data>
+  <data name="RegisteredUsernameLabel" xml:space="preserve">
+    <value>Regisztralt felhasznaloi neve:</value>
+  </data>
+  <data name="RequestPassword" xml:space="preserve">
+    <value>Kerem a jelszavam!</value>
+  </data>
+  <data name="BookAdminTitle" xml:space="preserve">
+    <value>Konyvek adminisztracioja</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>Jelszo modositasa</value>
+  </data>
+  <data name="RecommendedBooks" xml:space="preserve">
+    <value>Ajanlott konyvek</value>
+  </data>
+  <data name="UserData" xml:space="preserve">
+    <value>Felhasznaloi adatok</value>
+  </data>
+  <data name="NeedHelp" xml:space="preserve">
+    <value>Segitsegre van szuksege?</value>
+  </data>
+  <data name="Purchases" xml:space="preserve">
+    <value>Vasarlasok</value>
+  </data>
+  <data name="LatestBooks" xml:space="preserve">
+    <value>Legujabb konyvek</value>
+  </data>
+  <data name="UserDetailsTitle" xml:space="preserve">
+    <value>Felhasznalo adatai</value>
+  </data>
+  <data name="UpdateDetails" xml:space="preserve">
+    <value>Adatok modositasa</value>
+  </data>
+  <data name="ViewPurchases" xml:space="preserve">
+    <value>Vasarlasok megtekintese</value>
+  </data>
+  <data name="AdminMainTitle" xml:space="preserve">
+    <value>Foablak (Adminisztrator)</value>
+  </data>
+  <data name="LogOut" xml:space="preserve">
+    <value>Kilepes</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>Statisztika</value>
+  </data>
+  <data name="StatisticsTooltipTitle" xml:space="preserve">
+    <value>Statisztika megjelenitese</value>
+  </data>
+  <data name="StatisticsTooltipText" xml:space="preserve">
+    <value>Vigye a kivant statisztika fole az egermutatot a magyarazat megtekintesehez!</value>
+  </data>
+  <data name="BooksByLanguage" xml:space="preserve">
+    <value>Konyvek nyelvi megoszlasa:</value>
+  </data>
+  <data name="RegisteredUserAxis" xml:space="preserve">
+    <value>Regisztralt felhasznalo</value>
+  </data>
+  <data name="OperatingTimeAxis" xml:space="preserve">
+    <value>Mukodesi ido</value>
+  </data>
+  <data name="RegisteredUserCount" xml:space="preserve">
+    <value>Regisztralt felhasznalok szama:</value>
+  </data>
+  <data name="Visits" xml:space="preserve">
+    <value>Latogatottsag:</value>
+  </data>
+  <data name="ContactTitle" xml:space="preserve">
+    <value>Kapcsolatfelvetel</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>Nev:</value>
+  </data>
+  <data name="EMailLabel" xml:space="preserve">
+    <value>E-mail:</value>
+  </data>
+  <data name="MessageLabel" xml:space="preserve">
+    <value>Uzenet:</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Kuldes</value>
+  </data>
+  <data name="LikeOnFacebook" xml:space="preserve">
+    <value>Lajkolj minket a Facebookon!</value>
+  </data>
+  <data name="FollowOnTwitter" xml:space="preserve">
+    <value>Kovess minket a Twitteren!</value>
+  </data>
+  <data name="Registration" xml:space="preserve">
+    <value>Regisztracio</value>
+  </data>
+  <data name="CreateUser" xml:space="preserve">
+    <value>Felhasznalo letrehozasa</value>
+  </data>
+  <data name="EmailAddressLabel" xml:space="preserve">
+    <value>Email cim:</value>
+  </data>
+  <data name="PhoneTooltip" xml:space="preserve">
+    <value>Vezetekes vagy mobilszam is megfelelo!</value>
+  </data>
+  <data name="NewsletterTooltip" xml:space="preserve">
+    <value>A negyzet kijelolesevel feliratkozik kesobb indulo hirlevelunkre!</value>
+  </data>
+  <data name="PasswordsMustMatch" xml:space="preserve">
+    <value>A ket jelszonak egyezonek kell lennie!</value>
+  </data>
+  <data name="PasswordRulesTitle" xml:space="preserve">
+    <value>Jelszo kriteriumok:</value>
+  </data>
+  <data name="PasswordRuleLength8" xml:space="preserve">
+    <value>- Legyen legalabb 8 karakter hosszu</value>
+  </data>
+  <data name="PasswordRuleCapital" xml:space="preserve">
+    <value>- Tartalmazzon legalabb egy nagybetut (A-Z)</value>
+  </data>
+  <data name="PasswordRuleDigit" xml:space="preserve">
+    <value>- Tartalmazzon szamot (0-9)</value>
+  </data>
+  <data name="MainWindowTitle" xml:space="preserve">
+    <value>Foablak</value>
+  </data>
+  <data name="ContinueToInvoice" xml:space="preserve">
+    <value>Tovabb az e-szamla atvetelehez</value>
+  </data>
+  <data name="ColumnPublicationYear" xml:space="preserve">
+    <value>KiadasiEv</value>
+  </data>
+  <data name="ColumnPublisher" xml:space="preserve">
+    <value>Kiado</value>
+  </data>
+  <data name="ColumnPages" xml:space="preserve">
+    <value>Oldalszam</value>
+  </data>
+  <data name="ColumnFileSize" xml:space="preserve">
+    <value>Fajlmeret</value>
+  </data>
+  <data name="ColumnPrice" xml:space="preserve">
+    <value>Ar</value>
+  </data>
+  <data name="ColumnGenre" xml:space="preserve">
+    <value>Mufaj</value>
+  </data>
+  <data name="ColumnSubgenre" xml:space="preserve">
+    <value>Almufaj</value>
+  </data>
+  <data name="ColumnLanguage" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+  <data name="ColumnTitle" xml:space="preserve">
+    <value>Cim</value>
+  </data>
+  <data name="AddToBasket" xml:space="preserve">
+    <value>Kosarba &gt;&gt;</value>
+  </data>
+  <data name="RemoveFromBasket" xml:space="preserve">
+    <value>&lt;&lt; Kosarbol</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Kereses</value>
+  </data>
+  <data name="IssueInvoiceTitle" xml:space="preserve">
+    <value>E-szamla kiallitasa</value>
+  </data>
+  <data name="AcceptTerms" xml:space="preserve">
+    <value>Az Altalanos Szerzodesi Feltetelek tartalmat megertettem es elfogadom.</value>
+  </data>
+  <data name="AcceptPrivacy" xml:space="preserve">
+    <value>Az Adatkezelesi Tajekoztato tartalmat megertettem es elfogadom.</value>
+  </data>
+  <data name="RequestInvoice" xml:space="preserve">
+    <value>E-szamla kerese</value>
+  </data>
+  <data name="InvoicePageIntro" xml:space="preserve">
+    <value>Jelen oldal arra szolgal, hogy attekinthesse vasarolt teteleit, melyek az e-szamlan fognak szerepelni:</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Udvozollek konyvesboltomban!</value>
+  </data>
+  <data name="LogIn" xml:space="preserve">
+    <value>Belepes</value>
+  </data>
+  <data name="ForgottenPassword" xml:space="preserve">
+    <value>Elfelejtette a jelszavat?</value>
+  </data>
+  <data name="RegistrationIntro" xml:space="preserve">
+    <value>Ha meg nem regisztraltal rendszerunkben, az alabbi gombra kattintva konnyen es gyorsan megteheted! A regisztracioval vasarloi profilod letrejon, igy a kinalatot bongeszheted, illetve vasarolhatsz. Torzsvasarloi programban vehetsz reszt!</value>
+  </data>
+  <data name="AuthorUpdated" xml:space="preserve">
+    <value>A szerzo sikeresen frissitve!</value>
+  </data>
+  <data name="InvalidData" xml:space="preserve">
+    <value>Helytelen adat!</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>HIBA!</value>
+  </data>
+  <data name="AuthorDeleted" xml:space="preserve">
+    <value>A szerzo sikeresen torolve!</value>
+  </data>
+  <data name="AuthorAdded" xml:space="preserve">
+    <value>A szerzo sikeresen hozzaadva!</value>
+  </data>
+  <data name="UserUpdated" xml:space="preserve">
+    <value>A felhasznalo sikeresen frissitve!</value>
+  </data>
+  <data name="UserDeleted" xml:space="preserve">
+    <value>A felhasznalo sikeresen torolve!</value>
+  </data>
+  <data name="PasswordsDoNotMatch" xml:space="preserve">
+    <value>A megadott jelszavak nem egyeznek!</value>
+  </data>
+  <data name="PasswordsInvalidTitle" xml:space="preserve">
+    <value>A jelszavak nem megfeleloek!</value>
+  </data>
+  <data name="NewPasswordShorterThan16" xml:space="preserve">
+    <value>A megadott uj jelszo kevesebb mint 16 karakter!</value>
+  </data>
+  <data name="NewPasswordInvalidTitle" xml:space="preserve">
+    <value>Az uj jelszo nem megfelelo!</value>
+  </data>
+  <data name="ConfirmationShorterThan16" xml:space="preserve">
+    <value>A megadott uj jelszo megerositese nem sikeres, mivel kevesebb mint 16 karakter!</value>
+  </data>
+  <data name="ConfirmationInvalidTitle" xml:space="preserve">
+    <value>Az uj jelszo megerositese nem megfelelo!</value>
+  </data>
+  <data name="NewPasswordNoCapital" xml:space="preserve">
+    <value>A megadott uj jelszo nem tartalmaz nagybetut! (pl. A, B, C, D, E, F, G, H)</value>
+  </data>
+  <data name="NewPasswordNoDigit" xml:space="preserve">
+    <value>A megadott uj jelszo nem tartalmaz szamot! (pl. 1, 2, 3, 4, 5, 6, 7, 8)</value>
+  </data>
+  <data name="UsernameHasCapital" xml:space="preserve">
+    <value>A megadott felhasznalonev nagybetut tartalmaz! (pl. A, B, C, D, E, F, G, H)</value>
+  </data>
+  <data name="UsernameInvalidTitle" xml:space="preserve">
+    <value>A valasztott felhasznaloi nev nem megfelelo!</value>
+  </data>
+  <data name="UsernameShorterThan3" xml:space="preserve">
+    <value>A megadott felhasznaloi nev rovidebb mint 3 karakter!</value>
+  </data>
+  <data name="HouseNumberFormat" xml:space="preserve">
+    <value>A megadott hazszam nem megengedett formatumu!</value>
+  </data>
+  <data name="HouseNumberInvalidTitle" xml:space="preserve">
+    <value>A megadott hazszam nem megfelelo!</value>
+  </data>
+  <data name="AdministratorAdded" xml:space="preserve">
+    <value>Az uj adminisztrator sikeresen felvetelre kerult a rendszerbe!</value>
+  </data>
+  <data name="AdministratorRegistrationErrors" xml:space="preserve">
+    <value>Az adminisztrator regisztracioja kozben hiba(ka)t eszleltunk! Kerem tekintse at es javitsa a munkavallalo adatait, majd probalja ujra az urlap elkuldeset!</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Tajekoztatas</value>
+  </data>
+  <data name="UsernameTaken" xml:space="preserve">
+    <value>A kivant felhasznalonevvel mar regisztraltak rendszerunkbe!</value>
+  </data>
+  <data name="UsernameTakenTitle" xml:space="preserve">
+    <value>A valasztott felhasznalonev nem megfelelo!</value>
+  </data>
+  <data name="UserHasNoInvoice" xml:space="preserve">
+    <value>A felhasznalonak meg nincs szamlaja!</value>
+  </data>
+  <data name="UserHasNoPurchase" xml:space="preserve">
+    <value>A felhasznalo meg nem vasarolt!</value>
+  </data>
+  <data name="SelectionChanged" xml:space="preserve">
+    <value>Az elozoleg kijelolt listaelem allapotaban valtozas tortent!</value>
+  </data>
+  <data name="PleaseSelectItem" xml:space="preserve">
+    <value>Kerem valasszon listaelemet!</value>
+  </data>
+  <data name="GreetingPrefix" xml:space="preserve">
+    <value>Udvozlom, </value>
+  </data>
+  <data name="ChartHungarian" xml:space="preserve">
+    <value>Magyar</value>
+  </data>
+  <data name="ChartForeignLanguage" xml:space="preserve">
+    <value>Idegennyelvu</value>
+  </data>
+  <data name="ChartVisitCount" xml:space="preserve">
+    <value>Latogatasok szama</value>
+  </data>
+  <data name="NewPasswordShorterThan8" xml:space="preserve">
+    <value>A megadott uj jelszo kevesebb mint 8 karakter!</value>
+  </data>
+  <data name="ConfirmationShorterThan8" xml:space="preserve">
+    <value>A megadott uj jelszo megerositese nem sikeres, mivel kevesebb mint 8 karakter!</value>
+  </data>
+  <data name="RegistrationSucceeded" xml:space="preserve">
+    <value>On sikeresen regisztralt rendszerunkben! Automatikusan visszairanyitjuk a kezdo oldalra ahol belephet az adataival!</value>
+  </data>
+  <data name="RegistrationErrors" xml:space="preserve">
+    <value>A regisztracios kerelmevel kapcsolatban hibakat eszleltunk! Kerem tekintse at es javitsa adatait, majd probalja ujra az urlap elkuldeset!</value>
+  </data>
+  <data name="ItemsUpdated" xml:space="preserve">
+    <value>Az elemek sikeresen frissitve!</value>
+  </data>
+  <data name="IsbnExistsUpdateDiscarded" xml:space="preserve">
+    <value>Ilyen ISBN szamon mar van termek bejegyezve, igy a frissites elvetesre kerul!</value>
+  </data>
+  <data name="ItemsDeleted" xml:space="preserve">
+    <value>Az elemek sikeresen torolve!</value>
+  </data>
+  <data name="BookOwnedCannotDelete" xml:space="preserve">
+    <value>A konyv mar felhasznalo(k)hoz tartozik, igy nem torolheto!</value>
+  </data>
+  <data name="WarningExcl" xml:space="preserve">
+    <value>Figyelem!</value>
+  </data>
+  <data name="ItemsAdded" xml:space="preserve">
+    <value>Az elemek sikeresen hozzaadva!</value>
+  </data>
+  <data name="IsbnExists" xml:space="preserve">
+    <value>Ilyen ISBN szamon mar van termek bejegyezve!</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>A felhasznalo nem talalhato!</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>Varatlan hiba tortent!</value>
+  </data>
+  <data name="UnexpectedErrorTitle" xml:space="preserve">
+    <value>Varatlan hiba tortnt!</value>
+  </data>
+  <data name="TemporaryPasswordSent" xml:space="preserve">
+    <value>Jelszavat sikeresen frissitettuk egy generalt ideiglenes jelszora! A jelszot elkuldtuk regisztralt e-mail cimere! Kerem az elso belepes utan valtoztassa meg a [Felhasznalo adatai] menupont segitsegevel!</value>
+  </data>
+  <data name="DetailsUpdated" xml:space="preserve">
+    <value>Adatait sikeresen frissitettuk!</value>
+  </data>
+  <data name="MessageSent" xml:space="preserve">
+    <value>Az uzenete elkuldesre kerult munkatarsaink szamara!</value>
+  </data>
+  <data name="AddedToBasket" xml:space="preserve">
+    <value>Sikeresen kosarba helyezte a termeket!</value>
+  </data>
+  <data name="ThankYou" xml:space="preserve">
+    <value>Koszonjuk!</value>
+  </data>
+  <data name="AlreadyBought" xml:space="preserve">
+    <value>A kivalasztott e-konyvet mar egyszer megvette!</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Figyelem</value>
+  </data>
+  <data name="RemovedFromBasket" xml:space="preserve">
+    <value>Sikeresen eltavolitotta a kosarbol a termeket!</value>
+  </data>
+  <data name="Confirmation" xml:space="preserve">
+    <value>Megerosites</value>
+  </data>
+  <data name="LoyaltyMember" xml:space="preserve">
+    <value>On mar a torzsvasarloi program tagja!</value>
+  </data>
+  <data name="LoyaltyNotMember" xml:space="preserve">
+    <value>On meg nem tagja torzsvasarloi programunknak!</value>
+  </data>
+  <data name="PurchaseSucceeded" xml:space="preserve">
+    <value>Sikeres vasarlas! A kovetkezo oldalon veheti at a rendeleserol keszult e-szamlat!</value>
+  </data>
+  <data name="SaveInvoiceDialogTitle" xml:space="preserve">
+    <value>Kerem adja meg, hogy hova, illetve milyen neven mentsuk el a a PDF e-szamlat</value>
+  </data>
+  <data name="EmptyItemList" xml:space="preserve">
+    <value>Hiba! A tetelek listaja ures!</value>
+  </data>
+  <data name="InvoiceSavedAndSent" xml:space="preserve">
+    <value>A kivant neven elmentettuk szamlajat es el is kuldtuk azt regisztralt email cimere!</value>
+  </data>
+</root>
