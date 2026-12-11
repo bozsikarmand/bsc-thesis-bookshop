@@ -46,6 +46,7 @@ A dolgozat legutóbb frissített szövege (2019. június): `Szakdolgozat/Jelenle
 1. Windows alatt állítsa vissza az `Adatbazis/` mappa egyik mentését (a legfrissebb a `0514.bak`) egy helyi SQL Server-példányra `KONYVESBOLT` nevű adatbázisként. Az `App.config` kapcsolati karakterlánca az alapértelmezett helyi példányt (`Data Source=.`) és Windows-hitelesítést használ.
 2. Nyissa meg Visual Studióban az `Implementacio/Szakdolgozat_Implementacio_BozsikArmandViktor/Szakdolgozat_Implementacio_BozsikArmandViktor.sln` fájlt, állítsa vissza a NuGet-csomagokat, majd fordítsa és futtassa.
 3. Az e-mailes funkciók (elfelejtett jelszó, kapcsolatfelvétel, e-számla) a mögöttes kódfájlokba írt SMTP-beállításokat használják. Használat előtt cserélje le őket a sajátjára.
+4. A felület nyelve magyar (az eredeti) vagy angol. Alapértelmezésben az alkalmazás a Windows megjelenítési nyelvét követi: magyar Windowson magyar, egyébként angol. Adott nyelv kényszerítéséhez indítsa `--lang hu` vagy `--lang en` kapcsolóval, vagy állítsa az `App.config` `UiLanguage` beállítását `hu` vagy `en` értékre. A parancssori kapcsoló erősebb a beállításnál.
 
 Mostanában nem lett újra kipróbálva.
 
@@ -57,7 +58,8 @@ Az adatbázis felhasználói rekordjai a [Fake Name Generator](https://www.faken
 
 2019-ben elkészült. Referenciának megőrizve, nem karbantartott.
 
-- A felület csak magyar, ékezetek nélkül (ahogy a kódban is).
+- A felület magyar (az eredeti szövegek, ékezetek nélkül, ahogy a kódban is) és angol. A szövegek a `Properties/Strings.resx` (magyar, semleges) és a `Properties/Strings.en.resx` (angol) fájlban vannak. Az e-mailek és a PDF e-számla magyarul maradnak.
+- Az angol felület 2026 decemberében készült, és csak fordítva lett, futtatva nem; lásd a „Futtatás” részt.
 - Élő demó nincs, és demó-belépés sincs dokumentálva; a futtatáshoz Windows,
   SQL Server és Visual Studio kell, a fent leírt módon.
 

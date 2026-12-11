@@ -46,6 +46,7 @@ The most recently updated thesis text (June 2019) is `Szakdolgozat/Jelenlegi/051
 1. On Windows, restore one of the backups in `Adatbazis/` (the latest is `0514.bak`) to a local SQL Server instance as a database named `KONYVESBOLT`. The connection string in `App.config` uses the default local instance (`Data Source=.`) with Windows authentication.
 2. Open `Implementacio/Szakdolgozat_Implementacio_BozsikArmandViktor/Szakdolgozat_Implementacio_BozsikArmandViktor.sln` in Visual Studio, restore the NuGet packages, then build and run.
 3. The e-mail features (forgotten password, contact form, e-invoice) use SMTP settings written into the code-behind files. Replace them with your own before use.
+4. Interface language: Hungarian (the original) or English. By default the application follows the Windows display language: Hungarian on a Hungarian Windows, English otherwise. To force a language, start it with `--lang hu` or `--lang en`, or set `UiLanguage` to `hu` or `en` in `App.config`. The command-line switch wins over the setting.
 
 This has not been re-tested recently.
 
@@ -57,7 +58,8 @@ The user records in the database were generated with the [Fake Name Generator](h
 
 Finished in 2019. Kept for reference and not maintained.
 
-- The interface is in Hungarian only, written without accents (as in the code).
+- The interface is in Hungarian (the original texts, written without accents, as in the code) and English. The texts are in `Properties/Strings.resx` (Hungarian, neutral) and `Properties/Strings.en.resx` (English). The e-mails and the PDF e-invoice stay in Hungarian.
+- The English interface was added in December 2026 and has only been compiled, not run; see "How to run".
 - There is no live demo, and no demo login is documented; running it needs
   Windows, SQL Server and Visual Studio, as described above.
 
